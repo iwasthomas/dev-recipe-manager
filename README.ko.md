@@ -147,6 +147,17 @@ Claude Code 안에서 실행합니다. 스킬 이름 앞에 `dev-recipe-manager:
 
 </details>
 
+## 설치 전 주의사항
+
+이미 설치해 둔 스킬이 이 스킬과 경쟁할 수 있습니다. 먼저 확인하세요.
+
+- **디자인 생성기는 하나만 켜 두세요.** "새 UI를 만들어 줘"에 반응하는 스킬은 Hallmark 대신 실행될 수 있습니다. 특히 Anthropic의 `frontend-design` 플러그인은 설명이 거의 모든 UI 요청에 해당해서 자주 끼어듭니다. Hallmark를 쓰는 동안에는 이것과 다른 디자인 스킬을 꺼 두세요. 아니면 요청에 도구 이름을 적으면 됩니다. 예: "Hallmark로 …".
+- **TDD·디버깅 스킬을 겹쳐 쓰지 마세요.** Superpowers와 mattpocock/skills에는 각각 테스트 우선 스킬과 디버깅 스킬이 있습니다. 한쪽만 고르세요. 둘 다 켜 두면 에이전트가 어느 쪽을 따를지 알 수 없습니다.
+- **grill-me는 켜 두세요.** Dev Recipe Manager는 mattpocock/skills의 `grilling` 스킬로 브리프 질문을 합니다. 그 플러그인을 끄지 마세요. 없으면 이 스킬이 질문을 직접 합니다.
+- **훅을 확인하세요.** 일부 도구는 매 턴마다 실행되는 훅을 추가합니다. Taste Skill에는 Stop 훅이 있고, Hallmark는 편집 훅을 추가할 수 있습니다. Dev Recipe Manager는 설치 전에 훅을 보여 주고 따로 승인을 받습니다.
+- **켜 둔 스킬은 적게 유지하세요.** 켜진 스킬은 세션 시작 때마다 이름과 설명이 컨텍스트에 들어갑니다. 자주 쓰지 않는 것은 꺼 두세요.
+- **코딩 에이전트에서 쓰세요.** 일반 채팅 창에서는 설치 명령과 규모 점검 스크립트가 실행되지 않을 수 있습니다. Claude Code, Claude 앱의 Code 탭, Codex에서 쓰는 것을 지원합니다.
+
 ## 내 방식으로 바꾸기
 
 `user-preferences.example.md`를 `SKILL.md` 옆에 `user-preferences.md`로 복사해서 고칩니다. 쓰지 않을 도구, 디자인 생성기 순서, PRD·ROADMAP 단계 끄기, 규모 점검 기준값을 바꿀 수 있습니다.
