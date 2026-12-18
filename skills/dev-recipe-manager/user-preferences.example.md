@@ -1,0 +1,29 @@
+# User preferences (example)
+
+Copy to `user-preferences.md` next to `SKILL.md` and edit. The skill reads it after routing.
+Preferences can exclude tools, set defaults and change thresholds. They never override the approval gates.
+
+## Exclude
+- Unslop — overlaps with Impeccable (personal decision)
+
+## Prefer
+- design-generator: Hallmark (first draft)
+- design-fallback: Taste Skill (when the Hallmark draft is not liked)
+- requirements-engine: mattpocock `grilling` (`/grill-me`)
+
+## Workflow
+- workflow: prd-roadmap-mvp   (PRD → short ROADMAP → MVP first; `none` to skip)
+
+## Language
+- Prompts and summaries in Korean.
+
+## Install scope
+- Project scope by default. Ask before any global install.
+
+## Size thresholds (`scripts/project-check.mjs`)
+Draft values; change the numbers to taste. Keep the `- key: number` form.
+- serenaFiles: 150
+- serenaLines: 20000
+- understandFiles: 500
+- e2eUiFiles: 5
+- auditUiFiles: 30

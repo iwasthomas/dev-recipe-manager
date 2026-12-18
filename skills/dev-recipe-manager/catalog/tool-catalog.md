@@ -1,0 +1,66 @@
+# Tool catalog: the curated list
+
+**This is the whole list.** Recommend nothing that is not in it. Sources and install commands are in `sources.md`.
+
+Curated tools: Superpowers · mattpocock `grilling` (`/grill-me`) · Context7 · Serena · Understand Anything · Hallmark · Taste Skill · Impeccable · Frontend Design · UI/UX Pro Max · Astryx · 21st MCP · Hairline · Playwright · Chrome DevTools MCP · the host's security review · the hosting provider the user chose.
+Excluded on purpose: see `../user-preferences.example.md`.
+
+Categories: **skill** (instructions) · **MCP** (tool server) · **library** (project dependency) · **CLI** · **service** (account). A skill can tell an agent to use an MCP; it does not install or grant it.
+
+## Roles
+
+| Role | Default | Use instead when… |
+|---|---|---|
+| `requirements-engine` | mattpocock `grilling` | Not installed → this skill asks the recipe-brief fields itself |
+| `planning-execution` | Superpowers `writing-plans` + `test-driven-development` | Small change → no tool |
+| `debugging` | Superpowers `systematic-debugging` | Not installed → the recipe's prompts without a tool |
+| `docs-lookup` | The vendor's official docs (no tool) | Several libraries with version-sensitive APIs → Context7 |
+| `code-navigation` | Serena (MCP, language-server based) | Small repo → the host's own search |
+| `architecture-map` | Understand Anything | Small or already-localized problem → skip |
+| `design-generator` | See § Design skill selection | — |
+| `design-reference` | UI/UX Pro Max (optional; needs Python 3) | Python unavailable → skip |
+| `design-review` | Impeccable `critique` / `audit` / `polish` | Page built with Hallmark → `/hallmark audit` |
+| `design-lint` (CI, no LLM) | `npx impeccable detect` | — |
+| `design-system-library` | Astryx | Project already has a UI library → keep it |
+| `component-source` | 21st MCP (account, OAuth) | No account wanted → build the component |
+| `motion-effect` | Hairline (npm library) | Anything other than pointer-reactive line figures → the design generator |
+| `browser-check` | Chrome DevTools MCP | Checks repeated on every change → Playwright |
+| `e2e-tests` | Playwright | — |
+| `security-review` | The host's security-review skill or a checklist pass | — |
+| `deployment` | The provider the user chose | Never assume a provider |
+
+## Design skill selection
+
+All five design skills trigger on "build a new UI", so installing several makes the outcome unpredictable. Rules:
+
+1. **One generator per project.** Pick from the table, install it at project scope, and name it in every design prompt.
+2. **Impeccable is for what already exists**: existing UI and native iOS/Android screens.
+3. **UI/UX Pro Max is never required.** It is a reference database; add it only when its data is needed.
+4. **Check what is installed first.** If a generator is already installed and fits, use it.
+5. **Hallmark first, Taste Skill second.** For new web UI, draft with Hallmark. If the user does not like the draft (or asks for a different feel), offer to switch the project to Taste Skill: show its needs (Node 22+, Chrome, a Stop hook), install only after approval, and let Taste Skill rebuild the screen from the same brief and material. The project then has one generator again (Taste Skill); never run both on the same page. Start with Taste Skill directly only when photos, artwork or video lead the page, or Hallmark cannot run.
+
+| Situation (from the brief) | Design skill | Why (from its SKILL.md, read 2026-12-18) |
+|---|---|---|
+| New landing page, promo site, multi-page website, SaaS screens | **Hallmark** | New work only; 50 themes, a hard quality floor, `sloplint` with browser render; `design.md` lock keeps pages consistent; app-screen and component scopes. Node 18+ |
+| The user rejected the Hallmark draft · or photos, artwork or video lead the page (portfolio, brand, guesthouse) | **Taste Skill** | Inspects supplied images, fonts and clips (`look.mjs`) and builds art direction from them. Node 22+ and Chrome; a Stop hook runs its gate |
+| Improve an existing UI; native iOS/Android screens; phone widget | **Impeccable** | "Strongest on interfaces that already exist"; native references for iOS and Android; writes `PRODUCT.md` and `DESIGN.md` |
+| The host cannot run Node scripts (Muse, ChatGPT), or a very small UI | **Frontend Design** | Guidance only: no scripts, no hooks |
+| Supporting data: palettes, font pairs, UX rules, chart types, stack guides (incl. SwiftUI, Jetpack Compose) | UI/UX Pro Max (optional) | Searchable local database run with `python scripts/search.py`; needs Python 3 |
+
+Hallmark and Taste Skill overlap: both run a full build pipeline with their own banned patterns, browser check and output folder (`.hallmark/`, `.taste-skill/`). Never use both on one page.
+
+## What each design tool is (verified 2026-12-18)
+
+| Tool | Kind | Writes into project | Watch out |
+|---|---|---|---|
+| Hallmark | skill + Node scripts | `.hallmark/`, optional `design.md` | Acts on existing designs only when named (`/hallmark redesign`, `/hallmark audit`); asks one combined question (material, audience, action, tone) |
+| Taste Skill (`design-taste-frontend`) | skill + Node scripts | `.taste-skill/` | Stop hook; needs Node 22+ and Chrome |
+| Impeccable | skill + engine + optional hook | `PRODUCT.md`, `DESIGN.md`, `.impeccable/` | Installer offers an after-edit hook; run `/impeccable init` once per project |
+| Frontend Design | skill (guidance only) | — | — |
+| UI/UX Pro Max | skill + Python search DB | `design-system/<project>/` with `--persist` | Not a builder |
+| Astryx | library + CLI + skill | `@astryxdesign/*` dependencies | Changes the UI stack; versions pinned together |
+| Hairline | npm library (33 line figures) | dependency | Narrow use; no skill verified |
+
+## Files that collide
+
+`DESIGN.md` is written by Impeccable (`document`), Hallmark (lock the system) and this package's template. If one exists, never overwrite it; follow the format of the tool that owns it. Use `../templates/DESIGN.md` only when no design skill is in the recipe.

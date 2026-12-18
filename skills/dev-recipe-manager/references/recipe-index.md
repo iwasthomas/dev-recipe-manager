@@ -1,0 +1,51 @@
+# Recipe index
+
+## Step 0: does this need a recipe at all?
+
+Check in order. Stop at the first match.
+
+| If the request is… | Use |
+|---|---|
+| Clear, small, one file or one obvious change (a calculator, a script, a style tweak) | `direct.md` (no tools) |
+| A bug with a known location, or a small change to existing code | `bugfix-small.md` |
+| A failure or wrong behaviour whose cause is unknown | `debug-incident.md` |
+
+## Step 1: pick by deliverable
+
+| Group | Brief says… | Recipe |
+|---|---|---|
+| App | Small personal or team tool, several screens or saved data | `mini-app.md` |
+| App | Accounts, user data, APIs, payments, several users | `saas.md` |
+| Website | One page for one product, event or shop | `landing-page.md` |
+| Website | Several pages with navigation and a shared layout | `website.md` |
+| Artifact | PDF, print, slides, invitation, microsite, interactive document | `document-artifact.md` |
+| Widget | A widget on the phone's home screen (iOS or Android) | `phone-widget.md` |
+| Existing code | Better look or usability, same behaviour | `ui-redesign.md` |
+| Existing code | Understand, extend or refactor an unfamiliar codebase | `legacy-project.md` |
+| Agent | Chatbot, tool-using agent, several agents, scheduled automation | `ai-agent.md` |
+
+If two fit, pick the one closer to the deliverable and say why in one line.
+
+**"Site or app"** (the user is open to either): unless a store release is required, start with a mobile-first web app in `mini-app` or `saas`. Say that store-published native apps are outside the curated list. A home-screen widget alone goes to `phone-widget`.
+
+**Login decides App recipes:** no accounts or server-side user data → `mini-app`; accounts or data shared between users → `saas`.
+
+**Nothing fits** (for example a store-published mobile app, a desktop program or a game): offer the nearest recipe, list which of its steps still apply, and say plainly that the curated list has no tool for the rest. Do not recommend tools outside the list.
+
+## Step 2: add-ons (at most two, or three when an outside API is involved)
+
+| Trigger | Add role |
+|---|---|
+| Login, personal or financial data, **location**, payments, uploads, public API | `security-review` |
+| Data from an outside API (weather, maps, places, payments) | `docs-lookup` (Context7 if available) + API keys, quotas and costs listed as approval items in the ROADMAP phase that needs them |
+| An AI or LLM feature inside the product (recommendations, generation, chat) | Borrow from `ai-agent.md` its failure tests (step 4) and cost cap (step 6), and send no personal data to the model unless approved |
+| A concrete component is missing and the user accepts a 21st.dev account | `component-source` |
+| The design calls for pointer-reactive line figures | `motion-effect` |
+| The user wants a ready design system and the stack fits | `design-system-library` |
+| Hosting already chosen and deployment is in scope | `deployment` |
+
+## Step 3: size check (existing projects)
+
+`../scripts/project-check.mjs` prints which tools the project's size and signals call for (Serena, Understand Anything, Playwright, security review, Impeccable `audit`). New projects start without them; the check recommends them once the project grows. Thresholds: `../user-preferences.example.md`.
+
+Roles map to tools in `../catalog/tool-catalog.md`.

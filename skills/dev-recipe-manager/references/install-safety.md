@@ -1,0 +1,39 @@
+# Install safety checklist
+
+Run this before asking the user to approve any install or connection. Show the result as a short summary block.
+
+## 1. Source
+- Use the canonical source in `../catalog/sources.md`. Popular skills have look-alike copies with identical descriptions; never install from a search result that is not the canonical owner.
+- If the canonical source is not verified there, stop and tell the user what needs checking.
+
+## 2. Pin
+- Prefer a released version, a plugin version, or a commit SHA over "latest".
+- Record what was installed and from where in the project (README or a setup note) so it can be removed.
+
+## 3. Read before running
+Read, do not execute, and summarise:
+- **Hooks** the skill or installer adds (session start, after edits, on stop) and the command each runs.
+- **Scripts** the skill tells the agent to run, and their runtime (Python, Node, binaries downloaded at first use).
+- **Installers** piped from the network (`curl … | bash`, `iwr … | iex`): download to a file, read it, then ask. Never pipe directly.
+- **Files it writes** into the project (for example `PRODUCT.md`, `DESIGN.md`, `.impeccable/`, `.ua/`, `design-system/`).
+- **Network calls and accounts** (API keys, telemetry, hosted endpoints).
+
+## 4. Scope
+- Default to **project scope**. Global installs (`-g`, `~/.claude/skills`, `~/.agents/skills`, global npm) need a separate yes.
+- Hooks are a separate approval from the skill itself, even when the installer offers them in the same prompt.
+
+## 5. Secrets
+- Never paste API keys into chat, commits or files tracked by git. Use the host's secret store or environment variables the user sets.
+
+## Summary block
+
+```
+Install: <tool> from <canonical source> @ <version/SHA>
+Scope: project | global
+Adds hooks: none | <event> → <command>
+Runs: <runtime/scripts>
+Writes: <files/folders>
+Needs: <account/key/runtime>
+Remove with: <command or path>
+Approve? (yes / no)
+```

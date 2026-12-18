@@ -1,0 +1,51 @@
+# Host compatibility
+
+The skill body is portable Markdown. Loading, tools, hooks and background work differ per host. Report the highest level verified for the current host and nothing more.
+
+## Levels
+- **L1** content readable · **L2** host discovers SKILL.md · **L3** host can call MCP/tools · **L4** file/system/browser actions · **L5** background or scheduled runs.
+
+## Matrix (checked 2026-12-18)
+
+| Host | Install this skill at | Invoke | Hooks | Verified | Notes |
+|---|---|---|---|---|---|
+| Claude Code | Project `.claude/skills/dev-recipe-manager/` · personal `~/.claude/skills/dev-recipe-manager/` | Automatic by description, or `/dev-recipe-manager` | Yes (settings files) | L2–L4 (paths consistent across Hallmark and Impeccable docs) | Plugins via `/plugin` |
+| Codex | Project `.agents/skills/dev-recipe-manager/` · personal `~/.agents/skills/dev-recipe-manager/` | Automatic, or `$dev-recipe-manager` | Yes; project hooks need `/hooks` approval | L2–L4 (same sources) | Plugins via `codex plugin marketplace add` |
+| Muse | `~/workspace/custom-skills/dev-recipe-manager/` (user scope only) | Automatic by description | **No** | L2 (Impeccable, Superpowers docs) | Reads only `name`/`description` from frontmatter, so the description carries the approval rule. Operating notes go in `~/AGENTS.md` |
+| ChatGPT Work / Skills | Not verified | — | — | L1 | Do not assume filesystem or CLI access |
+| Dots | Not verified | — | — | L1 | No official docs found. Use the manual fallback |
+
+## Manual fallback (any host without verified skill loading)
+
+1. Paste the body of `SKILL.md` into the host's custom instructions or project instructions.
+2. Paste `references/recipe-index.md` and the one recipe needed for the task.
+3. Install nothing from this package's catalog on that host until its own docs confirm how.
+
+## Running the size check automatically
+
+`scripts/project-check.mjs` is read-only and needs Node.
+
+| Host | How it runs | Notes |
+|---|---|---|
+| Any host with Node | Step 0 of the workflow runs it whenever this skill is used on an existing project | Default; nothing to install |
+| Claude Code | Optional **project** SessionStart hook in `.claude/settings.json` (example below) | Hook = approval gate. Never the global `~/.claude/settings.json` |
+| Codex | Hooks exist and project hooks need `/hooks` approval; the exact config format was not verified (U) | Check Codex docs before writing one |
+| Muse | No hooks | Runs only through step 0 |
+
+Claude Code example, shown to the user for approval before it is written (path assumes this skill is installed at project scope):
+
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "node .claude/skills/dev-recipe-manager/scripts/project-check.mjs ." } ] }
+    ]
+  }
+}
+```
+
+The output lands in the session context, so the agent sees the recommendation without being asked. Remove the block to turn it off.
+
+## Tool support differs too
+
+A recipe's default tool may not exist on the current host (for example hooks on Muse, Claude Code plugins on Codex). Then use the step's "use instead when…" entry or the step's prompt without the tool, and say which.

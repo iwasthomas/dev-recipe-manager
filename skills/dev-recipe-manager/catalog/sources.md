@@ -1,0 +1,56 @@
+# Sources and install commands
+
+The only place this package states sources and install commands. Re-check anything older than 90 days before installing.
+
+**Verification levels**
+- **R**: repository cloned and its README/SKILL.md read on the date shown.
+- **W**: seen in web search results only; confirm on the official page before installing.
+- **U**: unverified. Do not present a command; find the official source first.
+
+Run `../references/install-safety.md` before any command below. Commands are shown in **project scope** where the tool supports it; global variants need a separate yes.
+
+## Workflow skills
+
+| Tool | Canonical source | Install (as documented) | Needs | Hooks / side effects | Lvl · date |
+|---|---|---|---|---|---|
+| Superpowers | `github.com/obra/superpowers` | Claude Code: `/plugin install superpowers@claude-plugins-official` · Codex: Plugins → official marketplace · Muse: `muse plugins install ./superpowers` then `muse plugins approve superpowers` | — | SessionStart hook injects `using-superpowers` in hook-based hosts (always-on) | R · 2026-12-18 |
+| mattpocock skills (use `grill-me` / `grilling` only) | `github.com/mattpocock/skills` | Claude Code: `claude plugin install mattpocock-skills@claude-plugins-official` · Codex: `codex plugin marketplace add mattpocock/skills` then `codex plugin add mattpocock-skills@mattpocock` · Others: `npx skills@latest add mattpocock/skills -a <agent>` | — | `grill-me` is user-invoked only (`disable-model-invocation: true`); it calls `grilling` | R · 2026-12-18 |
+
+Other repositories also publish skills named `grill-me`. Use the one above unless the user picks another.
+
+## Design skills and libraries
+
+| Tool | Canonical source | Install (as documented) | Needs | Hooks / side effects | Lvl · date |
+|---|---|---|---|---|---|
+| Hallmark | `github.com/Nutlope/hallmark` (Together AI) | `npx skills add nutlope/hallmark` (add `-g` for global) · One host: `--agent claude-code` / `codex` · Claude plugin: `/plugin marketplace add nutlope/hallmark` then `/plugin install hallmark@hallmark` | Node 18+; browser checks need `puppeteer-core` + Chrome | Optional `install-hook.mjs` adds an edit-time check | R · 2026-12-18 |
+| UI/UX Pro Max | `github.com/nextlevelbuilder/ui-ux-pro-max-skill` | Claude plugin: `/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill` then `/plugin install ui-ux-pro-max@ui-ux-pro-max-skill` · CLI: `npm install -g ui-ux-pro-max-cli` then `uipro init --ai claude` (or `codex`, …) | **Python 3** | `--persist` writes `design-system/` | R · 2026-12-18 |
+| Impeccable | `github.com/pbakaus/impeccable` | `npx impeccable install` (asks project vs global and offers the hook) · Claude plugin: `/plugin marketplace add pbakaus/impeccable` · Muse: copy `workspace/custom-skills/impeccable` to `~/workspace/custom-skills/` | Node for `npx`; engine binary downloads to `~/.impeccable/bin/` | Optional after-edit hook (Codex: approve in `/hooks`); writes `PRODUCT.md`, `DESIGN.md`, `.impeccable/` | R · 2026-12-18 |
+| Taste Skill | `github.com/Leonxlnx/taste-skill` | `npx skills add Leonxlnx/taste-skill --skill design-taste-frontend` · Claude plugin: `/plugin marketplace add Leonxlnx/taste-skill` then `/plugin install taste-skill@taste-skill` · Codex: `codex plugin marketplace add Leonxlnx/taste-skill` then `codex plugin add taste-skill@taste-skill` | Node | **Stop hook** runs `scripts/gate.mjs` in the full kit | R · 2026-12-18 |
+| Frontend Design | `github.com/anthropics/skills` → `skills/frontend-design` (same file in `anthropics/claude-plugins-official`) | Listed as plugin `frontend-design` in the official Claude Code marketplace; exact install command not verified (U) | — | Guidance only; no scripts or hooks | R (SKILL.md) · 2026-12-18 |
+| Astryx | `github.com/meta/astryx` | Project deps `@astryxdesign/core` + `@astryxdesign/cli` (same pinned version) | Node | Ships its own skill; `astryx init` can write agent docs | R · 2026-12-18 (install steps: U) |
+| Hairline | `github.com/lucasmarkes/hairline` | Project dependency: `npm i @lucasmarkes/hairline` · shadcn: `npx shadcn@latest add https://hairline.lucasmarkes.com/r/hairline.json` | Node; React 18+ only for the React entry | 33 pointer-reactive line figures; no dependencies. A separate agent skill was not verified | R (README) · 2026-12-18 |
+| 21st MCP (formerly Magic MCP) | `21st.dev/mcp` · `github.com/21st-dev/magic-mcp` | `npx @21st-dev/cli@latest init --client <claude\|codex\|…>` · Claude Code plugin: `/plugin install 21st --marketplace 21st-dev/magic-mcp` | **21st.dev account**: OAuth sign-in on first use (or an API key; old Magic keys were reset) | Component `search` / `get_component` work without AI access; `generate` needs paid AI access | R (README) · 2026-12-18 |
+
+## Code understanding
+
+| Tool | Canonical source | Install (as documented) | Needs | Hooks / side effects | Lvl · date |
+|---|---|---|---|---|---|
+| Serena | `github.com/oraios/serena` (docs: `docs/02-usage/`) | Not from MCP/plugin marketplaces (README warns they are outdated). Install: `uv tool install -p 3.13 serena-agent`, then `serena init` · Claude Code, this project only: `claude mcp add serena -- serena start-mcp-server --context claude-code --project "$(pwd)"` (the `--scope user` variant is global) · Codex: `serena setup codex`, which writes `~/.codex/config.toml` (global) | `uv`; language server per language (e.g. Java); JetBrains plugin is paid | Project config/memories under the project; Codex setup edits global config | R · 2026-12-18 |
+| Understand Anything | `github.com/KnowifyLab/Understand-Anything` | Claude Code: `/plugin marketplace add KnowifyLab/Understand-Anything` then `/plugin install understand-anything` · Other hosts: `install.sh` / `install.ps1` from the repo (download and read; do not pipe) | Many tokens on the first run in large repos | Writes `.ua/`; `--auto-update` adds a post-commit hook | R · 2026-12-18 |
+
+## Docs, browser, deployment
+
+| Tool | Canonical source | Notes | Lvl |
+|---|---|---|---|
+| Context7 | U (commonly `upstash/context7`) | May require sign-in/API key depending on host | U |
+| Playwright (test library) | U (`playwright.dev`) | Standard project devDependency | U |
+| Playwright MCP | U | Agent-driven browser | U |
+| Chrome DevTools MCP | `github.com/ChromeDevTools/chrome-devtools-mcp` (npm `chrome-devtools-mcp`) | MCP config: `npx -y chrome-devtools-mcp@latest --no-usage-statistics` · Claude Code plugin: `/plugin marketplace add ChromeDevTools/chrome-devtools-mcp` then `/plugin install chrome-devtools-mcp@chrome-devtools-plugins` · Codex: `codex plugin marketplace add ChromeDevTools/chrome-devtools-mcp` then `codex plugin add chrome-devtools-mcp@chrome-devtools-plugins`. Needs Node LTS, npm, Chrome stable. Tools include `lighthouse_audit` (a11y, SEO, best practices), performance traces, console, network, screenshots. **Privacy:** usage statistics to Google are on by default (pass `--no-usage-statistics`); performance tools may send trace URLs to the CrUX API (`--no-performance-crux`); the agent can read everything in that browser, so use a separate profile, not one signed in to personal accounts | R (README, tool reference) · 2026-12-18 |
+| Deployment plugins | Provider's own docs | Choose only after the user names a provider | U |
+
+## Hosts
+
+| Host | Facts | Lvl |
+|---|---|---|
+| Muse (Meta's personal agent) | Skills in `~/workspace/custom-skills/<name>/` (user scope only); reads `name` and `description`; no lifecycle hooks or native subagents; reads `~/AGENTS.md`; plugins via `muse plugins install` / `approve` | R (Impeccable, Superpowers docs) · 2026-12-18 |
+| Dots | No official documentation found | U |

@@ -1,0 +1,38 @@
+# Changelog
+
+## 0.2.0 — 2026-12-18
+Based on the Claude review of 0.1.1 (`docs/reviews/CLAUDE_REVIEW_RESULT_v0.1.1.md`) and the user's corrections during the rewrite.
+
+### Added
+- `references/install-safety.md`: source, pin, read hooks/scripts/installers, project scope, secrets (P0-1).
+- `catalog/sources.md`: canonical sources, documented install commands, needs, hooks, verification level and date (P0-2).
+- `references/precedence.md`: one question engine (grilling), Superpowers for planning/TDD/debugging, one design generator per project (P0-3, P1-2).
+- Workflow: quick triage → grilling fills a recipe brief → route by deliverable → skill set (스킬 모음) → approval → install → run.
+- Recipes `direct`, `bugfix-small`, `debug-incident`; step 0 routing that allows zero tools (P1-6, P2).
+- Recipe `phone-widget` (home-screen widget, iOS/Android) built only from curated tools; device testing is a manual checklist because the list has no device tool.
+- A 스킬 모음 box (기본 / 상황별 / 안 씀) at the top of every recipe, and a group per recipe.
+- `scripts/project-check.mjs`: read-only size check; new projects start without Serena and Understand Anything, the check recommends them later. Optional project-scoped Claude Code hook documented, not installed.
+- Design skill selection rules from each skill's SKILL.md: Hallmark (new sites, SaaS screens), Taste Skill (material-led pages), Impeccable (existing UI, native screens), Frontend Design (no Node), UI/UX Pro Max optional reference.
+- Serena install commands verified from its official docs; 21st MCP, Hairline and Frontend Design raised to level R from their official READMEs/SKILL.md.
+- `references/prd-roadmap-mvp.md`: new work runs PRD → short ROADMAP (MVP / v1 / Later) → one approval → MVP only. User preference `workflow:` turns it off.
+- Index rules: "site or app" starts as a mobile-first web app; login decides `mini-app` vs `saas`; outside APIs add docs lookup and key/cost approvals; location data triggers security review; in-product AI borrows failure tests and a cost cap.
+- `docs/examples/date-course-outfit.md` (repository root): walk-through for a request no recipe names.
+- PRD sections: Decisions, Accepted risks, Open questions. ROADMAP template shortened to MVP / v1 / Later with acceptance criteria per phase.
+- `user-preferences.example.md`: exclusions (Unslop), defaults, size thresholds (P1-7).
+
+### Changed
+- Recommendations are limited to the curated list; anything else is reported as "정리된 목록에 없음".
+- UI/UX Pro Max is no longer a default anywhere; it needs Python 3 and is a reference, not a builder.
+- Design tools reclassified: Hallmark and Taste Skill generate and overlap, so only one per project (P1-3, P1-4).
+- `DESIGN.md` never overwritten; the owning tool's format wins (P1-5).
+- Host matrix: Claude Code, Codex and Muse verified; Dots and ChatGPT unverified with a manual fallback (P1-8).
+- Grill-me documented as user-invoked (`/grill-me`); the agent invokes `grilling` (P1-1).
+
+### Removed
+- Recipes `mobile-app`, `pwa`, `desktop-program`, `game` and their tools (Expo Skills, Mobile MCP, Supabase MCP, MCP Server Tauri, Claude Code Game Studios, Godot AI, MCP for Blender). They were copied from a third-party catalog and are not in the curated list. Such requests now get the nearest recipe and a plain note about what the list cannot cover.
+- Alternatives outside the list (`diagnosing-bugs`, `grill-with-docs`, a Korean copy role).
+- Superpowers `brainstorming` as a default step (it duplicated grilling's questions).
+
+### Moved out of the skill
+- `catalog/learning-inventory.md` → `docs/learning-inventory.md`
+- `reviews/` → `docs/reviews/`

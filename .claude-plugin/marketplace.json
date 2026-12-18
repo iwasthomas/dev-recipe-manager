@@ -1,0 +1,17 @@
+{
+  "name": "dev-recipe-manager",
+  "owner": { "name": "iwasthomas" },
+  "metadata": { "description": "Dev Recipe Manager: pick the right agent skills for what you are building." },
+  "plugins": [
+    {
+      "name": "dev-recipe-manager",
+      "source": "./skills",
+      "strict": false,
+      "skills": ["./dev-recipe-manager"],
+      "description": "Describe what you want to build and get a skill set picked from a curated list, with PRD, ROADMAP and MVP-first steps.",
+      "version": "0.2.0",
+      "license": "MIT",
+      "category": "development"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# Recipe: Landing page
+Group: Website
+Use when: one page that introduces one product, event or shop and gets the visitor to press one button.
+Done when: a deployed page and the plan document it was built from.
+
+## 스킬 모음
+- 기본: Hallmark · Chrome DevTools MCP
+- 상황별: 21st MCP (a specific component is missing; needs an account) · Hairline (pointer-reactive line figures) · Taste Skill instead of Hallmark (photos or artwork lead the page)
+- 안 씀: auth, database, Serena, Superpowers pipeline, a second design generator
+
+## Steps
+### 1. Plan · no tool
+Prompt (ko):
+> 코드는 아직 쓰지 말고 계획 문서부터 써 줘. 이 페이지를 볼 사람, 한 문장 가치, 방문자가 누를 버튼 하나, 섹션 순서, 출시 전에 확인할 것을 담아 줘. 모르는 내용은 지어내지 말고 질문으로 남겨 줘.
+
+Point: Design and checks then work from the same brief; open questions stop invented copy.
+
+### 2. Design · role `design-generator` · default **Hallmark**
+Prompt (ko):
+> Hallmark로 계획 문서대로 랜딩 페이지를 만들어 줘. 로고와 사진은 assets 폴더 것을 쓰고, 가격·날짜·고객 수처럼 문서에 없는 정보는 넣지 말고 자리만 표시해 줘.
+
+Point: Hallmark refuses invented facts and lints its own output.
+Use instead when: the user does not like the Hallmark draft, or photos or artwork lead the page → **Taste Skill** · the page already exists → `ui-redesign.md` with **Impeccable** · wants palette/font data first and Python is available → add **UI/UX Pro Max** as a reference only.
+
+### 3. Optional extras
+- Missing a specific component → role `component-source` (21st MCP, needs account).
+- Line figures that react to the pointer → role `motion-effect` (Hairline).
+
+### 4. Check · role `browser-check` · default **Chrome DevTools MCP**
+Prompt (ko):
+> 개발 서버를 모바일 크기로 열어 Lighthouse 검사를 돌리고 접근성과 SEO 실패 항목을 고칠 순서대로 정리해 줘. 하나씩 고치고 다시 검사하되, 못 고친 항목은 이유와 함께 남겨 줘.
+
+### 5. Deploy · role `deployment`
+Prompt (ko):
+> 내가 고른 호스팅에 배포하고, 배포된 주소에서 버튼 링크와 이미지가 모두 열리는지 확인해 줘.
+
+## Approval gates
+Installing tools, 21st account/API key, deploying.
+
+## Avoid
+Auth, database, Serena, Superpowers pipeline, more than one design generator.
