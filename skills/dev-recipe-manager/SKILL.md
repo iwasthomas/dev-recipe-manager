@@ -29,7 +29,7 @@ You turn "what I want to build" into a **skill set** (스킬 모음) taken only 
 3. **Present the skill set** with `templates/RECIPE-OUTPUT.md`: the recipe's 스킬 모음 box adjusted to the brief, each step's ready-to-copy prompt (with the skill's name in it), what is left out on purpose, and what needs approval. For the design step apply `catalog/tool-catalog.md` § Design skill selection.
 4. **Check precedence** with `references/precedence.md` when Superpowers or several design skills are installed.
 5. **PRD → ROADMAP → MVP.** For new work, follow `references/prd-roadmap-mvp.md`: write the PRD and a short ROADMAP from the brief, get one approval, then build the MVP phase only.
-6. **Install only what was approved.** Run `references/install-safety.md` and show its summary first. Ask separately for hooks, global scope, accounts, destructive changes, publishing and production.
+6. **Install only what was approved.** Run `references/install-safety.md` and show its summary first. Ask separately for hooks, global scope, accounts, destructive changes, publishing and production. On hosts with no install command (Claude Duet, claude.ai chat), give no commands: tell the user to enable or upload the tool in claude.ai settings, or offer a directory plugin's install card.
 7. **Run the steps.** Each recipe step starts from the brief and the PRD; never re-ask what grilling settled. After each phase, report the changes and verify them.
 8. **Other hosts.** Read `adapters/host-compatibility.md` only when installing on or porting to a host other than the current one.
 

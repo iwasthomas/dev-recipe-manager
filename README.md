@@ -150,6 +150,15 @@ See [`adapters/host-compatibility.md`](skills/dev-recipe-manager/adapters/host-c
 </details>
 
 <details>
+<summary>Claude Duet</summary>
+
+<br />
+
+Upload `skills/dev-recipe-manager/` as a ZIP in claude.ai. Skills on your account show up in Claude Duet too. Duet has no `/plugin` command, so the skill picks the set and writes the PRD and ROADMAP, and for each install it tells you what to enable or upload in claude.ai settings, or shows an install card for plugins in Anthropic's directory. Hooks are not available there. Not run end to end in Duet yet; see the [host table](skills/dev-recipe-manager/adapters/host-compatibility.md).
+
+</details>
+
+<details>
 <summary>Cloud sessions and the Claude app</summary>
 
 <br />
@@ -167,7 +176,7 @@ To use it in the cloud, copy `skills/dev-recipe-manager/` into the project repo 
 
 Cloud environments ship with Node 22 and allow npm and GitHub by default. A tool that needs another host can fail with "Host not allowed" until you add the domain in the environment settings.
 
-Not verified: how a repo that only lists `enabledPlugins` behaves in the cloud, and whether Claude Duet can run this skill.
+Not verified: how a repo that only lists `enabledPlugins` behaves in the cloud.
 
 </details>
 
@@ -188,7 +197,7 @@ Copy `user-preferences.example.md` to `user-preferences.md` next to `SKILL.md`. 
 
 ## Status
 
-Version 0.2.0. Tested end to end in Claude Code: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex and Muse paths follow those tools' documentation and have not been run yet. See the [changelog](CHANGELOG.md).
+Version 0.2.0. Tested end to end in Claude Code: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
 
 ## Disclaimer
 

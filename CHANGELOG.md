@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Claude Duet in the host matrix (`adapters/host-compatibility.md`): install by uploading the skill ZIP to the claude.ai account, no `/plugin`, no hooks. Account skills were seen loading in a Duet session (L3 for the host); this skill itself is not yet run there (U).
+- Size check on Duet: Node 22 present and `project-check.mjs` ran once in a Duet task's cloud workspace; Duet's main chat not checked.
+- Install step on hosts with no install command (Duet, claude.ai chat): recommend, then point to claude.ai settings or a directory plugin's install card, instead of giving commands (`SKILL.md` step 6).
+- README / README.ko: a Claude Duet install section; the cloud section no longer lists Duet as unverified.
+
 ## 0.2.0 — 2026-12-18
 Based on the Claude review of 0.1.1 (`docs/reviews/CLAUDE_REVIEW_RESULT_v0.1.1.md`) and the user's corrections during the rewrite.
 
