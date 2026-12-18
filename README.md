@@ -155,7 +155,7 @@ Skills you already have can compete with this one. Check these first.
 
 - **Keep one design generator.** Anything that answers "build a new UI" can fire instead of Hallmark. The Anthropic `frontend-design` plugin is the usual culprit: its description matches almost every UI request. Turn it off, along with any other design skill, while you use Hallmark. Or name the tool in your prompt: "Use Hallmark to…".
 - **Don't stack TDD and debugging skills.** Superpowers and mattpocock/skills each ship a test-first skill and a debugging skill. Pick one set, or the agent may follow either one.
-- **Keep grill-me.** Dev Recipe Manager asks its brief questions through the `grilling` skill from mattpocock/skills. Don't disable that plugin. Without it, this skill asks the questions itself.
+- **Keep grill-me if you can.** It is not required, but it is recommended. Dev Recipe Manager asks its brief questions through the `grilling` skill from mattpocock/skills, which proposes a recommended answer for each question. Without it, this skill asks the same questions itself in one message, with simpler wording.
 - **Watch for hooks.** Some tools add hooks that run on every turn. Taste Skill has a Stop hook, and Hallmark can add an edit hook. Dev Recipe Manager shows each hook before installing and asks for a separate yes.
 - **Keep the enabled set small.** Every enabled skill puts its name and description into context at the start of each session. Turn off what you rarely use.
 - **Use a coding agent.** In a plain chat window, install commands and the size-check script may not run. Claude Code, the Code tab of the Claude app, and Codex are the supported places.
