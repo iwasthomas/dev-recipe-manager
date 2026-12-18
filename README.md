@@ -1,41 +1,82 @@
 **English** · [한국어](README.ko.md)
 
-# Dev Recipe Manager
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.svg" />
+    <img src="assets/wordmark.svg" alt="Dev Recipe Manager" width="520" />
+  </picture>
+</p>
 
-**Tell your coding agent what you want to build. It picks the skills.**
+<p align="center">
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-e5533d?style=flat" alt="Version 0.2.0" /></a>
+  &nbsp;
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT License" /></a>
+  &nbsp;
+  <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-24292f?style=flat" alt="Claude Code plugin" /></a>
+  &nbsp;
+  <a href="#install"><img src="https://img.shields.io/badge/Codex-skill-24292f?style=flat" alt="Codex skill" /></a>
+  &nbsp;
+  <a href="#recipes"><img src="https://img.shields.io/badge/recipes-12-24292f?style=flat" alt="12 recipes" /></a>
+</p>
 
-There are a lot of good agent skills and MCP servers now: design generators, planning workflows, code navigators, browser tools. Several of them claim the same job, some load on every session, and a few install hooks. Dev Recipe Manager is one skill that sits on top of a **curated list** of them. You describe the outcome; it asks a few questions, picks a recipe, and hands you the smallest skill set that fits, with a ready-to-copy prompt for every step.
-
-Nothing is installed, connected or deployed until you say yes to that exact action.
+**Dev Recipe Manager** lets your coding agent choose the skills for you. Say what you want to build. It asks a few questions, picks a recipe and hands back the smallest set of skills that fits, from a curated list. Every step comes with a prompt you can copy. Nothing is installed until you approve it.
 
 ```
-"I want a site or app that suggests a date course and what to wear for the weather."
-        │
-        ▼
- grill-me ──► recipe brief      web or app? login? location? which data APIs?
-        │
-        ▼
- recipe ────► mini-app  + security review (location) + docs lookup (weather/places APIs)
-        │
-        ▼
- skill set ─► Hallmark · Superpowers · Context7 · Chrome DevTools MCP
-              left out on purpose: Serena, Understand Anything (new codebase)
-        │
-        ▼
- PRD.md → ROADMAP.md (MVP / v1 / Later) → "Approve and start the MVP?"
+/plugin marketplace add iwasthomas/dev-recipe-manager
+/plugin install dev-recipe-manager@dev-recipe-manager
 ```
 
-The full walk-through of this example is in [`docs/examples/date-course-outfit.md`](docs/examples/date-course-outfit.md) (in Korean).
+<p align="center">
+  <img src="assets/flow-en.svg" width="100%" alt="A request for a date-course app goes through grill-me questions, the mini-app recipe and a four-tool skill set, then PRD and ROADMAP, and stops for approval before the MVP" />
+</p>
 
-## What it does
+<p align="center">
+  <a href="docs/examples/date-course-outfit.md">Full walk-through of this example</a> · <a href="#how-it-works">How it works</a> · <a href="#recipes">Recipes</a> · <a href="#install">Install options</a>
+</p>
 
-- **Asks once, then stays quiet.** One [grill-me](https://github.com/mattpocock/skills) session fills a short brief: what you are building, new or existing, sensitive data, how much UI, platform. Later steps never ask the same thing again.
-- **Picks from a curated list only.** If something is not on the list, it says so instead of recommending a random tool.
-- **Zero tools is a valid answer.** A VAT calculator gets built directly, with no PRD and no plugins.
-- **PRD → ROADMAP → MVP.** New work gets a one-screen PRD and a three-phase roadmap. After one approval, the agent builds the MVP only.
-- **One design generator per project.** Hallmark makes the first draft. If you don't like it, the agent offers to switch the project to Taste Skill. It never runs both on the same page.
-- **Grows with the project.** New projects start lean. A read-only size check (`scripts/project-check.mjs`) suggests Serena, Understand Anything, Playwright or a security review once the codebase gets big enough to need them.
-- **Approval gates everywhere.** Installs, hooks, global settings, accounts, API keys, deploys and production access each need their own yes. Install commands come only from a source registry that records where each command was verified and when.
+## Why
+
+Agent skills and MCP servers keep multiplying: design generators, planning workflows, code navigators, browser tools. Several claim the same job. Some load into every session, and a few install hooks. Picking among them every time is a chore, and it is easy to install two that fight.
+
+Dev Recipe Manager is one skill on top of a curated list. It knows which tool covers which job, and when a tool is not worth its cost.
+
+## Try it
+
+**Example prompt**
+
+> Pick the skill set for a site or app that suggests a date course and what to wear for the weather. Ask before installing anything.
+
+Korean works too: `Dev Recipe Manager로 [만들 것]을 만들 스킬 모음을 골라 줘.`
+
+## How it works
+
+**Ask once.** One [grill-me](https://github.com/mattpocock/skills) session fills a short brief: what you are building, new or existing code, sensitive data, how much UI, which platform. Later steps never ask the same thing again.
+
+**Pick from the list only.** If the job needs a tool that is not on the list, it says so instead of recommending a random one. Zero tools is a valid answer too: a VAT calculator gets built directly, with no PRD and no plugins.
+
+**PRD → ROADMAP → MVP.** New work starts with a one-screen PRD and a three-phase roadmap (MVP, v1, later). After a single approval, the agent builds the MVP only. Unknowns go to open questions instead of being guessed.
+
+**One design generator per project.** Hallmark makes the first draft. If you don't like it, the agent offers to switch the project to Taste Skill and rebuild from the same brief. It never runs both on one page.
+
+**Grow with the project.** New projects start lean. A read-only size check (`scripts/project-check.mjs`) suggests Serena, Understand Anything, Playwright or a security review once the code is big enough to need them.
+
+**Approve each step.** Installs, hooks, global settings, accounts, API keys, deploys and production access each need their own yes. Install commands come only from a source registry that records where and when each one was checked.
+
+<details>
+<summary>What you get back</summary>
+
+<br />
+
+| Part | What it holds |
+|---|---|
+| Brief | Deliverable, new or existing, size, sensitive data, UI and material, platform, deploy target |
+| Skill set | Each tool, its job, and whether it is installed, needs installing, needs an account, or is unverified |
+| Steps | One prompt per step, ready to copy, with "use this instead when…" |
+| Left out | Tools skipped on purpose, and why |
+| Approvals | Every install, key, account or deploy that needs your yes |
+| First step | What to do right now |
+
+</details>
 
 ## Recipes
 
@@ -51,65 +92,75 @@ The full walk-through of this example is in [`docs/examples/date-course-outfit.m
 | Agent | `ai-agent` | Chatbots, tool-using agents, automations |
 | None | `direct` | Small, clear work: just build it |
 
-Requests that match none of these get the nearest recipe, plus a plain note about what the curated list cannot cover.
+A request that fits none of these gets the nearest recipe and a plain note about what the list cannot cover.
 
 ## The curated list
 
-| Role | Tool |
+| Job | Tools |
 |---|---|
 | Requirements | [grill-me / grilling](https://github.com/mattpocock/skills) |
 | Planning, TDD, debugging | [Superpowers](https://github.com/obra/superpowers) |
-| Design (new) | [Hallmark](https://github.com/Nutlope/hallmark) → [Taste Skill](https://github.com/Leonxlnx/taste-skill) |
-| Design (existing UI, native screens) | [Impeccable](https://github.com/pbakaus/impeccable) |
-| Design (guidance only) | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
+| New UI | [Hallmark](https://github.com/Nutlope/hallmark) first, then [Taste Skill](https://github.com/Leonxlnx/taste-skill) |
+| Existing UI, native screens | [Impeccable](https://github.com/pbakaus/impeccable) |
+| Design guidance only | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
 | Design reference data (optional) | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
-| Design system / components / effects | [Astryx](https://github.com/meta/astryx) · [21st MCP](https://github.com/21st-dev/magic-mcp) · [Hairline](https://github.com/lucasmarkes/hairline) |
-| Code navigation / architecture map | [Serena](https://github.com/oraios/serena) · [Understand Anything](https://github.com/KnowifyLab/Understand-Anything) |
+| Design system, components, effects | [Astryx](https://github.com/meta/astryx) · [21st MCP](https://github.com/21st-dev/magic-mcp) · [Hairline](https://github.com/lucasmarkes/hairline) |
+| Code navigation, architecture map | [Serena](https://github.com/oraios/serena) · [Understand Anything](https://github.com/KnowifyLab/Understand-Anything) |
 | Docs lookup | Context7 |
-| Browser checks / E2E | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) · Playwright |
+| Browser checks, E2E | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) · Playwright |
 
-None of these are bundled. Dev Recipe Manager only names them and, after your approval, installs them from their own sources. Their licences, hooks and data collection are listed in [`catalog/sources.md`](skills/dev-recipe-manager/catalog/sources.md).
+None of these ship with this repository. Dev Recipe Manager names them and, after your approval, installs them from their own sources. Their licences, hooks and data collection are listed in [`catalog/sources.md`](skills/dev-recipe-manager/catalog/sources.md).
 
 ## Install
 
-**Claude Code (plugin)**
+Run these inside Claude Code. The skill is namespaced as `dev-recipe-manager:`, so it does not collide with your other skills.
+
 ```
 /plugin marketplace add iwasthomas/dev-recipe-manager
 /plugin install dev-recipe-manager@dev-recipe-manager
 ```
 
-**Claude Code / Codex (copy the skill)**
-- Claude Code: copy `skills/dev-recipe-manager/` to `.claude/skills/` in your project (or `~/.claude/skills/` for all projects).
-- Codex: copy it to `.agents/skills/` (or `~/.agents/skills/`).
+Works best with grill-me from [mattpocock/skills](https://github.com/mattpocock/skills) installed. Without it, the skill asks the brief questions itself.
 
-**Other agents**
-See [`adapters/host-compatibility.md`](skills/dev-recipe-manager/adapters/host-compatibility.md): Muse is supported, and hosts without skill support can use a manual fallback.
+<details>
+<summary>Claude Code, without the plugin</summary>
 
-Works best with grill-me ([mattpocock/skills](https://github.com/mattpocock/skills)) already installed. Without it, the skill asks the brief questions itself.
+<br />
 
-## Try it
+Copy `skills/dev-recipe-manager/` into `.claude/skills/` in your project, or into `~/.claude/skills/` for every project.
 
-```
-Dev Recipe Manager로 [what you want to build]을 만들 스킬 모음을 골라 줘.
-Pick the skill set for [what you want to build]. Ask before installing anything.
-```
+</details>
+
+<details>
+<summary>Codex</summary>
+
+<br />
+
+Copy `skills/dev-recipe-manager/` into `.agents/skills/` in your project, or into `~/.agents/skills/`. Call it with `$dev-recipe-manager` or just describe what you want to build.
+
+</details>
+
+<details>
+<summary>Muse and other agents</summary>
+
+<br />
+
+See [`adapters/host-compatibility.md`](skills/dev-recipe-manager/adapters/host-compatibility.md). Muse reads the skill from `~/workspace/custom-skills`. Agents without skill support can paste `SKILL.md` and the chosen recipe by hand.
+
+</details>
 
 ## Make it yours
 
-Copy `user-preferences.example.md` to `user-preferences.md` next to `SKILL.md`. There you can:
-- exclude tools;
-- change the design order;
-- turn off the PRD/ROADMAP step;
-- set the size thresholds for the project check.
+Copy `user-preferences.example.md` to `user-preferences.md` next to `SKILL.md`. There you can exclude tools, change the design order, turn off the PRD and ROADMAP step, and set the size thresholds for the project check.
 
 ## Status
 
-`v0.2.0`. Tested end to end in Claude Code: a new-app request went through grill-me, the recipe, the skill set, and PRD and ROADMAP, with nothing installed. Codex and Muse install paths come from those tools' documentation and have not been run yet. See [`CHANGELOG.md`](CHANGELOG.md).
+Version 0.2.0. Tested end to end in Claude Code: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex and Muse paths follow those tools' documentation and have not been run yet. See the [changelog](CHANGELOG.md).
 
 ## Disclaimer
 
-This project is not affiliated with, or endorsed by, the authors of the tools it lists. Tool names belong to their owners. Install commands were copied from each project's own documentation on the date shown in `sources.md`; check the source before installing.
+This project is not affiliated with or endorsed by the authors of the tools it lists. Tool names belong to their owners. Install commands were copied from each project's own documentation on the date shown in `sources.md`. Check the source before installing.
 
 ## License
 
-[MIT](LICENSE). This covers the files in this repository only, not the tools it recommends.
+[MIT](LICENSE). It covers the files in this repository, not the tools it recommends.

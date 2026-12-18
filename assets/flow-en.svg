@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="414" viewBox="0 0 960 414">
+  <rect width="960" height="414" rx="14" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="959" height="413" rx="14" fill="none" stroke="#30363d"/>
+  <circle cx="28" cy="24" r="6" fill="#ff5f57"/><circle cx="48" cy="24" r="6" fill="#febc2e"/><circle cx="68" cy="24" r="6" fill="#28c840"/>
+  <text x="480" y="29" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'D2Coding', monospace" font-size="14" fill="#8b949e">claude · dev-recipe-manager</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'D2Coding', monospace" font-size="17">
+    <text x="28" y="72" fill="#79c0ff" font-weight="700">&gt;</text>
+    <text x="48" y="72" fill="#e6edf3" font-weight="600">A site or app that suggests a date course and what to wear.</text>
+    <text x="44" y="112" fill="#7ee787" font-weight="600">grill-me</text><text x="200" y="112" fill="#e6edf3" xml:space="preserve">Web or native app?</text><text x="500" y="112" fill="#e6edf3">→ mobile-first web</text>
+    <text x="200" y="142" fill="#e6edf3" xml:space="preserve">Login in the MVP?</text><text x="500" y="142" fill="#e6edf3">→ no</text>
+    <text x="200" y="172" fill="#e6edf3" xml:space="preserve">Where do places come from?</text><text x="500" y="172" fill="#e6edf3">→ a places API</text>
+    <text x="200" y="202" fill="#e6edf3" xml:space="preserve">Location?</text><text x="500" y="202" fill="#e6edf3">→ GPS, typed area if denied</text>
+    <text x="44" y="232" fill="#7ee787" font-weight="600">recipe</text><text x="200" y="232" fill="#ffb86b" xml:space="preserve">mini-app  + security review  + docs lookup</text>
+    <text x="44" y="262" fill="#7ee787" font-weight="600">skill set</text><text x="200" y="262" fill="#e6edf3" xml:space="preserve">Hallmark · Context7 · Chrome DevTools MCP · security-review</text>
+    <text x="44" y="292" fill="#7ee787" font-weight="600">left out</text><text x="200" y="292" fill="#8b949e" xml:space="preserve">Serena, Understand Anything (new codebase) · Superpowers (≤5 screens)</text>
+    <text x="44" y="322" fill="#7ee787" font-weight="600">wrote</text><text x="200" y="322" fill="#e6edf3" xml:space="preserve">PRD.md · ROADMAP.md   MVP → v1 → Later</text>
+    <rect x="28" y="356" width="904" height="36" rx="8" fill="#1f6feb" opacity="0.18"/>
+    <text x="44" y="380" fill="#79c0ff" font-weight="700">?</text>
+    <text x="68" y="380" fill="#e6edf3" font-weight="600">Lock the PRD and ROADMAP and start with the MVP?</text>
+    <text x="916" y="380" text-anchor="end" fill="#8b949e" font-size="14">nothing installed yet</text>
+  </g>
+</svg>

@@ -1,43 +1,80 @@
 [English](README.md) · **한국어**
 
-# Dev Recipe Manager
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.svg" />
+    <img src="assets/wordmark.svg" alt="Dev Recipe Manager" width="520" />
+  </picture>
+</p>
 
-**만들고 싶은 걸 말하면, 쓸 스킬은 에이전트가 고릅니다.**
+<p align="center">
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-e5533d?style=flat" alt="버전 0.2.0" /></a>
+  &nbsp;
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT 라이선스" /></a>
+  &nbsp;
+  <a href="#설치"><img src="https://img.shields.io/badge/Claude%20Code-plugin-24292f?style=flat" alt="Claude Code 플러그인" /></a>
+  &nbsp;
+  <a href="#설치"><img src="https://img.shields.io/badge/Codex-skill-24292f?style=flat" alt="Codex 스킬" /></a>
+  &nbsp;
+  <a href="#레시피"><img src="https://img.shields.io/badge/recipes-12-24292f?style=flat" alt="레시피 12개" /></a>
+</p>
 
-에이전트용 스킬과 MCP 서버가 많아졌습니다. 디자인 생성기, 기획 절차, 코드 탐색기, 브라우저 도구까지 다양합니다. 그런데 같은 일을 하겠다는 스킬이 여럿이고, 일부는 세션마다 자동으로 불러와지며, 훅을 설치하는 것도 있습니다.
-
-Dev Recipe Manager는 이런 도구 중 **엄선한 목록** 위에 얹는 스킬 하나입니다. 만들 결과물을 말하면 질문 몇 개로 범위를 좁히고, 레시피를 고른 뒤, 필요한 만큼만 묶은 스킬 모음을 줍니다. 단계마다 그대로 복사해 쓰는 요청 문장도 함께 줍니다.
-
-설치, 연결, 배포는 그 작업 하나하나에 "예"라고 답하기 전에는 하지 않습니다.
+**Dev Recipe Manager**는 코딩 에이전트가 쓸 스킬을 대신 골라 줍니다. 만들고 싶은 것을 말하면 질문 몇 개로 범위를 좁히고, 레시피를 고른 뒤, 엄선한 목록에서 꼭 필요한 스킬만 묶어 줍니다. 단계마다 그대로 복사해 쓰는 요청 문장도 함께 줍니다. 설치는 승인하기 전에는 하지 않습니다.
 
 ```
-"그날 데이트 코스랑 날씨에 맞는 옷을 추천해 주는 사이트나 어플을 만들려고 해."
-        │
-        ▼
- grill-me ──► 레시피 브리프    웹 또는 앱? 로그인? 위치 정보? 어떤 데이터 API?
-        │
-        ▼
- 레시피 ────► mini-app + 보안 검토(위치 정보) + 문서 조회(날씨·장소 API)
-        │
-        ▼
- 스킬 모음 ─► Hallmark · Superpowers · Context7 · Chrome DevTools MCP
-              일부러 뺀 것: Serena, Understand Anything (신규 프로젝트)
-        │
-        ▼
- PRD.md → ROADMAP.md (MVP / v1 / 나중) → "확정하고 MVP부터 시작할까요?"
+/plugin marketplace add iwasthomas/dev-recipe-manager
+/plugin install dev-recipe-manager@dev-recipe-manager
 ```
 
-이 예시를 처음부터 끝까지 따라간 기록은 [`docs/examples/date-course-outfit.md`](docs/examples/date-course-outfit.md)에 있습니다.
+<p align="center">
+  <img src="assets/flow-ko.svg" width="100%" alt="데이트 코스 앱 요청이 grill-me 질문, mini-app 레시피, 도구 네 개짜리 스킬 모음을 거쳐 PRD와 ROADMAP까지 만들고, MVP 시작 전에 승인을 묻는 흐름" />
+</p>
 
-## 하는 일
+<p align="center">
+  <a href="docs/examples/date-course-outfit.md">이 예시 전체 보기</a> · <a href="#동작-방식">동작 방식</a> · <a href="#레시피">레시피</a> · <a href="#설치">설치 방법</a>
+</p>
 
-- **질문은 한 번에 끝냅니다.** [grill-me](https://github.com/mattpocock/skills)로 짧은 브리프를 채웁니다. 무엇을 만드는지, 신규인지 기존인지, 민감 데이터가 있는지, UI 비중, 플랫폼을 묻습니다. 이후 단계는 같은 질문을 다시 하지 않습니다.
-- **정해진 목록에서만 고릅니다.** 목록에 없는 도구는 아무거나 추천하지 않고, 목록에 없다고 말합니다.
-- **도구 0개도 정답입니다.** 부가세 계산기 같은 작은 작업은 PRD도 플러그인도 없이 바로 만듭니다.
-- **PRD → ROADMAP → MVP 순서로 만듭니다.** 새 작업은 한 화면 분량의 PRD와 세 단계 로드맵부터 쓰고, 한 번 승인을 받은 뒤 MVP만 만듭니다.
-- **디자인 생성기는 프로젝트당 하나만 씁니다.** Hallmark로 첫 시안을 만들고, 마음에 들지 않으면 Taste Skill로 바꾸자고 제안합니다. 한 페이지에 둘을 같이 쓰지 않습니다.
-- **프로젝트와 함께 커집니다.** 신규 프로젝트는 가볍게 시작합니다. 코드가 커지면 읽기 전용 규모 점검(`scripts/project-check.mjs`)이 Serena, Understand Anything, Playwright, 보안 검토를 제안합니다.
-- **모든 곳에 승인 단계가 있습니다.** 설치, 훅, 전역 설정, 계정, API 키, 배포, 운영 환경 접근은 각각 따로 승인받습니다. 설치 명령은 출처 목록에서만 가져오고, 그 목록에는 명령마다 어디서, 언제 확인했는지 적혀 있습니다.
+## 왜 만들었나
+
+에이전트용 스킬과 MCP 서버가 계속 늘고 있습니다. 디자인 생성기, 기획 절차, 코드 탐색기, 브라우저 도구까지 있습니다. 같은 일을 하겠다는 도구가 여럿이고, 어떤 것은 세션마다 자동으로 불러와지며, 훅을 설치하는 것도 있습니다. 매번 골라 쓰기 번거롭고, 서로 충돌하는 두 개를 같이 설치하기도 쉽습니다.
+
+Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어떤 도구가 어떤 일을 맡는지, 그리고 언제 쓸 가치가 없는지 알고 있습니다.
+
+## 써 보기
+
+**요청 예시**
+
+> Dev Recipe Manager로 그날 데이트 코스랑 날씨에 맞는 옷을 추천해 주는 사이트나 앱을 만들 스킬 모음을 골라 줘. 설치는 내 승인을 받은 뒤에 해 줘.
+
+## 동작 방식
+
+**질문은 한 번에 끝냅니다.** [grill-me](https://github.com/mattpocock/skills)로 짧은 브리프를 채웁니다. 무엇을 만드는지, 신규인지 기존 코드인지, 민감 데이터, UI 비중, 플랫폼을 묻습니다. 이후 단계는 같은 질문을 다시 하지 않습니다.
+
+**목록 안에서만 고릅니다.** 목록에 없는 도구가 필요한 일이면 아무거나 추천하지 않고 목록에 없다고 말합니다. 도구 0개도 정답입니다. 부가세 계산기는 PRD도 플러그인도 없이 바로 만듭니다.
+
+**PRD → ROADMAP → MVP 순서로 만듭니다.** 새 작업은 한 화면 분량의 PRD와 세 단계 로드맵(MVP, v1, 나중)부터 씁니다. 한 번 승인을 받으면 MVP만 만듭니다. 모르는 것은 추측하지 않고 열린 질문으로 남깁니다.
+
+**디자인 생성기는 프로젝트당 하나입니다.** Hallmark로 첫 시안을 만들고, 마음에 들지 않으면 Taste Skill로 바꿔 같은 브리프로 다시 만들자고 제안합니다. 한 페이지에 둘을 같이 쓰지 않습니다.
+
+**프로젝트와 함께 커집니다.** 신규 프로젝트는 가볍게 시작합니다. 코드가 커지면 읽기 전용 규모 점검(`scripts/project-check.mjs`)이 Serena, Understand Anything, Playwright, 보안 검토를 제안합니다.
+
+**단계마다 승인받습니다.** 설치, 훅, 전역 설정, 계정, API 키, 배포, 운영 환경 접근은 각각 따로 "예"를 받아야 합니다. 설치 명령은 출처 목록에서만 가져오고, 그 목록에는 명령마다 어디서, 언제 확인했는지 적혀 있습니다.
+
+<details>
+<summary>결과로 받는 것</summary>
+
+<br />
+
+| 항목 | 내용 |
+|---|---|
+| 브리프 | 결과물, 신규 여부, 규모, 민감 데이터, UI와 자료, 플랫폼, 배포 위치 |
+| 스킬 모음 | 도구별 역할과 상태(이미 있음, 설치 필요, 계정 필요, 확인 필요) |
+| 단계 | 단계마다 복사해 쓰는 요청 문장과 "이럴 땐 이 도구" |
+| 일부러 뺀 것 | 쓰지 않는 도구와 그 이유 |
+| 승인 항목 | 설치, 키, 계정, 배포처럼 "예"가 필요한 모든 것 |
+| 첫 단계 | 지금 바로 할 일 |
+
+</details>
 
 ## 레시피
 
@@ -61,51 +98,62 @@ Dev Recipe Manager는 이런 도구 중 **엄선한 목록** 위에 얹는 스�
 |---|---|
 | 요구사항 정리 | [grill-me / grilling](https://github.com/mattpocock/skills) |
 | 계획, TDD, 디버깅 | [Superpowers](https://github.com/obra/superpowers) |
-| 디자인 (새로 만들기) | [Hallmark](https://github.com/Nutlope/hallmark) → [Taste Skill](https://github.com/Leonxlnx/taste-skill) |
-| 디자인 (기존 UI, 네이티브 화면) | [Impeccable](https://github.com/pbakaus/impeccable) |
-| 디자인 (지침만) | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
+| 새 UI | [Hallmark](https://github.com/Nutlope/hallmark) 먼저, 다음은 [Taste Skill](https://github.com/Leonxlnx/taste-skill) |
+| 기존 UI, 네이티브 화면 | [Impeccable](https://github.com/pbakaus/impeccable) |
+| 디자인 지침만 | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
 | 디자인 참고 데이터 (선택) | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
-| 디자인 시스템 / 컴포넌트 / 효과 | [Astryx](https://github.com/meta/astryx) · [21st MCP](https://github.com/21st-dev/magic-mcp) · [Hairline](https://github.com/lucasmarkes/hairline) |
-| 코드 탐색 / 구조 지도 | [Serena](https://github.com/oraios/serena) · [Understand Anything](https://github.com/KnowifyLab/Understand-Anything) |
+| 디자인 시스템, 컴포넌트, 효과 | [Astryx](https://github.com/meta/astryx) · [21st MCP](https://github.com/21st-dev/magic-mcp) · [Hairline](https://github.com/lucasmarkes/hairline) |
+| 코드 탐색, 구조 지도 | [Serena](https://github.com/oraios/serena) · [Understand Anything](https://github.com/KnowifyLab/Understand-Anything) |
 | 문서 조회 | Context7 |
-| 브라우저 확인 / E2E | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) · Playwright |
+| 브라우저 확인, E2E | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) · Playwright |
 
-이 저장소에는 위 도구가 하나도 들어 있지 않습니다. Dev Recipe Manager는 이름만 알려 주고, 승인을 받은 뒤 각 도구의 원래 출처에서 설치합니다. 도구별 라이선스, 훅, 데이터 수집 여부는 [`catalog/sources.md`](skills/dev-recipe-manager/catalog/sources.md)에 정리했습니다.
+이 저장소에는 위 도구가 하나도 들어 있지 않습니다. Dev Recipe Manager는 이름만 알려 주고, 승인을 받은 뒤 각 도구의 원래 출처에서 설치합니다. 도구별 라이선스, 훅, 데이터 수집 여부는 [`catalog/sources.md`](skills/dev-recipe-manager/catalog/sources.md)에 있습니다.
 
 ## 설치
 
-**Claude Code (플러그인)**
+Claude Code 안에서 실행합니다. 스킬 이름 앞에 `dev-recipe-manager:`가 붙어서 다른 스킬과 겹치지 않습니다.
+
 ```
 /plugin marketplace add iwasthomas/dev-recipe-manager
 /plugin install dev-recipe-manager@dev-recipe-manager
 ```
 
-**Claude Code / Codex (스킬 폴더 복사)**
-- Claude Code: `skills/dev-recipe-manager/`를 프로젝트의 `.claude/skills/`에 복사합니다. 모든 프로젝트에서 쓰려면 `~/.claude/skills/`에 복사합니다.
-- Codex: `.agents/skills/`(또는 `~/.agents/skills/`)에 복사합니다.
+[mattpocock/skills](https://github.com/mattpocock/skills)의 grill-me가 설치돼 있으면 가장 잘 동작합니다. 없으면 이 스킬이 브리프 질문을 직접 합니다.
 
-**다른 에이전트**
-[`adapters/host-compatibility.md`](skills/dev-recipe-manager/adapters/host-compatibility.md)를 보세요. Muse를 지원하고, 스킬을 지원하지 않는 환경에서는 수동 방식으로 쓸 수 있습니다.
+<details>
+<summary>Claude Code, 플러그인 없이</summary>
 
-grill-me([mattpocock/skills](https://github.com/mattpocock/skills))가 설치돼 있으면 가장 잘 동작합니다. 없으면 이 스킬이 브리프 질문을 직접 합니다.
+<br />
 
-## 써 보기
+`skills/dev-recipe-manager/`를 프로젝트의 `.claude/skills/`에 복사합니다. 모든 프로젝트에서 쓰려면 `~/.claude/skills/`에 복사합니다.
 
-```
-Dev Recipe Manager로 [만들고 싶은 것]을 만들 스킬 모음을 골라 줘. 설치는 내 승인을 받은 뒤에 해 줘.
-```
+</details>
+
+<details>
+<summary>Codex</summary>
+
+<br />
+
+`skills/dev-recipe-manager/`를 프로젝트의 `.agents/skills/`나 `~/.agents/skills/`에 복사합니다. `$dev-recipe-manager`로 부르거나, 만들 것을 그냥 말하면 됩니다.
+
+</details>
+
+<details>
+<summary>Muse와 다른 에이전트</summary>
+
+<br />
+
+[`adapters/host-compatibility.md`](skills/dev-recipe-manager/adapters/host-compatibility.md)를 보세요. Muse는 `~/workspace/custom-skills`에서 스킬을 읽습니다. 스킬을 지원하지 않는 에이전트는 `SKILL.md`와 고른 레시피를 직접 붙여 넣어 쓸 수 있습니다.
+
+</details>
 
 ## 내 방식으로 바꾸기
 
-`user-preferences.example.md`를 `SKILL.md` 옆에 `user-preferences.md`로 복사해서 고치면 됩니다. 바꿀 수 있는 것은 이렇습니다.
-- 쓰지 않을 도구
-- 디자인 생성기 순서
-- PRD·ROADMAP 단계 끄기
-- 규모 점검 기준값
+`user-preferences.example.md`를 `SKILL.md` 옆에 `user-preferences.md`로 복사해서 고칩니다. 쓰지 않을 도구, 디자인 생성기 순서, PRD·ROADMAP 단계 끄기, 규모 점검 기준값을 바꿀 수 있습니다.
 
 ## 상태
 
-`v0.2.0`입니다. Claude Code에서 처음부터 끝까지 시험했습니다. 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex와 Muse의 설치 경로는 각 도구의 문서를 따른 것이고, 아직 실제로 실행해 보지는 않았습니다. 바뀐 내용은 [`CHANGELOG.md`](CHANGELOG.md)에 있습니다.
+버전 0.2.0입니다. Claude Code에서 처음부터 끝까지 시험했습니다. 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex와 Muse 경로는 각 도구의 문서를 따른 것이고 아직 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
 ## 고지
 
@@ -113,4 +161,4 @@ Dev Recipe Manager로 [만들고 싶은 것]을 만들 스킬 모음을 골라 �
 
 ## 라이선스
 
-[MIT](LICENSE). 이 저장소에 있는 파일에만 적용되며, 추천하는 도구들에는 적용되지 않습니다.
+[MIT](LICENSE). 이 저장소의 파일에만 적용되며, 추천하는 도구들에는 적용되지 않습니다.

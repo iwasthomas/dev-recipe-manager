@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="414" viewBox="0 0 960 414">
+  <rect width="960" height="414" rx="14" fill="#0d1117"/>
+  <rect x="0.5" y="0.5" width="959" height="413" rx="14" fill="none" stroke="#30363d"/>
+  <circle cx="28" cy="24" r="6" fill="#ff5f57"/><circle cx="48" cy="24" r="6" fill="#febc2e"/><circle cx="68" cy="24" r="6" fill="#28c840"/>
+  <text x="480" y="29" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'D2Coding', monospace" font-size="14" fill="#8b949e">claude · dev-recipe-manager</text>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'D2Coding', monospace" font-size="17">
+    <text x="28" y="72" fill="#79c0ff" font-weight="700">&gt;</text>
+    <text x="48" y="72" fill="#e6edf3" font-weight="600">데이트 코스랑 날씨에 맞는 옷을 추천하는 사이트나 앱</text>
+    <text x="44" y="112" fill="#7ee787" font-weight="600">grill-me</text><text x="200" y="112" fill="#e6edf3" xml:space="preserve">웹인가 앱인가?</text><text x="500" y="112" fill="#e6edf3">→ 모바일 우선 웹</text>
+    <text x="200" y="142" fill="#e6edf3" xml:space="preserve">MVP에 로그인?</text><text x="500" y="142" fill="#e6edf3">→ 없음</text>
+    <text x="200" y="172" fill="#e6edf3" xml:space="preserve">장소 데이터는?</text><text x="500" y="172" fill="#e6edf3">→ 장소 API</text>
+    <text x="200" y="202" fill="#e6edf3" xml:space="preserve">위치 정보는?</text><text x="500" y="202" fill="#e6edf3">→ GPS, 거부하면 지역 입력</text>
+    <text x="44" y="232" fill="#7ee787" font-weight="600">recipe</text><text x="200" y="232" fill="#ffb86b" xml:space="preserve">mini-app  + 보안 검토  + 문서 조회</text>
+    <text x="44" y="262" fill="#7ee787" font-weight="600">skill set</text><text x="200" y="262" fill="#e6edf3" xml:space="preserve">Hallmark · Context7 · Chrome DevTools MCP · security-review</text>
+    <text x="44" y="292" fill="#7ee787" font-weight="600">left out</text><text x="200" y="292" fill="#8b949e" xml:space="preserve">Serena, Understand Anything (신규) · Superpowers (화면 5개 이하)</text>
+    <text x="44" y="322" fill="#7ee787" font-weight="600">wrote</text><text x="200" y="322" fill="#e6edf3" xml:space="preserve">PRD.md · ROADMAP.md   MVP → v1 → 나중</text>
+    <rect x="28" y="356" width="904" height="36" rx="8" fill="#1f6feb" opacity="0.18"/>
+    <text x="44" y="380" fill="#79c0ff" font-weight="700">?</text>
+    <text x="68" y="380" fill="#e6edf3" font-weight="600">PRD와 ROADMAP을 확정하고 MVP부터 시작할까요?</text>
+    <text x="916" y="380" text-anchor="end" fill="#8b949e" font-size="14">아직 설치한 것 없음</text>
+  </g>
+</svg>
