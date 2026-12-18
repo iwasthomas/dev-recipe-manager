@@ -12,6 +12,7 @@ The skill body is portable Markdown. Loading, tools, hooks and background work d
 | Claude Code | Project `.claude/skills/dev-recipe-manager/` · personal `~/.claude/skills/dev-recipe-manager/` | Automatic by description, or `/dev-recipe-manager` | Yes (settings files) | L2–L4 (paths consistent across Hallmark and Impeccable docs) | Plugins via `/plugin` |
 | Codex | Project `.agents/skills/dev-recipe-manager/` · personal `~/.agents/skills/dev-recipe-manager/` | Automatic, or `$dev-recipe-manager` | Yes; project hooks need `/hooks` approval | L2–L4 (same sources) | Plugins via `codex plugin marketplace add` |
 | Muse | `~/workspace/custom-skills/dev-recipe-manager/` (user scope only) | Automatic by description | **No** | L2 (Impeccable, Superpowers docs) | Reads only `name`/`description` from frontmatter, so the description carries the approval rule. Operating notes go in `~/AGENTS.md` |
+| Claude Duet | Upload the skill folder as a ZIP to your claude.ai account (the same skills list Claude chat uses) | Automatic by description | **No** | L3 for the host: skills on the account (for example `mattpocock-skills:grilling`) appear in a Duet session and its tools run. This skill itself has not been uploaded and run there yet (U) | No `/plugin` or CLI install. A missing tool is enabled or uploaded by the user in claude.ai settings; plugins in Anthropic's directory can be offered as an install card that the user presses |
 | ChatGPT Work / Skills | Not verified | — | — | L1 | Do not assume filesystem or CLI access |
 | Dots | Not verified | — | — | L1 | No official docs found. Use the manual fallback |
 
@@ -31,6 +32,7 @@ The skill body is portable Markdown. Loading, tools, hooks and background work d
 | Claude Code | Optional **project** SessionStart hook in `.claude/settings.json` (example below) | Hook = approval gate. Never the global `~/.claude/settings.json` |
 | Codex | Hooks exist and project hooks need `/hooks` approval; the exact config format was not verified (U) | Check Codex docs before writing one |
 | Muse | No hooks | Runs only through step 0 |
+| Claude Duet | No hooks; runs through step 0 | Node 22 was present in a Duet task's cloud workspace and the script ran there once (2026-12-18). Not checked in Duet's main chat (U) |
 
 Claude Code example, shown to the user for approval before it is written (path assumes this skill is installed at project scope):
 
@@ -49,3 +51,5 @@ The output lands in the session context, so the agent sees the recommendation wi
 ## Tool support differs too
 
 A recipe's default tool may not exist on the current host (for example hooks on Muse, Claude Code plugins on Codex). Then use the step's "use instead when…" entry or the step's prompt without the tool, and say which.
+
+On Claude Duet (and claude.ai chat) there is no install command, so the install step recommends instead of installing: name the tool, say whether it is already on the account, and tell the user to enable or upload it in claude.ai settings. For a plugin in Anthropic's directory, Duet can show an install card; the user presses it. Skip hook steps there.

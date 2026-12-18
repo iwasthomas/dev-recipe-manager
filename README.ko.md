@@ -148,6 +148,15 @@ Claude Code 안에서 실행합니다. 스킬 이름 앞에 `dev-recipe-manager:
 </details>
 
 <details>
+<summary>Claude Duet</summary>
+
+<br />
+
+`skills/dev-recipe-manager/`를 ZIP으로 만들어 claude.ai에 올립니다. 계정에 올린 스킬은 Claude Duet에서도 보입니다. Duet에는 `/plugin` 명령이 없어서, 이 스킬은 스킬 모음 고르기와 PRD·ROADMAP 작성까지 하고, 설치가 필요한 도구는 claude.ai 설정에서 켜거나 올리라고 안내합니다. Anthropic 디렉터리에 있는 플러그인은 설치 카드를 띄우고, 누르는 건 사용자입니다. 훅은 쓸 수 없습니다. Duet에서 처음부터 끝까지 실행해 보지는 않았습니다. [호스트 표](skills/dev-recipe-manager/adapters/host-compatibility.md)를 보세요.
+
+</details>
+
+<details>
 <summary>클라우드 세션과 Claude 앱</summary>
 
 <br />
@@ -165,7 +174,7 @@ Claude Code 안에서 실행합니다. 스킬 이름 앞에 `dev-recipe-manager:
 
 클라우드 환경에는 Node 22가 깔려 있고 npm과 GitHub는 기본으로 허용됩니다. 다른 호스트가 필요한 도구는 환경 설정에 도메인을 추가하기 전까지 "Host not allowed"로 실패할 수 있습니다.
 
-확인하지 못한 것: 저장소에 `enabledPlugins`만 적어 둔 경우 클라우드에서의 동작, 그리고 Claude Duet이 이 스킬을 실행할 수 있는지.
+확인하지 못한 것: 저장소에 `enabledPlugins`만 적어 둔 경우 클라우드에서의 동작.
 
 </details>
 
@@ -186,7 +195,7 @@ Claude Code 안에서 실행합니다. 스킬 이름 앞에 `dev-recipe-manager:
 
 ## 상태
 
-버전 0.2.0입니다. Claude Code에서 처음부터 끝까지 시험했습니다. 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex와 Muse 경로는 각 도구의 문서를 따른 것이고 아직 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
+버전 0.2.0입니다. Claude Code에서 처음부터 끝까지 시험했습니다. 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
 ## 고지
 
