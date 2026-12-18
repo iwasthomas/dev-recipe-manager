@@ -147,6 +147,28 @@ Claude Code 안에서 실행합니다. 스킬 이름 앞에 `dev-recipe-manager:
 
 </details>
 
+<details>
+<summary>클라우드 세션과 Claude 앱</summary>
+
+<br />
+
+클라우드 세션(claude.ai/code, `claude --cloud`)은 내 PC가 아니라 저장소에서 시작합니다. 공식 문서 기준은 다음과 같습니다.
+
+| 스킬을 둔 곳 | 클라우드 세션에서 |
+|---|---|
+| 내 PC (`~/.claude/skills`, `/plugin`으로 설치한 플러그인) | 안 보임 |
+| 프로젝트 저장소 (`.claude/skills/`) | 보임 |
+| 저장소 설정에 선언한 마켓플레이스 | 적용 안 됨 (Anthropic 호스팅 환경) |
+| claude.ai 계정에서 켠 스킬·플러그인 | 보임 (세션 시작 때 동기화) |
+
+클라우드에서 쓰려면 `skills/dev-recipe-manager/`를 프로젝트 저장소의 `.claude/skills/dev-recipe-manager/`로 복사해 커밋하거나, 스킬 폴더를 ZIP으로 만들어 claude.ai에 올리세요.
+
+클라우드 환경에는 Node 22가 깔려 있고 npm과 GitHub는 기본으로 허용됩니다. 다른 호스트가 필요한 도구는 환경 설정에 도메인을 추가하기 전까지 "Host not allowed"로 실패할 수 있습니다.
+
+확인하지 못한 것: 저장소에 `enabledPlugins`만 적어 둔 경우 클라우드에서의 동작, 그리고 Claude Duet이 이 스킬을 실행할 수 있는지.
+
+</details>
+
 ## 설치 전 주의사항
 
 이미 설치해 둔 스킬이 이 스킬과 경쟁할 수 있습니다. 먼저 확인하세요.

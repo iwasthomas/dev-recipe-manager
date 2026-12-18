@@ -149,6 +149,28 @@ See [`adapters/host-compatibility.md`](skills/dev-recipe-manager/adapters/host-c
 
 </details>
 
+<details>
+<summary>Cloud sessions and the Claude app</summary>
+
+<br />
+
+Cloud sessions (claude.ai/code, `claude --cloud`) start from your repository, not from your PC. Per the official docs:
+
+| Where the skill lives | Visible in a cloud session |
+|---|---|
+| Your PC (`~/.claude/skills`, plugins installed with `/plugin`) | No |
+| The project repo (`.claude/skills/`) | Yes |
+| A marketplace declared in the repo settings | No (Anthropic-hosted environments) |
+| Skills and plugins enabled on your claude.ai account | Yes, synced at session start |
+
+To use it in the cloud, copy `skills/dev-recipe-manager/` into the project repo as `.claude/skills/dev-recipe-manager/` and commit it, or upload the skill folder as a ZIP in claude.ai.
+
+Cloud environments ship with Node 22 and allow npm and GitHub by default. A tool that needs another host can fail with "Host not allowed" until you add the domain in the environment settings.
+
+Not verified: how a repo that only lists `enabledPlugins` behaves in the cloud, and whether Claude Duet can run this skill.
+
+</details>
+
 ## Before you install
 
 Skills you already have can compete with this one. Check these first.
