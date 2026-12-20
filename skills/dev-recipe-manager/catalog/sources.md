@@ -38,7 +38,7 @@ Emil's repository has 23 skills; the catalog curates 6 (plus 2 optional). The `s
 
 | Document | Source | Notes | Lvl · date |
 |---|---|---|---|
-| `references/consumer-ux-principles.md` | Apps in Toss UI/UX guide, `developers-apps-in-toss.toss.im/design/consumer-ux-guide` | Paraphrased, not copied; no install command exists. §2 is Apps in Toss only; each rule is tagged 필수 or 권장. SDK-specific rules (2.x vs 3.x) can change: re-read before use | R (page read in full) · 2026-12-20 |
+| `references/consumer-ux-principles.md` | Apps in Toss UI/UX guide, `developers-apps-in-toss.toss.im/design/consumer-ux-guide` | Paraphrased, not copied; no install command exists. §2 is Apps in Toss only; each rule is tagged 필수 or 권장. SDK-specific rules (2.x vs 3.x) can change: re-read before use | R (page read in full, claims re-checked) · 2026-12-20 |
 
 ## Code understanding
 

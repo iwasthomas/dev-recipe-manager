@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-e5533d?style=flat" alt="Version 0.2.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-e5533d?style=flat" alt="Version 0.3.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT License" /></a>
   &nbsp;
@@ -200,7 +200,7 @@ Copy `user-preferences.example.md` to `user-preferences.md` next to `SKILL.md`. 
 
 ## Status
 
-Version 0.2.0. Tested end to end in Claude Code: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
+Version 0.3.0. Tested end to end in Claude Code on 0.2.0 (0.3.0 adds Emil's skills and the consumer UX rules, checked by reading and a script run, not by a new end-to-end run): a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
 
 ## Disclaimer
 

@@ -2,8 +2,11 @@
 
 ## Unreleased
 
+## 0.3.0 — 2026-12-20
+
 ### Added
 - `references/consumer-ux-principles.md`: consumer UX rules from the Apps in Toss UI/UX guide (read 2026-12-20, paraphrased). §1 (dark patterns, CTA, copy, graphics, resolution) applies to every consumer-facing UI; §2 (branding, nav/tab bar, 해요체, Toss graphic assets, SDK 2.x/3.x `brand` fields) only to 앱인토스 mini-apps. Rules are tagged 필수 (platform) or 권장 (general); §3 is a review checklist, §4 settles conflicts with motion work, §5 splits roles with the design tools. New role `consumer-ux-rules`, recipe-index triggers, a brief field, and a `Consumer UX check` step in `mini-app`, `saas`, `landing-page`, `website`, `ui-redesign`.
+- Every Apps in Toss claim in `consumer-ux-principles.md` re-checked against the Markdown copy of the page (all matched). The page links no navigation-bar guide; `llms.txt` pointers recorded as `확인 필요`.
 - Emil's skills re-verified against the repository (still commit `82d613b`, 23 skills) and the `skills` CLI: `--skill <name>` subset installs are supported by the CLI; `sources.md` says so.
 - Emil Kowalski's skills (`github.com/emilkowalski/skills`, read 2026-12-20, MIT, no hooks or scripts found) in the curated list as a motion and polish layer, not a design generator. Curated subset: `animate`, `review-animations`, `improve-animations`, `break-ui`, `mobile-native`, `learn-taste` (optional: `ui-research`, `prototype`). New roles `motion-craft`, `ui-stress-test`, `mobile-feel`, `taste-memory`; recipe-index triggers; situational lines in `ui-redesign`, `website`, `landing-page`, `mini-app`, `saas`; step 4b (motion and edge cases) in `ui-redesign`; `learn-taste` added to the `DESIGN.md` collision note.
 - Claude Duet in the host matrix (`adapters/host-compatibility.md`): install by uploading the skill ZIP to the claude.ai account, no `/plugin`, no hooks. Account skills were seen loading in a Duet session (L3 for the host); this skill itself is not yet run there (U).
