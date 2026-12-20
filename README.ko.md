@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-e5533d?style=flat" alt="버전 0.2.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.3.0-e5533d?style=flat" alt="버전 0.3.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT 라이선스" /></a>
   &nbsp;
@@ -198,7 +198,7 @@ Claude Code 안에서 실행합니다. 스킬 이름 앞에 `dev-recipe-manager:
 
 ## 상태
 
-버전 0.2.0입니다. Claude Code에서 처음부터 끝까지 시험했습니다. 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
+버전 0.3.0입니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이고, 0.3.0에서 추가된 Emil 스킬과 소비자 UX 원칙은 문서 검토와 스크립트 실행으로만 확인했습니다. 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
 ## 고지
 

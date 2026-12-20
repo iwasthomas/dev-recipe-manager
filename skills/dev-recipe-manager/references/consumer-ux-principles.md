@@ -7,6 +7,7 @@ A quality gate for screens that ordinary people use. It is a reference, not a to
 
 - Source: Apps in Toss UI/UX guide, `developers-apps-in-toss.toss.im/design/consumer-ux-guide` (Markdown copy: same URL plus `.md`). Last confirmed 2026-12-20, paraphrased, not copied.
 - Brand voice wins. A project's own voice and style are never replaced by Toss's.
+- The page shows no last-updated date or version, so "last confirmed" is the date this file was checked against it. Every claim in this file was re-checked against the Markdown copy on 2026-12-20. The docs index also lists a 서비스 오픈 정책 that is revised from time to time (its URL looked broken): `확인 필요`.
 - Anything not on that page is `확인 필요`. Re-read the page before an 앱인토스 submission; SDK, console and asset URLs change.
 
 ## 1. General principles `[전체]`
@@ -51,7 +52,7 @@ Apply only after the brief says 앱인토스. Check the project's SDK version fi
 | Brand name | Korean recommended (예: "토스", not "Toss"); enter it in the console | 필수 (name) / 권장 (Korean) |
 | SDK config | 2.x: `brand.icon` and `brand.displayName` in `granite.config.ts` (React Native: inside `appsInToss`). 3.x: `brand` has neither field, do not add them | 필수; version differs |
 | Distinct from Toss | The service must be clearly distinguishable from Toss | 필수 |
-| Navigation bar | Use the 앱인토스 component; game and non-game guides exist. Their link targets were not readable: `확인 필요` | 필수 |
+| Navigation bar | Use the 앱인토스 component; game and non-game guides exist. The page lists them as plain text with no link, so their content is unread: `확인 필요`. Pointers from the docs index (`llms.txt`, not read): `/documentation/common/navigationbar.md`, launch checklists `/checklist/app-game.md` and `/checklist/app-nongame.md` | 필수 |
 | Tab bar | Optional. If used: Toss floating style, 2 to 5 tabs, never a look-alike of Toss's own bottom tab | 필수 |
 | Tone | All copy in 해요체; "돼요", not "되어요". "시나요?" only for the user's own context, self-judgement or surveys | 필수 |
 | Toss graphic assets | Toss icons, emoji and 토스트 images are Toss IP: only inside the 앱인토스 service UI and its promotion; never in logos or thumbnails, never reused elsewhere. Do not copy them into other projects | 필수 |
