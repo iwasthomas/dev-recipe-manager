@@ -6,6 +6,7 @@ Done when: before/after screenshots, a ranked findings list, changes limited to 
 ## 스킬 모음
 - 기본: Impeccable · Chrome DevTools MCP · Playwright
 - 상황별: `npx impeccable detect` in CI (keep the result) · Hallmark only if the user names it (`/hallmark redesign`) · Emil `improve-animations` (many animations; plans only) · `break-ui` (data-driven screens) · `mobile-native` (phone use)
+- 상황별 규칙: `references/consumer-ux.md` Layer A as the audit checklist (Layer B if 앱인토스)
 - 안 씀: a new design system, Taste Skill, UI/UX Pro Max unless a systematic style reset is wanted
 
 ## Steps

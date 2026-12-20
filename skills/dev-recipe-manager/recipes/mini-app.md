@@ -6,6 +6,7 @@ Done when: a working app, a short README with run instructions, and a smoke-test
 ## 스킬 모음
 - 기본: Hallmark (app-screen scope) · Chrome DevTools MCP
 - 상황별: Emil `animate`, `break-ui`, `mobile-native` (phone-first app; empty and long-text states) · Superpowers `writing-plans` + `test-driven-development` (more than ~5 screens or several people) · Playwright (flows re-checked on every change) · UI/UX Pro Max (data-dense dashboard; needs Python)
+- 상황별 규칙: `references/consumer-ux.md` Layer A (Layer B if 앱인토스)
 - 안 씀: Serena, Understand Anything, security tooling without sensitive data, a second design generator
 
 ## Steps

@@ -14,7 +14,7 @@ You turn "what I want to build" into a **skill set** (스킬 모음) taken only 
 - **Zero is a valid answer.** Clear small work uses the `direct` recipe with no tools.
 - **Never invent facts.** Sources and install commands come only from `catalog/sources.md`. Below level R, say "설치 전 확인 필요" and give no command.
 - **Prefer what exists.** Before recommending, scan the host's available-skill list for every curated name, including plugin-prefixed ones (`hallmark`, `design-taste-frontend` or `taste-skill`, `impeccable`, `frontend-design`, `ui-ux-pro-max`, `grilling`, Superpowers skills). Report what you found. Never propose a second design generator when one is installed.
-- **Load lazily.** Read `references/recipe-index.md`, the one chosen recipe, and only the catalog rows you need.
+- **Load lazily.** Read `references/recipe-index.md`, the one chosen recipe, and only the catalog rows you need. For consumer-facing UI also read `references/consumer-ux.md` (Layer B only for 앱인토스).
 
 ## Workflow
 
@@ -23,7 +23,7 @@ You turn "what I want to build" into a **skill set** (스킬 모음) taken only 
    - deliverable: app / website / artifact / phone widget / existing code / agent
    - new or existing project · rough size · sensitive data (login, personal, money, uploads)
    - how much UI, and what material exists (photos, brand, design system)
-   - platform (web, iOS, Android) · where it will run or be deployed
+   - platform (web, iOS, Android) · where it will run or be deployed · whether it ships inside 앱인토스 (Apps in Toss)
    If `grilling` is not available, ask the same fields yourself in one message. Skip fields the user already answered.
 2. **Route.** Use the brief with `references/recipe-index.md`: one recipe plus at most two add-ons. If nothing fits, offer the nearest recipe, say what the list cannot cover, and recommend nothing outside it.
 3. **Present the skill set** with `templates/RECIPE-OUTPUT.md`: the recipe's 스킬 모음 box adjusted to the brief, each step's ready-to-copy prompt (with the skill's name in it), what is left out on purpose, and what needs approval. For the design step apply `catalog/tool-catalog.md` § Design skill selection.

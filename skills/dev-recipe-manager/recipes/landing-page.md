@@ -6,6 +6,7 @@ Done when: a deployed page and the plan document it was built from.
 ## 스킬 모음
 - 기본: Hallmark · Chrome DevTools MCP
 - 상황별: Emil `animate` + `review-animations` (scroll or entrance motion; keep it restrained) · 21st MCP (a specific component is missing; needs an account) · Hairline (pointer-reactive line figures) · Taste Skill instead of Hallmark (photos or artwork lead the page)
+- 상황별 규칙: `references/consumer-ux.md` Layer A (CTA honesty, copy, graphics)
 - 안 씀: auth, database, Serena, Superpowers pipeline, a second design generator
 
 ## Steps

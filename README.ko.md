@@ -101,6 +101,7 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 | 새 UI | [Hallmark](https://github.com/Nutlope/hallmark) 먼저, 다음은 [Taste Skill](https://github.com/Leonxlnx/taste-skill) |
 | 기존 UI, 네이티브 화면 | [Impeccable](https://github.com/pbakaus/impeccable) |
 | 모션·인터랙션 완성도, 극단 데이터 검증 (생성기 아님) | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) |
+| 소비자 UX 원칙 (다크패턴, 문구, 그래픽, 앱인토스 전용 층) | [앱인토스 UI/UX 가이드](https://developers-apps-in-toss.toss.im/design/consumer-ux-guide), `references/consumer-ux.md`에 요약 |
 | 디자인 지침만 | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
 | 디자인 참고 데이터 (선택) | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
 | 디자인 시스템, 컴포넌트, 효과 | [Astryx](https://github.com/meta/astryx) · [21st MCP](https://github.com/21st-dev/magic-mcp) · [Hairline](https://github.com/lucasmarkes/hairline) |
