@@ -6,7 +6,7 @@ Done when: deployed site, a locked design system file, checked key journeys.
 ## 스킬 모음
 - 기본: Hallmark (with `design.md` lock) · Chrome DevTools MCP
 - 상황별: Emil `animate` + `review-animations` (menus, drawers, page transitions) · `break-ui` (long titles, empty lists) · Playwright (maintained by a team) · Astryx (wants ready React components; changes the stack) · Taste Skill instead of Hallmark (portfolio or image-led site)
-- 상황별 규칙: `references/consumer-ux.md` Layer A
+- 상황별 규칙: `references/consumer-ux-principles.md` §1 and §3
 - 안 씀: auth/backend unless a feature needs it, a second design generator, Serena
 
 ## Steps
@@ -30,6 +30,12 @@ Prompt (ko):
 > 모든 페이지를 모바일과 데스크톱 크기로 열어 깨진 링크, 콘솔 에러, 접근성 문제를 찾아 고쳐 줘. 주요 이동 경로는 직접 눌러 봐 줘.
 
 Use instead when: the site will be maintained by a team → add Playwright tests for the key journeys.
+
+### 4b. Consumer UX check · role `consumer-ux-rules` · reference
+Prompt (ko):
+> 내비게이션과 뒤로 가기가 예측대로 움직이는지, 이동을 막는 불필요한 팝업이 없는지, 그래픽이 내용 이해를 돕는지 확인하고 문제는 목록으로 보여 줘.
+
+Point: checklist in `../references/consumer-ux-principles.md` §3.
 
 ### 5. Deploy · role `deployment`
 Prompt (ko):

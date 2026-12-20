@@ -6,7 +6,7 @@ Done when: PRD with decisions and acceptance criteria, a deployed staging build,
 ## 스킬 모음
 - 기본: grilling · Superpowers (`writing-plans`, `test-driven-development`) · Hallmark (landing and app screens) · Playwright · security review
 - 상황별: Emil `break-ui` (tables, names, huge counts) · `animate` + `review-animations` · `mobile-native` · `learn-taste` at the end of a design session · Context7 (several version-sensitive libraries) · UI/UX Pro Max (chart-heavy dashboard; needs Python) · Chrome DevTools MCP (performance)
-- 상황별 규칙: `references/consumer-ux.md` Layer A (Layer B if 앱인토스)
+- 상황별 규칙: `references/consumer-ux-principles.md` §1 and §3 (§2 if 앱인토스)
 - 안 씀: Serena, Understand Anything (new codebase; the size check adds them later) · a second design generator
 
 ## Steps
@@ -37,6 +37,12 @@ Use instead when: the user does not like the Hallmark draft, or Taste Skill is a
 ### 5. Build · Superpowers `test-driven-development`
 Prompt (ko):
 > 계획한 순서대로 테스트를 먼저 쓰고 구현해 줘. 권한이 없는 사용자의 접근이 막히는 테스트를 꼭 포함해 줘.
+
+### 5b. Consumer UX check · role `consumer-ux-rules` · reference
+Prompt (ko):
+> 핵심 흐름을 직접 눌러 보며 첫 진입의 팝업·권한 요청, 뒤로 가기·닫기·거절 경로, CTA 라벨이 예측 가능한지, 빈 상태와 오류 문구가 다음 행동을 알려 주는지 확인하고 문제는 목록으로 보여 줘. 결제·구독·해지·계정 삭제·데이터 내보내기에서 선택권과 비용·결과가 먼저 보이는지도 확인해 줘.
+
+Point: checklist in `../references/consumer-ux-principles.md` §3; 앱인토스 rules only if the brief says so.
 
 ### 6. Security · role `security-review`
 Prompt (ko):

@@ -6,7 +6,7 @@ Done when: a working app, a short README with run instructions, and a smoke-test
 ## 스킬 모음
 - 기본: Hallmark (app-screen scope) · Chrome DevTools MCP
 - 상황별: Emil `animate`, `break-ui`, `mobile-native` (phone-first app; empty and long-text states) · Superpowers `writing-plans` + `test-driven-development` (more than ~5 screens or several people) · Playwright (flows re-checked on every change) · UI/UX Pro Max (data-dense dashboard; needs Python)
-- 상황별 규칙: `references/consumer-ux.md` Layer A (Layer B if 앱인토스)
+- 상황별 규칙: `references/consumer-ux-principles.md` §1 and §3 (§2 if 앱인토스)
 - 안 씀: Serena, Understand Anything, security tooling without sensitive data, a second design generator
 
 ## Steps
@@ -36,6 +36,12 @@ Prompt (ko):
 > 개발 서버를 모바일 크기로 열어 핵심 흐름을 직접 눌러 보고, 콘솔 에러와 접근성 문제를 고칠 순서대로 정리해 줘.
 
 Use instead when: flows must be re-checked on every change → Playwright tests.
+
+### 4b. Consumer UX check · role `consumer-ux-rules` · reference
+Prompt (ko):
+> 핵심 흐름을 직접 눌러 보며 첫 진입의 팝업·권한 요청, 뒤로 가기·닫기·거절 경로, CTA 라벨이 예측 가능한지, 빈 상태와 오류 문구가 다음 행동을 알려 주는지 확인하고 문제는 목록으로 보여 줘. 앱인토스로 낼 경우에는 전용 항목도 확인해 줘.
+
+Point: Separate from the browser check and motion review; checklist in `../references/consumer-ux-principles.md` §3 (§2 only for 앱인토스).
 
 ## Approval gates
 Installing any tool above, adding a backend or account service, deploying.
