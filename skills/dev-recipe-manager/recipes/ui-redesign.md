@@ -5,7 +5,7 @@ Done when: before/after screenshots, a ranked findings list, changes limited to 
 
 ## 스킬 모음
 - 기본: Impeccable · Chrome DevTools MCP · Playwright
-- 상황별: `npx impeccable detect` in CI (keep the result) · Hallmark only if the user names it (`/hallmark redesign`)
+- 상황별: `npx impeccable detect` in CI (keep the result) · Hallmark only if the user names it (`/hallmark redesign`) · Emil `improve-animations` (many animations; plans only) · `break-ui` (data-driven screens) · `mobile-native` (phone use)
 - 안 씀: a new design system, Taste Skill, UI/UX Pro Max unless a systematic style reset is wanted
 
 ## Steps
@@ -31,12 +31,20 @@ Prompt (ko):
 
 Use instead when: the user wants a whole new look and names Hallmark → `/hallmark redesign <path>` (keeps content and wiring).
 
+### 4b. Motion and edge cases · roles `motion-craft`, `ui-stress-test`, `mobile-feel` · Emil's skills
+Skip when: the app has almost no animation, no data-driven lists and no phone use.
+Prompt (ko):
+> /emil:improve-animations 로 이 앱의 애니메이션을 점검하고 우선순위별 수정 계획만 plans/ 에 써 줘. 소스는 고치지 마. 그다음 승인한 계획만 실행해 줘.
+> /emil:break-ui 로 <화면>에 긴 이름, 빈 목록, 큰 숫자를 넣어 깨지는 곳을 찾고 고쳐 줘. 끝나면 임시 데모 토글은 지워 줘.
+
+Point: `improve-animations` is read-only on source and writes plans an executor can follow; `break-ui` adds a temporary toggle, so cleanup is part of the request. Both change presentation only, in line with this recipe.
+
 ### 5. Regression · role `e2e-tests` · default **Playwright**
 Prompt (ko):
 > 1단계에서 기록한 핵심 동작을 Playwright 테스트로 만들어 돌리고, 전후 스크린샷을 나란히 보여 줘.
 
 ## Approval gates
-Installing Impeccable and, separately, its after-edit hook · test account use · any change outside presentation files.
+Installing Impeccable and, separately, its after-edit hook · installing Emil's skills (the full set unless limited) · running a plan from `plans/` · test account use · any change outside presentation files.
 
 ## Avoid
 A new design system, UI/UX Pro Max unless the user wants a systematic style reset, Taste Skill, Hallmark unless named.

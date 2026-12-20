@@ -2,7 +2,7 @@
 
 **This is the whole list.** Recommend nothing that is not in it. Sources and install commands are in `sources.md`.
 
-Curated tools: Superpowers · mattpocock `grilling` (`/grill-me`) · Context7 · Serena · Understand Anything · Hallmark · Taste Skill · Impeccable · Frontend Design · UI/UX Pro Max · Astryx · 21st MCP · Hairline · Playwright · Chrome DevTools MCP · the host's security review · the hosting provider the user chose.
+Curated tools: Superpowers · mattpocock `grilling` (`/grill-me`) · Context7 · Serena · Understand Anything · Hallmark · Taste Skill · Impeccable · Emil Kowalski's skills · Frontend Design · UI/UX Pro Max · Astryx · 21st MCP · Hairline · Playwright · Chrome DevTools MCP · the host's security review · the hosting provider the user chose.
 Excluded on purpose: see `../user-preferences.example.md`.
 
 Categories: **skill** (instructions) · **MCP** (tool server) · **library** (project dependency) · **CLI** · **service** (account). A skill can tell an agent to use an MCP; it does not install or grant it.
@@ -23,6 +23,10 @@ Categories: **skill** (instructions) · **MCP** (tool server) · **library** (pr
 | `design-lint` (CI, no LLM) | `npx impeccable detect` | — |
 | `design-system-library` | Astryx | Project already has a UI library → keep it |
 | `component-source` | 21st MCP (account, OAuth) | No account wanted → build the component |
+| `motion-craft` | Emil `animate` (build) · `review-animations` (review) | Whole-codebase motion audit → `improve-animations`; nothing animates → skip |
+| `ui-stress-test` | Emil `break-ui` | No UI → skip |
+| `mobile-feel` | Emil `mobile-native` | Not a phone-facing web app → skip |
+| `taste-memory` | Emil `learn-taste` (user-invoked, end of a design session) | No design corrections were made → skip |
 | `motion-effect` | Hairline (npm library) | Anything other than pointer-reactive line figures → the design generator |
 | `browser-check` | Chrome DevTools MCP | Checks repeated on every change → Playwright |
 | `e2e-tests` | Playwright | — |
@@ -49,6 +53,13 @@ All five design skills trigger on "build a new UI", so installing several makes 
 
 Hallmark and Taste Skill overlap: both run a full build pipeline with their own banned patterns, browser check and output folder (`.hallmark/`, `.taste-skill/`). Never use both on one page.
 
+Emil's skills are not a design generator: they add motion, polish and checks on top of one. Rules:
+
+- They never replace Hallmark, Taste Skill or Impeccable, and never count as the project's one generator.
+- `emil-design-eng` has a broad description ("building or reviewing a UI component's interactions and polish"). Call a narrower Emil skill by name; do not rely on it triggering.
+- `review-animations`, `learn-taste`, `prototype` and `ask-emil` are user-invoked only (`disable-model-invocation: true`): the agent tells the user to run them, or the user asks for the work by name.
+- Not curated: `animate-expo`, `write-swift`, `ask-sonner`, `apple-design`, `gestures`, `pick-ui-library`, `animation-vocabulary`, `find-animation-opportunities`, `remove-animations`, `choreograph`, `animation-performance`, `interrupt-ui`, `fix-layout-shift`. They come with the full install; recommend one only when the user names the need and say it is outside the curated subset.
+
 ## What each design tool is (verified 2026-12-18)
 
 | Tool | Kind | Writes into project | Watch out |
@@ -56,6 +67,7 @@ Hallmark and Taste Skill overlap: both run a full build pipeline with their own 
 | Hallmark | skill + Node scripts | `.hallmark/`, optional `design.md` | Acts on existing designs only when named (`/hallmark redesign`, `/hallmark audit`); asks one combined question (material, audience, action, tone) |
 | Taste Skill (`design-taste-frontend`) | skill + Node scripts | `.taste-skill/` | Stop hook; needs Node 22+ and Chrome |
 | Impeccable | skill + engine + optional hook | `PRODUCT.md`, `DESIGN.md`, `.impeccable/` | Installer offers an after-edit hook; run `/impeccable init` once per project |
+| Emil's skills (curated subset: `animate`, `review-animations`, `improve-animations`, `break-ui`, `mobile-native`, `learn-taste`; optional `ui-research`, `prototype`) | skills only; no scripts or hooks found | `improve-animations` → `plans/` (or `animation-plans/`), read-only on source · `learn-taste` → `DESIGN.md` rules, may propose a line in `CLAUDE.md`/`AGENTS.md` · `break-ui` and `prototype` add a temporary toggle/picker to the UI | Not a generator. `learn-taste` and `prototype` are user-invoked. `break-ui` edits UI code to add its demo toggle |
 | Frontend Design | skill (guidance only) | — | — |
 | UI/UX Pro Max | skill + Python search DB | `design-system/<project>/` with `--persist` | Not a builder |
 | Astryx | library + CLI + skill | `@astryxdesign/*` dependencies | Changes the UI stack; versions pinned together |
@@ -63,4 +75,4 @@ Hallmark and Taste Skill overlap: both run a full build pipeline with their own 
 
 ## Files that collide
 
-`DESIGN.md` is written by Impeccable (`document`), Hallmark (lock the system) and this package's template. If one exists, never overwrite it; follow the format of the tool that owns it. Use `../templates/DESIGN.md` only when no design skill is in the recipe.
+`DESIGN.md` is written by Impeccable (`document`), Hallmark (lock the system), Emil `learn-taste` (appends rules with their reasons) and this package's template. If one exists, never overwrite it; follow the format of the tool that owns it. Use `../templates/DESIGN.md` only when no design skill is in the recipe. `learn-taste` appends to an existing file under the matching section and shows the diff first; if another tool owns the file's format, keep that format.

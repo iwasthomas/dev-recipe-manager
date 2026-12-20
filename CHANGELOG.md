@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Emil Kowalski's skills (`github.com/emilkowalski/skills`, read 2026-12-20, MIT, no hooks or scripts found) in the curated list as a motion and polish layer, not a design generator. Curated subset: `animate`, `review-animations`, `improve-animations`, `break-ui`, `mobile-native`, `learn-taste` (optional: `ui-research`, `prototype`). New roles `motion-craft`, `ui-stress-test`, `mobile-feel`, `taste-memory`; recipe-index triggers; situational lines in `ui-redesign`, `website`, `landing-page`, `mini-app`, `saas`; step 4b (motion and edge cases) in `ui-redesign`; `learn-taste` added to the `DESIGN.md` collision note.
 - Claude Duet in the host matrix (`adapters/host-compatibility.md`): install by uploading the skill ZIP to the claude.ai account, no `/plugin`, no hooks. Account skills were seen loading in a Duet session (L3 for the host); this skill itself is not yet run there (U).
 - Size check on Duet: Node 22 present and `project-check.mjs` ran once in a Duet task's cloud workspace; Duet's main chat not checked.
 - Install step on hosts with no install command (Duet, claude.ai chat): recommend, then point to claude.ai settings or a directory plugin's install card, instead of giving commands (`SKILL.md` step 6).
