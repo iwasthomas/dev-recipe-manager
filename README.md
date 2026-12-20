@@ -103,6 +103,7 @@ A request that fits none of these gets the nearest recipe and a plain note about
 | New UI | [Hallmark](https://github.com/Nutlope/hallmark) first, then [Taste Skill](https://github.com/Leonxlnx/taste-skill) |
 | Existing UI, native screens | [Impeccable](https://github.com/pbakaus/impeccable) |
 | Motion, polish, edge-case checks (not a generator) | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) |
+| Consumer UX rules (dark patterns, copy, graphics; Apps in Toss layer) | [Apps in Toss UI/UX guide](https://developers-apps-in-toss.toss.im/design/consumer-ux-guide), paraphrased in `references/consumer-ux.md` |
 | Design guidance only | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
 | Design reference data (optional) | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
 | Design system, components, effects | [Astryx](https://github.com/meta/astryx) · [21st MCP](https://github.com/21st-dev/magic-mcp) · [Hairline](https://github.com/lucasmarkes/hairline) |

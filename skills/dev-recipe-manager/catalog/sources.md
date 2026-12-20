@@ -34,6 +34,12 @@ Other repositories also publish skills named `grill-me`. Use the one above unles
 
 Emil's repository installs 23 skills at once; the catalog curates 6 (plus 2 optional). Limiting the install with `--skill <name>` (as shown for Taste Skill) is not stated in Emil's README and was not tested: say so, and let the user decide between the whole set and a trial of the flag. The plugin install always takes the whole set.
 
+## Reference documents (not installable)
+
+| Document | Source | Notes | Lvl · date |
+|---|---|---|---|
+| `references/consumer-ux.md` | Apps in Toss UI/UX guide, `developers-apps-in-toss.toss.im/design/consumer-ux-guide` | Paraphrased, not copied. Layer B is Apps in Toss only. SDK-specific rules (2.x vs 3.x) can change: re-read before use | R (page read in full) · 2026-12-20 |
+
 ## Code understanding
 
 | Tool | Canonical source | Install (as documented) | Needs | Hooks / side effects | Lvl · date |

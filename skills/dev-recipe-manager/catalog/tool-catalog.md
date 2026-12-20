@@ -23,6 +23,7 @@ Categories: **skill** (instructions) · **MCP** (tool server) · **library** (pr
 | `design-lint` (CI, no LLM) | `npx impeccable detect` | — |
 | `design-system-library` | Astryx | Project already has a UI library → keep it |
 | `component-source` | 21st MCP (account, OAuth) | No account wanted → build the component |
+| `consumer-ux-rules` | `../references/consumer-ux.md` (a reference file, nothing to install) | Internal tool, document or widget → skip; Layer B only for 앱인토스 |
 | `motion-craft` | Emil `animate` (build) · `review-animations` (review) | Whole-codebase motion audit → `improve-animations`; nothing animates → skip |
 | `ui-stress-test` | Emil `break-ui` | No UI → skip |
 | `mobile-feel` | Emil `mobile-native` | Not a phone-facing web app → skip |

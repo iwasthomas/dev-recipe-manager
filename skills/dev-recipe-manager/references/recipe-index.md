@@ -41,6 +41,8 @@ If two fit, pick the one closer to the deliverable and say why in one line.
 | An AI or LLM feature inside the product (recommendations, generation, chat) | Borrow from `ai-agent.md` its failure tests (step 4) and cost cap (step 6), and send no personal data to the model unless approved |
 | A concrete component is missing and the user accepts a 21st.dev account | `component-source` |
 | The design calls for pointer-reactive line figures | `motion-effect` |
+| Any consumer-facing UI (not internal tools or documents) | `consumer-ux-rules`: `consumer-ux.md` Layer A |
+| The brief says the product ships as an 앱인토스 (Apps in Toss) mini-app | `consumer-ux-rules` Layer B as well; ask once if unclear |
 | The UI has transitions, drawers, menus or other motion to build or review | `motion-craft` (Emil `animate`, `review-animations`); an existing app with many animations → `improve-animations` first |
 | Lists, names or counts come from users or an API (long text, empty, huge numbers) | `ui-stress-test` (Emil `break-ui`) |
 | A web app mainly used on a phone (PWA, bottom sheet, full-screen layout) | `mobile-feel` (Emil `mobile-native`) |

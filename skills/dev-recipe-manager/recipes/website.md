@@ -6,6 +6,7 @@ Done when: deployed site, a locked design system file, checked key journeys.
 ## 스킬 모음
 - 기본: Hallmark (with `design.md` lock) · Chrome DevTools MCP
 - 상황별: Emil `animate` + `review-animations` (menus, drawers, page transitions) · `break-ui` (long titles, empty lists) · Playwright (maintained by a team) · Astryx (wants ready React components; changes the stack) · Taste Skill instead of Hallmark (portfolio or image-led site)
+- 상황별 규칙: `references/consumer-ux.md` Layer A
 - 안 씀: auth/backend unless a feature needs it, a second design generator, Serena
 
 ## Steps
