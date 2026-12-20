@@ -102,6 +102,7 @@ A request that fits none of these gets the nearest recipe and a plain note about
 | Planning, TDD, debugging | [Superpowers](https://github.com/obra/superpowers) |
 | New UI | [Hallmark](https://github.com/Nutlope/hallmark) first, then [Taste Skill](https://github.com/Leonxlnx/taste-skill) |
 | Existing UI, native screens | [Impeccable](https://github.com/pbakaus/impeccable) |
+| Motion, polish, edge-case checks (not a generator) | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) |
 | Design guidance only | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
 | Design reference data (optional) | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
 | Design system, components, effects | [Astryx](https://github.com/meta/astryx) · [21st MCP](https://github.com/21st-dev/magic-mcp) · [Hairline](https://github.com/lucasmarkes/hairline) |
@@ -187,6 +188,7 @@ Skills you already have can compete with this one. Check these first.
 - **Keep one design generator.** Anything that answers "build a new UI" can fire instead of Hallmark. The Anthropic `frontend-design` plugin is the usual culprit: its description matches almost every UI request. Turn it off, along with any other design skill, while you use Hallmark. Or name the tool in your prompt: "Use Hallmark to…".
 - **Don't stack TDD and debugging skills.** Superpowers and mattpocock/skills each ship a test-first skill and a debugging skill. Pick one set, or the agent may follow either one.
 - **Keep grill-me if you can.** It is not required, but it is recommended. Dev Recipe Manager asks its brief questions through the `grilling` skill from mattpocock/skills, which proposes a recommended answer for each question. Without it, this skill asks the same questions itself in one message, with simpler wording.
+- **Emil's skills add motion, not a second generator.** Installing the whole set adds 23 skills to your context; `emil-design-eng` can answer polish requests on its own, so name the Emil skill in your prompt.
 - **Watch for hooks.** Some tools add hooks that run on every turn. Taste Skill has a Stop hook, and Hallmark can add an edit hook. Dev Recipe Manager shows each hook before installing and asks for a separate yes.
 - **Keep the enabled set small.** Every enabled skill puts its name and description into context at the start of each session. Turn off what you rarely use.
 - **Use a coding agent.** In a plain chat window, install commands and the size-check script may not run. Claude Code, the Code tab of the Claude app, and Codex are the supported places.

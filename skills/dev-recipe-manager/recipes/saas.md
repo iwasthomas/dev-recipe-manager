@@ -5,7 +5,7 @@ Done when: PRD with decisions and acceptance criteria, a deployed staging build,
 
 ## 스킬 모음
 - 기본: grilling · Superpowers (`writing-plans`, `test-driven-development`) · Hallmark (landing and app screens) · Playwright · security review
-- 상황별: Context7 (several version-sensitive libraries) · UI/UX Pro Max (chart-heavy dashboard; needs Python) · Chrome DevTools MCP (performance)
+- 상황별: Emil `break-ui` (tables, names, huge counts) · `animate` + `review-animations` · `mobile-native` · `learn-taste` at the end of a design session · Context7 (several version-sensitive libraries) · UI/UX Pro Max (chart-heavy dashboard; needs Python) · Chrome DevTools MCP (performance)
 - 안 씀: Serena, Understand Anything (new codebase; the size check adds them later) · a second design generator
 
 ## Steps
