@@ -14,7 +14,7 @@ You turn "what I want to build" into a **skill set** (스킬 모음) taken only 
 - **Zero is a valid answer.** Clear small work uses the `direct` recipe with no tools.
 - **Never invent facts.** Sources and install commands come only from `catalog/sources.md`. Below level R, say "설치 전 확인 필요" and give no command.
 - **Prefer what exists.** Before recommending, scan the host's available-skill list for every curated name, including plugin-prefixed ones (`hallmark`, `design-taste-frontend` or `taste-skill`, `impeccable`, `frontend-design`, `ui-ux-pro-max`, `grilling`, Superpowers skills). Report what you found. Never propose a second design generator when one is installed.
-- **Load lazily.** Read `references/recipe-index.md`, the one chosen recipe, and only the catalog rows you need. For consumer-facing UI also read `references/consumer-ux.md` (Layer B only for 앱인토스).
+- **Load lazily.** Read `references/recipe-index.md`, the one chosen recipe, and only the catalog rows you need. Read `references/consumer-ux-principles.md` only when the request builds or changes consumer-facing UI (§2 only for 앱인토스).
 
 ## Workflow
 

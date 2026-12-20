@@ -1,0 +1,98 @@
+# Consumer UX principles
+
+A quality gate for screens that ordinary people use. It is a reference, not a tool: nothing is installed.
+
+**Scope tags.** `[전체]` applies to every consumer-facing UI. `[앱인토스]` applies only when the brief says the product ships as an 앱인토스 (Apps in Toss) mini-app; never to other projects.
+**Strength tags.** `필수` is an Apps in Toss review or policy rule (the page says failing it means the review is not approved). `권장` is general good practice.
+
+- Source: Apps in Toss UI/UX guide, `developers-apps-in-toss.toss.im/design/consumer-ux-guide` (Markdown copy: same URL plus `.md`). Last confirmed 2026-12-20, paraphrased, not copied.
+- Brand voice wins. A project's own voice and style are never replaced by Toss's.
+- Anything not on that page is `확인 필요`. Re-read the page before an 앱인토스 submission; SDK, console and asset URLs change.
+
+## 1. General principles `[전체]`
+
+### 1.1 Dark patterns and user control
+| Rule | 강도 |
+|---|---|
+| No ad, promo or consent sheet covers the screen when the user enters (a notification-consent sheet counts) | 필수 in 앱인토스, 권장 elsewhere |
+| Back or leave is never blocked by a consent, subscription or purchase prompt | 필수 in 앱인토스, 권장 elsewhere |
+| Every prompt has a reasonable way out: decline, close, later | 필수 in 앱인토스, 권장 elsewhere |
+| No ad or promo appears where the user expected the result of their action (surprise full-screen ad) | 필수 in 앱인토스, 권장 elsewhere |
+| No guilt, fear or pleading in copy or graphics; no fake urgency or countdowns | 권장 (pleading graphics are a dark pattern in 앱인토스) |
+
+### 1.2 CTA and predictable results
+- The label alone tells the user what happens next; it does not repeat what the screen already says, and it is not vague. `필수` in 앱인토스, `권장` elsewhere.
+- No exaggerated or duplicated sub-text above the CTA. 권장.
+- Destructive, paid or sensitive actions state result, cost and impact before the user commits. 권장.
+
+### 1.3 Copy
+- Short, clear, fits the context. Active voice by default; passive is fine for service end or expiry, effects on the user (연체, 해지, 적용) and reassurance. 권장.
+- Positive phrasing by default ("~하면 할 수 있어요"); negative sentences are right when policy blocks something (give the reason) or when naming exactly which feature is unavailable. 권장.
+- A dialog's dismiss button reads "닫기", not "취소", unless it really cancels the user's task. 권장.
+- Errors say cause, effect and what the user can do next. 권장.
+- Avoid stacked honorifics and noun+noun chains. 권장. The 해요체 tone itself is 앱인토스 only (§2).
+
+### 1.4 Graphics and hierarchy
+- Graphics explain; they do not decorate. Size follows information density; one core graphic per screen. 권장.
+- Graphics never hide key information or push it below the fold, and never outshine text or the CTA. 권장.
+- No meaningless particles or heavy gradients. Show the true situation: no error icon without an error, no spinner when nothing loads. 권장.
+- Own graphics: clean, high resolution, readable in light and dark mode. 권장.
+- Motion has a purpose and never delays or blocks the CTA (see §4).
+
+### 1.5 Resolution `[전체]` 권장
+One logical resolution, scaled; 1x and 2x assets (3x only where quality is critical); test on 3 to 5 devices: different aspect ratios, one large safe area, one small screen. No per-device layouts.
+
+## 2. Apps in Toss only `[앱인토스]`
+Apply only after the brief says 앱인토스. Check the project's SDK version first.
+
+| Area | Rule | 강도 |
+|---|---|---|
+| Logo | 600x600 px, square, sharp corners, background required and visible in light and dark; fill the area if the logo has its own background; upload in the console | 필수 |
+| Brand name | Korean recommended (예: "토스", not "Toss"); enter it in the console | 필수 (name) / 권장 (Korean) |
+| SDK config | 2.x: `brand.icon` and `brand.displayName` in `granite.config.ts` (React Native: inside `appsInToss`). 3.x: `brand` has neither field, do not add them | 필수; version differs |
+| Distinct from Toss | The service must be clearly distinguishable from Toss | 필수 |
+| Navigation bar | Use the 앱인토스 component; game and non-game guides exist. Their link targets were not readable: `확인 필요` | 필수 |
+| Tab bar | Optional. If used: Toss floating style, 2 to 5 tabs, never a look-alike of Toss's own bottom tab | 필수 |
+| Tone | All copy in 해요체; "돼요", not "되어요". "시나요?" only for the user's own context, self-judgement or surveys | 필수 |
+| Toss graphic assets | Toss icons, emoji and 토스트 images are Toss IP: only inside the 앱인토스 service UI and its promotion; never in logos or thumbnails, never reused elsewhere. Do not copy them into other projects | 필수 |
+| Icons | 24 to 40 px, one at a time; mockups used as provided (no crop, recolour, distortion) | 필수 |
+| 토스트 images | Need Toss design-team approval (about one day); 3D or animation only from Toss-provided modules | 필수 |
+| Resolution | Portrait about 360x640 to 420x740 (landscape 640x360 to 740x420). Game mini-apps are full screen: no margins, no letterboxing on rotation, safe areas for notch and Dynamic Island | 필수 for games, 권장 otherwise |
+
+## 3. Review checklist
+Run at the end of every UI recipe, separately from the browser check and from motion review.
+
+General `[전체]`
+- [ ] First entry: no unrequested popup or permission prompt blocks the main task.
+- [ ] Back, close, decline, cancel and retry paths work.
+- [ ] Each primary CTA's result can be predicted from its label.
+- [ ] Empty, error and limited states say what to do next; long text and small screens still read clearly.
+- [ ] Paid, destructive or sensitive actions show result and cost first.
+- [ ] No fake urgency, hidden conditions or guilt copy.
+
+Per recipe: SaaS: plans, add-ons, cancellation, account deletion and data export are not hidden or pre-selected against the user. Landing page: the CTA names the real destination, price and conditions are visible, no fake countdown. Website: navigation and back behave predictably, no needless interstitials. Redesign: no close, decline or cancel path got hidden for looks.
+
+앱인토스 `[앱인토스]`
+- [ ] SDK version noted and `brand` set the way that version needs.
+- [ ] Logo, brand name, navigation bar and tab bar match the page; open questions marked `확인 필요`.
+- [ ] Copy is 해요체; Toss assets used only inside the service.
+
+## 4. Motion versus these principles
+Emil's skills judge motion quality; this file judges user control and clarity. Run both, never merged. When they conflict, user understanding, control and accessibility win:
+- No decorative motion by default; motion never delays the CTA or blocks input.
+- Back, close and interruption stay possible during any animation (`interrupt-ui` is outside the curated subset; ask before using it).
+- Respect `prefers-reduced-motion`. Remove motion that drops frames or has no clear meaning.
+
+## 5. Role split
+| Tool or file | Does | Does not |
+|---|---|---|
+| Hallmark, Taste Skill | Generate new UI (one per project) | Define consumer UX policy |
+| Impeccable | Critique and improve existing UI | Force 앱인토스 rules on other products |
+| UI/UX Pro Max | Reference data | Generate or set policy |
+| Emil's skills | Motion, interaction, mobile feel, edge-case data | Replace the dark-pattern check |
+| This file | Dark patterns, CTA, copy, graphics, 앱인토스 rules | Impose a visual style or a brand's voice |
+| Chrome DevTools MCP, Playwright | Verify real behaviour | Define policy |
+
+## 6. How the agent uses this file
+- Load it only for requests that build or change consumer-facing UI. Read §1 and §3; read §2 only for 앱인토스.
+- If unsure about the platform, ask once: "앱인토스 미니앱으로 낼 건가요?"

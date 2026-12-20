@@ -6,7 +6,7 @@ Done when: a deployed page and the plan document it was built from.
 ## 스킬 모음
 - 기본: Hallmark · Chrome DevTools MCP
 - 상황별: Emil `animate` + `review-animations` (scroll or entrance motion; keep it restrained) · 21st MCP (a specific component is missing; needs an account) · Hairline (pointer-reactive line figures) · Taste Skill instead of Hallmark (photos or artwork lead the page)
-- 상황별 규칙: `references/consumer-ux.md` Layer A (CTA honesty, copy, graphics)
+- 상황별 규칙: `references/consumer-ux-principles.md` §1 and §3 (CTA honesty, copy, graphics)
 - 안 씀: auth, database, Serena, Superpowers pipeline, a second design generator
 
 ## Steps
@@ -30,6 +30,12 @@ Use instead when: the user does not like the Hallmark draft, or photos or artwor
 ### 4. Check · role `browser-check` · default **Chrome DevTools MCP**
 Prompt (ko):
 > 개발 서버를 모바일 크기로 열어 Lighthouse 검사를 돌리고 접근성과 SEO 실패 항목을 고칠 순서대로 정리해 줘. 하나씩 고치고 다시 검사하되, 못 고친 항목은 이유와 함께 남겨 줘.
+
+### 4b. Consumer UX check · role `consumer-ux-rules` · reference
+Prompt (ko):
+> CTA 라벨만 읽고 도착 화면이 예측되는지, 가격·조건이 보이는지, 가짜 긴급성이나 핵심 내용을 가리는 팝업이 없는지 확인하고 문제는 목록으로 보여 줘.
+
+Point: checklist in `../references/consumer-ux-principles.md` §3.
 
 ### 5. Deploy · role `deployment`
 Prompt (ko):
