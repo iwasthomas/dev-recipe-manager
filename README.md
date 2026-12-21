@@ -26,6 +26,8 @@
 /plugin install dev-recipe-manager@dev-recipe-manager
 ```
 
+This installs for **all your projects** (user scope). For one project only, see [Install](#install).
+
 <p align="center">
   <img src="assets/flow-en.svg" width="100%" alt="A request for a date-course app goes through grill-me questions, the mini-app recipe and a four-tool skill set, then PRD and ROADMAP, and stops for approval before the MVP" />
 </p>
@@ -121,6 +123,15 @@ Run these inside Claude Code. The skill is namespaced as `dev-recipe-manager:`, 
 /plugin marketplace add iwasthomas/dev-recipe-manager
 /plugin install dev-recipe-manager@dev-recipe-manager
 ```
+
+That installs for **all your projects** (user scope is the default). To install for **one project only**, run these in a terminal inside the project folder:
+
+```bash
+claude plugin marketplace add iwasthomas/dev-recipe-manager --scope project
+claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
+```
+
+This records the plugin in the project's `.claude/settings.json`. We suggest keeping this skill global, since it is the entry point, and installing the tools it recommends per project.
 
 Works best with grill-me from [mattpocock/skills](https://github.com/mattpocock/skills) installed. Without it, the skill asks the brief questions itself.
 

@@ -26,6 +26,8 @@
 /plugin install dev-recipe-manager@dev-recipe-manager
 ```
 
+이렇게 설치하면 **모든 프로젝트**에 적용됩니다(user 범위). 한 프로젝트에만 쓰려면 [설치](#설치)를 보세요.
+
 <p align="center">
   <img src="assets/flow-ko.svg" width="100%" alt="데이트 코스 앱 요청이 grill-me 질문, mini-app 레시피, 도구 네 개짜리 스킬 모음을 거쳐 PRD와 ROADMAP까지 만들고, MVP 시작 전에 승인을 묻는 흐름" />
 </p>
@@ -119,6 +121,15 @@ Claude Code 안에서 실행합니다. 스킬 이름 앞에 `dev-recipe-manager:
 /plugin marketplace add iwasthomas/dev-recipe-manager
 /plugin install dev-recipe-manager@dev-recipe-manager
 ```
+
+위 방법은 **모든 프로젝트**에 설치합니다(기본값이 user 범위). **한 프로젝트에만** 설치하려면 프로젝트 폴더의 터미널에서 실행하세요.
+
+```bash
+claude plugin marketplace add iwasthomas/dev-recipe-manager --scope project
+claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
+```
+
+이 설정은 프로젝트의 `.claude/settings.json`에 기록됩니다. 이 스킬은 입구 역할이라 전역에 두고, 추천받은 도구만 프로젝트별로 설치하는 것을 권합니다.
 
 [mattpocock/skills](https://github.com/mattpocock/skills)의 grill-me가 설치돼 있으면 가장 잘 동작합니다. 없으면 이 스킬이 브리프 질문을 직접 합니다.
 
