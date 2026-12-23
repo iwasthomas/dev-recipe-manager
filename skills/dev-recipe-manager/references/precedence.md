@@ -9,7 +9,7 @@ Some skills load on every session or trigger on broad descriptions, so they can 
 | Superpowers `using-superpowers` | Injected at session start by a hook in hook-based hosts; tells the agent to invoke any skill with even a 1% chance of applying, before clarifying questions | Constant context cost; `brainstorming` may start a second question round |
 | Superpowers `brainstorming` | "Use before any creative work"; has a fast path for clear small requests | Duplicates grilling if both run on the same question |
 | Hallmark, Taste Skill, Impeccable, Frontend Design, UI/UX Pro Max | All five descriptions match "build a new UI" | With several installed, which one runs is unpredictable |
-| Emil `emil-design-eng` | Description matches "building or reviewing a UI component's interactions and polish" when no narrower skill fits | Not a generator, but it can answer polish requests before the recipe's tool; name the Emil skill in the prompt (`/emil:animate` in plugin installs) |
+| Emil `emil-design-eng` | Description matches "building or reviewing a UI component's interactions and polish" when no narrower skill fits | Not a generator, but it can answer polish requests before the recipe's tool; name the Emil skill in the prompt (`/emil:animate` in plugin installs, `/animate` with `npx skills`) |
 
 ## Rules
 

@@ -21,6 +21,7 @@ Check in order. Stop at the first match.
 | Artifact | PDF, print, slides, invitation, microsite, interactive document | `document-artifact.md` |
 | Widget | A widget on the phone's home screen (iOS or Android) | `phone-widget.md` |
 | Existing code | Better look or usability, same behaviour | `ui-redesign.md` |
+| Existing code | Only the motion: transitions, bottom sheets, gestures, animations that feel wrong | `motion-polish.md` |
 | Existing code | Understand, extend or refactor an unfamiliar codebase | `legacy-project.md` |
 | Agent | Chatbot, tool-using agent, several agents, scheduled automation | `ai-agent.md` |
 
@@ -33,6 +34,8 @@ If two fit, pick the one closer to the deliverable and say why in one line.
 **Nothing fits** (for example a store-published mobile app, a desktop program or a game): offer the nearest recipe, list which of its steps still apply, and say plainly that the curated list has no tool for the rest. Do not recommend tools outside the list.
 
 ## Step 2: add-ons (at most two, or three when an outside API is involved)
+
+Not counted: anything the recipe already lists in its 스킬 모음 box or steps, and `consumer-ux-rules` (a check that installs nothing). `security-review` is never dropped for the limit. When more than the limit match, keep the rows nearest the top and name what was left out.
 
 | Trigger | Add role |
 |---|---|

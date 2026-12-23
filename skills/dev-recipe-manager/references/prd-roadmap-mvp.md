@@ -5,7 +5,7 @@ The default way to start building. It runs after routing and before the recipe's
 ## When it applies
 - **Applies to:** new work in the App, Website, Artifact, Widget and Agent groups.
 - **Skipped for:** `direct` and `bugfix-small`.
-- **Existing code** (`ui-redesign`, `legacy-project`, `debug-incident`): write a short change plan instead (goal, files in scope, checks). Skip the PRD.
+- **Existing code** (`ui-redesign`, `motion-polish`, `legacy-project`, `debug-incident`): write a short change plan instead (goal, files in scope, checks). Skip the PRD.
 - **User preference** `workflow:` in `user-preferences.md`:
   - `prd-roadmap-mvp` (default): run it.
   - `none`: skip it unless the user asks.

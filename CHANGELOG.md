@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Added
+- Recipe `motion-polish`: motion-only work on an existing app (Emil `improve-animations` → approved fixes with `animate` → interrupt, back and reduced-motion check → consumer UX check). Such requests used to land in `ui-redesign`.
+- `tests/routing/`: sends ten sample requests to a real agent (`claude -p`, no user settings, CLAUDE.md, plugins or MCP) and compares the recommended recipe and roles. `node tests/routing/run.mjs [--case id] [--model name] [--runs n]`.
+
+### Fixed
+- The add-on limit no longer counts `consumer-ux-rules` or anything the recipe already lists, and never drops `security-review`. In the SaaS test the limit had pushed out `ui-stress-test`.
+- The installed-skill scan includes Emil's skills, under both the plugin name (`emil:animate`) and the `npx skills` name (`animate`); prompts say which name to use.
+- `templates/RECIPE-OUTPUT.md`: the brief line asks whether the product ships in 앱인토스.
+
 ## 0.3.0 — 2026-12-20
 
 ### Added

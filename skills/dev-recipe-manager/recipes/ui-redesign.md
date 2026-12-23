@@ -38,7 +38,7 @@ Prompt (ko):
 > /emil:improve-animations 로 이 앱의 애니메이션을 점검하고 우선순위별 수정 계획만 plans/ 에 써 줘. 소스는 고치지 마. 그다음 승인한 계획만 실행해 줘.
 > /emil:break-ui 로 <화면>에 긴 이름, 빈 목록, 큰 숫자를 넣어 깨지는 곳을 찾고 고쳐 줘. 끝나면 임시 데모 토글은 지워 줘.
 
-Point: `improve-animations` is read-only on source and writes plans an executor can follow; `break-ui` adds a temporary toggle, so cleanup is part of the request. Both change presentation only, in line with this recipe.
+Point: Installed with `npx skills`, the names have no `emil:` prefix (`/break-ui`); use the name the host lists. `improve-animations` is read-only on source and writes plans an executor can follow; `break-ui` adds a temporary toggle, so cleanup is part of the request. Both change presentation only, in line with this recipe.
 
 ### 4c. Consumer UX check · role `consumer-ux-rules` · reference
 Prompt (ko):
