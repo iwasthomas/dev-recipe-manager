@@ -14,6 +14,7 @@ The default way to start building. It runs after routing and before the recipe's
 1. **PRD.** Fill `../templates/PRD.md` from the recipe brief and the grilling answers:
    - Copy decisions, non-goals and accepted risks as they were settled.
    - Unknown facts go under Open questions, never guessed.
+   - Consumer-facing UI: cut the scope with `consumer-ux-principles.md` §1.6 and take UX acceptance criteria from its §3.
    - Keep it to what the MVP needs; one screen of text is usually enough.
 2. **ROADMAP.** Fill `../templates/ROADMAP.md` with three phases:
    - **MVP:** the thinnest slice that proves the core value.

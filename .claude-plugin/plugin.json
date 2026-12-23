@@ -1,6 +1,6 @@
 {
   "name": "dev-recipe-manager",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Describe what you want to build and get a skill set picked from a curated list of agent skills and MCP servers, with PRD, ROADMAP and MVP-first steps. Nothing is installed without your approval.",
   "author": {
     "name": "iwasthomas",

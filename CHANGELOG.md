@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.4.1 — 2026-12-23
+
+### Added
+- `consumer-ux-principles.md` §1.6: the ten Toss product principles (flow and scope), paraphrased from the Toss article.
+
+### Changed
+- Consumer UX principles now guide the work, not only the final check: every prompt that plans, designs, builds or fixes screens points to them, the PRD uses §1.6 to cut scope, and the output template names them. Before, all seven UI cases in `tests/routing/` had them only in the last check; the test now looks for this.
+
 ## 0.4.0 — 2026-12-23
 
 ### Added

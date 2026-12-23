@@ -10,6 +10,9 @@
 |---|---|---|
 | | | already installed / needs install / needs account / verify first |
 
+## 적용 원칙
+[Consumer-facing UI: `references/consumer-ux-principles.md` §1 while planning and building, §3 before done (§2 for 앱인토스). Otherwise "없음".]
+
 ## Steps and prompts
 1. **[phase]** ([tool]) > [step prompt, adapted to this project, with the skill's name]
 

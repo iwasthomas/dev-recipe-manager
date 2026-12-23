@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4.0-e5533d?style=flat" alt="Version 0.4.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4.1-e5533d?style=flat" alt="Version 0.4.1" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT License" /></a>
   &nbsp;
@@ -105,7 +105,7 @@ A request that fits none of these gets the nearest recipe and a plain note about
 | New UI | [Hallmark](https://github.com/Nutlope/hallmark) first, then [Taste Skill](https://github.com/Leonxlnx/taste-skill) |
 | Existing UI, native screens | [Impeccable](https://github.com/pbakaus/impeccable) |
 | Motion, polish, edge-case checks (not a generator) | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) |
-| Consumer UX rules (dark patterns, copy, graphics; Apps in Toss layer) | [Apps in Toss UI/UX guide](https://developers-apps-in-toss.toss.im/design/consumer-ux-guide), paraphrased in `references/consumer-ux-principles.md` |
+| Consumer UX principles, applied from plan to final check (flow, dark patterns, copy, graphics; Apps in Toss layer) | [Apps in Toss UI/UX guide](https://developers-apps-in-toss.toss.im/design/consumer-ux-guide) · [Toss product principles](https://toss.im/tossfeed/article/tossproductprinciples), paraphrased in `references/consumer-ux-principles.md` |
 | Design guidance only | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
 | Design reference data (optional) | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
 | Design system, components, effects | [Astryx](https://github.com/meta/astryx) · [21st MCP](https://github.com/21st-dev/magic-mcp) · [Hairline](https://github.com/lucasmarkes/hairline) |
@@ -211,7 +211,7 @@ Copy `user-preferences.example.md` to `user-preferences.md` next to `SKILL.md`. 
 
 ## Status
 
-Version 0.4.0. In 0.4.0 the recommendation step was tested with ten sample requests sent to a real agent (`tests/routing/`). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
+Version 0.4.1. The recommendation step is tested with ten sample requests sent to a real agent (`tests/routing/`). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
 
 ## Disclaimer
 

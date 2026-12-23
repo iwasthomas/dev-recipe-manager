@@ -9,7 +9,7 @@ import { parseArgs } from 'node:util';
 
 const testDir = path.dirname(fileURLToPath(import.meta.url));
 const skillDir = path.resolve(testDir, '../../skills/dev-recipe-manager');
-const maxParallel = 4;
+const maxParallel = 8;
 const timeoutMs = 5 * 60 * 1000;
 
 const systemPrompt = `You are a coding agent with one skill. Its folder is your working directory; read SKILL.md first, follow its workflow, and read the files it points to.
@@ -24,9 +24,21 @@ const outputSchema = {
     roles: stringList('Every role name (as written in the catalog) that is part of this recommendation, from the recipe steps and the add-ons.'),
     tools: stringList('Every installable tool recommended for this request.'),
     rules: stringList('Every reference rule document applied to the work, one entry per section, as "file.md §n".'),
+    steps: {
+      type: 'array',
+      description: 'The steps as you would present them to the user, in order.',
+      items: {
+        type: 'object',
+        properties: {
+          role: { type: 'string', description: 'Role name of the step, or "none".' },
+          prompt: { type: 'string', description: 'The full ready-to-copy prompt of the step.' },
+        },
+        required: ['role', 'prompt'],
+      },
+    },
     leftOut: stringList('Add-ons whose trigger matched but that were left out, with the reason.'),
   },
-  required: ['recipe', 'roles', 'tools', 'rules', 'leftOut'],
+  required: ['recipe', 'roles', 'tools', 'rules', 'steps', 'leftOut'],
 };
 
 /**
@@ -75,6 +87,10 @@ function findProblems(testCase, answer) {
   for (const role of testCase.roles ?? []) if (!roles.has(role)) problems.push(`역할 빠짐: ${role}`);
   for (const role of testCase.notRoles ?? []) if (roles.has(role)) problems.push(`없어야 할 역할: ${role}`);
   if (testCase.noTools && answer.tools.length > 0) problems.push(`도구를 추천함: ${answer.tools.join(', ')}`);
+  if (roles.has('consumer-ux-rules') && !testCase.noTools) {
+    const isGuided = answer.steps.some((step) => !step.role.includes('consumer-ux-rules') && step.prompt.includes('consumer-ux-principles'));
+    if (!isGuided) problems.push('UX 원칙이 마지막 점검에만 있고 만드는 단계의 프롬프트에는 없음');
+  }
   const usesAppsInToss = answer.rules.some((rule) => /consumer-ux-principles.*§\s*2/.test(rule));
   if (usesAppsInToss !== testCase.appsInToss) problems.push(`앱인토스 규칙(§2) ${usesAppsInToss ? '적용됨' : '빠짐'}`);
   return problems;
