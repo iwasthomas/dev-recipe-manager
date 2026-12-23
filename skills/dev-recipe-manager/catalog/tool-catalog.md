@@ -2,7 +2,7 @@
 
 **This is the whole list.** Recommend nothing that is not in it. Sources and install commands are in `sources.md`.
 
-Curated tools: Superpowers · mattpocock `grilling` (`/grill-me`) · Context7 · Serena · Understand Anything · Hallmark · Taste Skill · Impeccable · Emil Kowalski's skills · Frontend Design · UI/UX Pro Max · Astryx · 21st MCP · Hairline · Playwright · Chrome DevTools MCP · the host's security review · the hosting provider the user chose.
+Curated tools: Superpowers · mattpocock `grilling` (`/grill-me`) · Context7 · Serena · Understand Anything · Hallmark · Taste Skill · Impeccable · Unslop · Emil Kowalski's skills · Frontend Design · UI/UX Pro Max · Astryx · 21st MCP · Hairline · Playwright · Chrome DevTools MCP · the host's security review · the hosting provider the user chose.
 Excluded on purpose: see `../user-preferences.example.md`.
 
 Categories: **skill** (instructions) · **MCP** (tool server) · **library** (project dependency) · **CLI** · **service** (account). A skill can tell an agent to use an MCP; it does not install or grant it.
@@ -19,7 +19,7 @@ Categories: **skill** (instructions) · **MCP** (tool server) · **library** (pr
 | `architecture-map` | Understand Anything | Small or already-localized problem → skip |
 | `design-generator` | See § Design skill selection | — |
 | `design-reference` | UI/UX Pro Max (optional; needs Python 3) | Python unavailable → skip |
-| `design-review` | Impeccable `critique` / `audit` / `polish` | Page built with Hallmark → `/hallmark audit` |
+| `design-review` | Impeccable `critique` / `audit` / `polish` | One to a few web screens → Unslop · Page built with Hallmark → `/hallmark audit` |
 | `design-lint` (CI, no LLM) | `npx impeccable detect` | — |
 | `design-system-library` | Astryx | Project already has a UI library → keep it |
 | `component-source` | 21st MCP (account, OAuth) | No account wanted → build the component |
@@ -39,7 +39,7 @@ Categories: **skill** (instructions) · **MCP** (tool server) · **library** (pr
 All five design skills trigger on "build a new UI", so installing several makes the outcome unpredictable. Rules:
 
 1. **One generator per project.** Pick from the table, install it at project scope, and name it in every design prompt.
-2. **Impeccable is for what already exists**: existing UI and native iOS/Android screens.
+2. **Impeccable and Unslop are for what already exists.** Pick one per project by size: Unslop for one to a few web screens; Impeccable for many screens, native iOS/Android, or a CI check. If one is already installed and fits, use it.
 3. **UI/UX Pro Max is never required.** It is a reference database; add it only when its data is needed.
 4. **Check what is installed first.** If a generator is already installed and fits, use it.
 5. **Hallmark first, Taste Skill second.** For new web UI, draft with Hallmark. If the user does not like the draft (or asks for a different feel), offer to switch the project to Taste Skill: show its needs (Node 22+, Chrome, a Stop hook), install only after approval, and let Taste Skill rebuild the screen from the same brief and material. The project then has one generator again (Taste Skill); never run both on the same page. Start with Taste Skill directly only when photos, artwork or video lead the page, or Hallmark cannot run.
@@ -48,7 +48,8 @@ All five design skills trigger on "build a new UI", so installing several makes 
 |---|---|---|
 | New landing page, promo site, multi-page website, SaaS screens | **Hallmark** | New work only; 50 themes, a hard quality floor, `sloplint` with browser render; `design.md` lock keeps pages consistent; app-screen and component scopes. Node 18+ |
 | The user rejected the Hallmark draft · or photos, artwork or video lead the page (portfolio, brand, guesthouse) | **Taste Skill** | Inspects supplied images, fonts and clips (`look.mjs`) and builds art direction from them. Node 22+ and Chrome; a Stop hook runs its gate |
-| Improve an existing UI; native iOS/Android screens; phone widget | **Impeccable** | "Strongest on interfaces that already exist"; native references for iOS and Android; writes `PRODUCT.md` and `DESIGN.md` |
+| Improve one to a few existing web screens; the user says it looks AI-made or dislikes the overall look | **Unslop** | Audits first, proposes a direction and waits for an answer, then fixes in nine passes; has its own Korean type rules; no hook or engine (read 2026-12-23) |
+| Improve an existing UI with many screens; native iOS/Android screens; phone widget | **Impeccable** | "Strongest on interfaces that already exist"; native references for iOS and Android; writes `PRODUCT.md` and `DESIGN.md` |
 | The host cannot run Node scripts (Muse, ChatGPT), or a very small UI | **Frontend Design** | Guidance only: no scripts, no hooks |
 | Supporting data: palettes, font pairs, UX rules, chart types, stack guides (incl. SwiftUI, Jetpack Compose) | UI/UX Pro Max (optional) | Searchable local database run with `python scripts/search.py`; needs Python 3 |
 
@@ -56,7 +57,7 @@ Hallmark and Taste Skill overlap: both run a full build pipeline with their own 
 
 Emil's skills are not a design generator: they add motion, polish and checks on top of one. Rules:
 
-- They never replace Hallmark, Taste Skill or Impeccable, and never count as the project's one generator.
+- They never replace Hallmark, Taste Skill, Impeccable or Unslop, and never count as the project's one generator.
 - `emil-design-eng` has a broad description ("building or reviewing a UI component's interactions and polish"). Call a narrower Emil skill by name; do not rely on it triggering.
 - `review-animations`, `learn-taste`, `prototype` and `ask-emil` are user-invoked only (`disable-model-invocation: true`): the agent tells the user to run them, or the user asks for the work by name.
 - Not curated: `animate-expo`, `write-swift`, `ask-sonner`, `apple-design`, `gestures`, `pick-ui-library`, `animation-vocabulary`, `find-animation-opportunities`, `remove-animations`, `choreograph`, `animation-performance`, `interrupt-ui`, `fix-layout-shift`. They come with the full install; recommend one only when the user names the need and say it is outside the curated subset.
@@ -68,6 +69,7 @@ Emil's skills are not a design generator: they add motion, polish and checks on 
 | Hallmark | skill + Node scripts | `.hallmark/`, optional `design.md` | Acts on existing designs only when named (`/hallmark redesign`, `/hallmark audit`); asks one combined question (material, audience, action, tone) |
 | Taste Skill (`design-taste-frontend`) | skill + Node scripts | `.taste-skill/` | Stop hook; needs Node 22+ and Chrome |
 | Impeccable | skill + engine + optional hook | `PRODUCT.md`, `DESIGN.md`, `.impeccable/` | Installer offers an after-edit hook; run `/impeccable init` once per project |
+| Unslop | skill + optional Node scripts | `unslop/` (saved copy of a live page), `unslop-story/` (video), both only when asked | No hooks found. Can use an image service: it shows the prompt and asks before each paid generation. The story video carries a credit |
 | Emil's skills (curated subset: `animate`, `review-animations`, `improve-animations`, `break-ui`, `mobile-native`, `learn-taste`; optional `ui-research`, `prototype`) | skills only; no scripts or hooks found | `improve-animations` → `plans/` (or `animation-plans/`), read-only on source · `learn-taste` → `DESIGN.md` rules, may propose a line in `CLAUDE.md`/`AGENTS.md` · `break-ui` and `prototype` add a temporary toggle/picker to the UI | Not a generator. `learn-taste` and `prototype` are user-invoked. `break-ui` edits UI code to add its demo toggle |
 | Frontend Design | skill (guidance only) | — | — |
 | UI/UX Pro Max | skill + Python search DB | `design-system/<project>/` with `--persist` | Not a builder |

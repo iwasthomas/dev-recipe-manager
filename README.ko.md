@@ -103,7 +103,7 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 | 요구사항 정리 | [grill-me / grilling](https://github.com/mattpocock/skills) |
 | 계획, TDD, 디버깅 | [Superpowers](https://github.com/obra/superpowers) |
 | 새 UI | [Hallmark](https://github.com/Nutlope/hallmark) 먼저, 다음은 [Taste Skill](https://github.com/Leonxlnx/taste-skill) |
-| 기존 UI, 네이티브 화면 | [Impeccable](https://github.com/pbakaus/impeccable) |
+| 기존 UI | 웹 화면 몇 개면 [Unslop](https://github.com/heydamir/unslop), 화면이 많거나 네이티브면 [Impeccable](https://github.com/pbakaus/impeccable) |
 | 모션·인터랙션 완성도, 극단 데이터 검증 (생성기 아님) | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) |
 | 소비자 UX 원칙, 기획부터 마지막 점검까지 적용 (흐름, 다크패턴, 문구, 그래픽, 앱인토스 전용 층) | [앱인토스 UI/UX 가이드](https://developers-apps-in-toss.toss.im/design/consumer-ux-guide) · [토스 제품 원칙](https://toss.im/tossfeed/article/tossproductprinciples), `references/consumer-ux-principles.md`에 요약 |
 | 디자인 지침만 | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |

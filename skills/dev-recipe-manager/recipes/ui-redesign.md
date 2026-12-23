@@ -4,7 +4,7 @@ Use when: the product exists and the goal is better visuals, usability, consiste
 Done when: before/after screenshots, a ranked findings list, changes limited to presentation, regression checks passing.
 
 ## 스킬 모음
-- 기본: Impeccable · Chrome DevTools MCP · Playwright
+- 기본: Impeccable (웹 화면 몇 개면 대신 Unslop) · Chrome DevTools MCP · Playwright
 - 상황별: `npx impeccable detect` in CI (keep the result) · Hallmark only if the user names it (`/hallmark redesign`) · Emil `improve-animations` (many animations; plans only) · `break-ui` (data-driven screens) · `mobile-native` (phone use)
 - 상황별 규칙: `references/consumer-ux-principles.md` §1 and §3 as the audit checklist (§2 if 앱인토스)
 - 안 씀: a new design system, Taste Skill, UI/UX Pro Max unless a systematic style reset is wanted
@@ -19,6 +19,9 @@ Point: Without a baseline, "behaviour unchanged" cannot be proven.
 ### 2. Project context · role `design-review` · default **Impeccable**
 Prompt (ko):
 > /impeccable init 으로 이 제품의 사용자와 목적을 PRODUCT.md에 정리해 줘. 코드에서 알 수 있는 것은 묻지 마.
+
+Use instead when: only one to a few web screens change → **Unslop** replaces steps 2 to 4. Never run both.
+> /unslop 으로 <화면>을 점검하고 방향을 먼저 제안해 줘. 내가 고르기 전에는 고치지 마. 고를 때 볼 수 있게 시안도 보여 줘. 고친 뒤에는 스타일과 마크업만 바뀌었는지 확인하고 바꾼 파일 목록을 보여 줘.
 
 ### 3. Review · Impeccable `critique` and `audit`
 Prompt (ko):
@@ -51,7 +54,7 @@ Prompt (ko):
 > 1단계에서 기록한 핵심 동작을 Playwright 테스트로 만들어 돌리고, 전후 스크린샷을 나란히 보여 줘.
 
 ## Approval gates
-Installing Impeccable and, separately, its after-edit hook · installing Emil's skills (the full set unless limited) · running a plan from `plans/` · test account use · any change outside presentation files.
+Installing Impeccable and, separately, its after-edit hook · installing Unslop · any paid image generation · installing Emil's skills (the full set unless limited) · running a plan from `plans/` · test account use · any change outside presentation files.
 
 ## Avoid
 A new design system, UI/UX Pro Max unless the user wants a systematic style reset, Taste Skill, Hallmark unless named.

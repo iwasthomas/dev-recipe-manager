@@ -4,11 +4,12 @@ Copy to `user-preferences.md` next to `SKILL.md` and edit. The skill reads it af
 Preferences can exclude tools, set defaults and change thresholds. They never override the approval gates.
 
 ## Exclude
-- Unslop — overlaps with Impeccable (personal decision)
+- (none)
 
 ## Prefer
 - design-generator: Hallmark (first draft)
 - design-fallback: Taste Skill (when the Hallmark draft is not liked)
+- design-review: Unslop for one to a few web screens, Impeccable for more
 - requirements-engine: mattpocock `grilling` (`/grill-me`)
 
 ## Workflow

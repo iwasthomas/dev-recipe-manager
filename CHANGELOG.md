@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- Unslop (`github.com/heydamir/unslop`, read 2026-12-23, CC BY 4.0, no hooks found) for improving one to a few existing web screens, where Impeccable's engine and hook are more than the job needs. Impeccable stays the default for many screens, native screens and widgets; a project uses one of the two. It is no longer in the example exclusions. Routing case `one-screen-look`.
+
 ## 0.5.0 — 2026-12-23
 
 ### Changed

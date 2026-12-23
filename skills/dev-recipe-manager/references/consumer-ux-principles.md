@@ -110,7 +110,7 @@ Emil's skills judge motion quality; this file judges user control and clarity. R
 | Tool or file | Does | Does not |
 |---|---|---|
 | Hallmark, Taste Skill | Generate new UI (one per project) | Define consumer UX policy |
-| Impeccable | Critique and improve existing UI | Force 앱인토스 rules on other products |
+| Impeccable, Unslop | Critique and improve existing UI | Force 앱인토스 rules on other products |
 | UI/UX Pro Max | Reference data | Generate or set policy |
 | Emil's skills | Motion, interaction, mobile feel, edge-case data | Replace the dark-pattern check |
 | This file | Dark patterns, CTA, copy, graphics, 앱인토스 rules | Impose a visual style or a brand's voice |

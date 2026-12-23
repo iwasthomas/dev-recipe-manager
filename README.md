@@ -105,7 +105,7 @@ A request that fits none of these gets the nearest recipe and a plain note about
 | Requirements | [grill-me / grilling](https://github.com/mattpocock/skills) |
 | Planning, TDD, debugging | [Superpowers](https://github.com/obra/superpowers) |
 | New UI | [Hallmark](https://github.com/Nutlope/hallmark) first, then [Taste Skill](https://github.com/Leonxlnx/taste-skill) |
-| Existing UI, native screens | [Impeccable](https://github.com/pbakaus/impeccable) |
+| Existing UI | [Unslop](https://github.com/heydamir/unslop) for one to a few web screens, [Impeccable](https://github.com/pbakaus/impeccable) for more screens or native |
 | Motion, polish, edge-case checks (not a generator) | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) |
 | Consumer UX principles, applied from plan to final check (flow, dark patterns, copy, graphics; Apps in Toss layer) | [Apps in Toss UI/UX guide](https://developers-apps-in-toss.toss.im/design/consumer-ux-guide) · [Toss product principles](https://toss.im/tossfeed/article/tossproductprinciples), paraphrased in `references/consumer-ux-principles.md` |
 | Design guidance only | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
