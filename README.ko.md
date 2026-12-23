@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4.1-e5533d?style=flat" alt="버전 0.4.1" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.0-e5533d?style=flat" alt="버전 0.5.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT 라이선스" /></a>
   &nbsp;
@@ -26,7 +26,7 @@
 /plugin install dev-recipe-manager@dev-recipe-manager
 ```
 
-이렇게 설치하면 **모든 프로젝트**에 적용됩니다(user 범위). 한 프로젝트에만 쓰려면 [설치](#설치)를 보세요.
+이렇게 설치하면 **모든 프로젝트**에서 쓸 수 있습니다(user 범위). 한 프로젝트에만 쓰려면 [설치](#설치)를 보세요. `/dev-recipe-manager`로 **직접 부를 때만** 동작하고, 부르지 않은 프로젝트에는 영향이 없습니다.
 
 <p align="center">
   <img src="assets/flow-ko.svg" width="100%" alt="데이트 코스 앱 요청이 grill-me 질문, mini-app 레시피, 도구 네 개짜리 스킬 모음을 거쳐 PRD와 ROADMAP까지 만들고, MVP 시작 전에 승인을 묻는 흐름" />
@@ -46,7 +46,9 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 
 **요청 예시**
 
-> Dev Recipe Manager로 그날 데이트 코스랑 날씨에 맞는 옷을 추천해 주는 사이트나 앱을 만들 스킬 모음을 골라 줘. 설치는 내 승인을 받은 뒤에 해 줘.
+> /dev-recipe-manager 그날 데이트 코스랑 날씨에 맞는 옷을 추천해 주는 사이트나 앱을 만들 스킬 모음을 골라 줘. 설치는 내 승인을 받은 뒤에 해 줘.
+
+에이전트가 이 스킬을 스스로 시작하지 않으므로 명령으로 시작하세요. 새 세션에서는 다시 불러야 합니다.
 
 ## 동작 방식
 
@@ -138,7 +140,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 <br />
 
-`skills/dev-recipe-manager/`를 프로젝트의 `.claude/skills/`에 복사합니다. 모든 프로젝트에서 쓰려면 `~/.claude/skills/`에 복사합니다.
+`skills/dev-recipe-manager/`를 프로젝트의 `.claude/skills/`에 복사합니다. 모든 프로젝트에서 쓰려면 `~/.claude/skills/`에 복사합니다. `/dev-recipe-manager`로 부릅니다.
 
 </details>
 
@@ -147,7 +149,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 <br />
 
-`skills/dev-recipe-manager/`를 프로젝트의 `.agents/skills/`나 `~/.agents/skills/`에 복사합니다. `$dev-recipe-manager`로 부르거나, 만들 것을 그냥 말하면 됩니다.
+`skills/dev-recipe-manager/`를 프로젝트의 `.agents/skills/`나 `~/.agents/skills/`에 복사합니다. `$dev-recipe-manager`로 부르며, 스스로 시작하지 않습니다.
 
 </details>
 
@@ -209,7 +211,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 ## 상태
 
-버전 0.4.1입니다. 추천 단계는 대표 요청 10개를 실제 에이전트에 보내 시험했습니다(`tests/routing/`). Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
+버전 0.5.0입니다. 추천 단계는 대표 요청 11개를 실제 에이전트에 보내 시험했습니다(`tests/routing/`). Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
 ## 고지
 

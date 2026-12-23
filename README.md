@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.4.1-e5533d?style=flat" alt="Version 0.4.1" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.0-e5533d?style=flat" alt="Version 0.5.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT License" /></a>
   &nbsp;
@@ -26,7 +26,7 @@
 /plugin install dev-recipe-manager@dev-recipe-manager
 ```
 
-This installs for **all your projects** (user scope). For one project only, see [Install](#install).
+This installs for **all your projects** (user scope). For one project only, see [Install](#install). It runs **only when you call it** with `/dev-recipe-manager`; projects where you do not call it are not affected.
 
 <p align="center">
   <img src="assets/flow-en.svg" width="100%" alt="A request for a date-course app goes through grill-me questions, the mini-app recipe and a four-tool skill set, then PRD and ROADMAP, and stops for approval before the MVP" />
@@ -46,9 +46,11 @@ Dev Recipe Manager is one skill on top of a curated list. It knows which tool co
 
 **Example prompt**
 
-> Pick the skill set for a site or app that suggests a date course and what to wear for the weather. Ask before installing anything.
+> /dev-recipe-manager Pick the skill set for a site or app that suggests a date course and what to wear for the weather. Ask before installing anything.
 
-Korean works too: `Dev Recipe Manager로 [만들 것]을 만들 스킬 모음을 골라 줘.`
+Korean works too: `/dev-recipe-manager [만들 것]을 만들 스킬 모음을 골라 줘.`
+
+The agent never starts this skill by itself, so begin with the command. In a new session, call it again.
 
 ## How it works
 
@@ -140,7 +142,7 @@ Works best with grill-me from [mattpocock/skills](https://github.com/mattpocock/
 
 <br />
 
-Copy `skills/dev-recipe-manager/` into `.claude/skills/` in your project, or into `~/.claude/skills/` for every project.
+Copy `skills/dev-recipe-manager/` into `.claude/skills/` in your project, or into `~/.claude/skills/` for every project. Call it with `/dev-recipe-manager`.
 
 </details>
 
@@ -149,7 +151,7 @@ Copy `skills/dev-recipe-manager/` into `.claude/skills/` in your project, or int
 
 <br />
 
-Copy `skills/dev-recipe-manager/` into `.agents/skills/` in your project, or into `~/.agents/skills/`. Call it with `$dev-recipe-manager` or just describe what you want to build.
+Copy `skills/dev-recipe-manager/` into `.agents/skills/` in your project, or into `~/.agents/skills/`. Call it with `$dev-recipe-manager`; it does not start by itself.
 
 </details>
 
@@ -211,7 +213,7 @@ Copy `user-preferences.example.md` to `user-preferences.md` next to `SKILL.md`. 
 
 ## Status
 
-Version 0.4.1. The recommendation step is tested with ten sample requests sent to a real agent (`tests/routing/`). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
+Version 0.5.0. The recommendation step is tested with eleven sample requests sent to a real agent (`tests/routing/`). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
 
 ## Disclaimer
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Dev Recipe Manager"
+  short_description: "Pick a skill set from a curated list"
+policy:
+  allow_implicit_invocation: false
