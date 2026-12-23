@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.5.0-e5533d?style=flat" alt="버전 0.5.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.6.0-e5533d?style=flat" alt="버전 0.6.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT 라이선스" /></a>
   &nbsp;
@@ -200,7 +200,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 - **디자인 생성기는 하나만 켜 두세요.** "새 UI를 만들어 줘"에 반응하는 스킬은 Hallmark 대신 실행될 수 있습니다. 특히 Anthropic의 `frontend-design` 플러그인은 설명이 거의 모든 UI 요청에 해당해서 자주 끼어듭니다. Hallmark를 쓰는 동안에는 이것과 다른 디자인 스킬을 꺼 두세요. 아니면 요청에 도구 이름을 적으면 됩니다. 예: "Hallmark로 …".
 - **TDD·디버깅 스킬을 겹쳐 쓰지 마세요.** Superpowers와 mattpocock/skills에는 각각 테스트 우선 스킬과 디버깅 스킬이 있습니다. 한쪽만 고르세요. 둘 다 켜 두면 에이전트가 어느 쪽을 따를지 알 수 없습니다.
 - **grill-me는 가능하면 켜 두세요.** 필수는 아니지만 권장합니다. Dev Recipe Manager는 mattpocock/skills의 `grilling` 스킬로 브리프 질문을 하고, 이 스킬은 질문마다 추천 답을 먼저 제시합니다. 없으면 이 스킬이 같은 질문을 한 번에 직접 묻습니다. 다만 질문 방식은 더 단순합니다.
-- **Emil 스킬은 두 번째 생성기가 아니라 모션 도구입니다.** 전체를 설치하면 스킬 23개가 컨텍스트에 추가되고, `emil-design-eng`가 알아서 끼어들 수 있으니 요청에 Emil 스킬 이름을 적으세요.
+- **Emil 스킬은 두 번째 생성기가 아니라 조사·시안·모션 도구입니다.** 전체를 설치하면 스킬 23개가 컨텍스트에 추가되고, `emil-design-eng`가 알아서 끼어들 수 있으니 요청에 Emil 스킬 이름을 적으세요.
 - **훅을 확인하세요.** 일부 도구는 매 턴마다 실행되는 훅을 추가합니다. Taste Skill에는 Stop 훅이 있고, Hallmark는 편집 훅을 추가할 수 있습니다. Dev Recipe Manager는 설치 전에 훅을 보여 주고 따로 승인을 받습니다.
 - **켜 둔 스킬은 적게 유지하세요.** 켜진 스킬은 세션 시작 때마다 이름과 설명이 컨텍스트에 들어갑니다. 자주 쓰지 않는 것은 꺼 두세요.
 - **코딩 에이전트에서 쓰세요.** 일반 채팅 창에서는 설치 명령과 규모 점검 스크립트가 실행되지 않을 수 있습니다. Claude Code, Claude 앱의 Code 탭, Codex에서 쓰는 것을 지원합니다.
@@ -211,7 +211,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 ## 상태
 
-버전 0.5.0입니다. 추천 단계는 대표 요청 11개를 실제 에이전트에 보내 시험했습니다(`tests/routing/`). Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
+버전 0.6.0입니다. 추천 단계는 대표 요청 12개를 실제 에이전트에 보내 시험했습니다(`tests/routing/`). Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
 ## 고지
 
