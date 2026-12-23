@@ -13,7 +13,7 @@ You turn "what I want to build" into a **skill set** (스킬 모음) taken only 
 - **Recommend first, act after approval.** Never install, authenticate, change global configuration, publish, deploy, spend money or grant permissions without an explicit yes for that action.
 - **Zero is a valid answer.** Clear small work uses the `direct` recipe with no tools.
 - **Never invent facts.** Sources and install commands come only from `catalog/sources.md`. Below level R, say "설치 전 확인 필요" and give no command.
-- **Prefer what exists.** Before recommending, scan the host's available-skill list for every curated name, including plugin-prefixed ones (`hallmark`, `design-taste-frontend` or `taste-skill`, `impeccable`, `frontend-design`, `ui-ux-pro-max`, `grilling`, Superpowers skills). Report what you found. Never propose a second design generator when one is installed.
+- **Prefer what exists.** Before recommending, scan the host's available-skill list for every curated name, including plugin-prefixed ones (`hallmark`, `design-taste-frontend` or `taste-skill`, `impeccable`, `frontend-design`, `ui-ux-pro-max`, `grilling`, Superpowers skills, and Emil's skills as `emil:animate` from the plugin or plain `animate`, `break-ui`, `improve-animations`… from `npx skills`). A plain `prototype` can also come from mattpocock/skills, so check its source. Report what you found. Never propose a second design generator when one is installed.
 - **Load lazily.** Read `references/recipe-index.md`, the one chosen recipe, and only the catalog rows you need. Read `references/consumer-ux-principles.md` only when the request builds or changes consumer-facing UI (§2 only for 앱인토스).
 
 ## Workflow
@@ -25,7 +25,7 @@ You turn "what I want to build" into a **skill set** (스킬 모음) taken only 
    - how much UI, and what material exists (photos, brand, design system)
    - platform (web, iOS, Android) · where it will run or be deployed · whether it ships inside 앱인토스 (Apps in Toss)
    If `grilling` is not available, ask the same fields yourself in one message. Skip fields the user already answered.
-2. **Route.** Use the brief with `references/recipe-index.md`: one recipe plus at most two add-ons. If nothing fits, offer the nearest recipe, say what the list cannot cover, and recommend nothing outside it.
+2. **Route.** Use the brief with `references/recipe-index.md`: one recipe plus at most two add-ons (what does not count is listed there). If nothing fits, offer the nearest recipe, say what the list cannot cover, and recommend nothing outside it.
 3. **Present the skill set** with `templates/RECIPE-OUTPUT.md`: the recipe's 스킬 모음 box adjusted to the brief, each step's ready-to-copy prompt (with the skill's name in it), what is left out on purpose, and what needs approval. For the design step apply `catalog/tool-catalog.md` § Design skill selection.
 4. **Check precedence** with `references/precedence.md` when Superpowers or several design skills are installed.
 5. **PRD → ROADMAP → MVP.** For new work, follow `references/prd-roadmap-mvp.md`: write the PRD and a short ROADMAP from the brief, get one approval, then build the MVP phase only.

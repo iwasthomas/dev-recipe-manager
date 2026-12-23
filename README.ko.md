@@ -16,7 +16,7 @@
   &nbsp;
   <a href="#설치"><img src="https://img.shields.io/badge/Codex-skill-24292f?style=flat" alt="Codex 스킬" /></a>
   &nbsp;
-  <a href="#레시피"><img src="https://img.shields.io/badge/recipes-12-24292f?style=flat" alt="레시피 12개" /></a>
+  <a href="#레시피"><img src="https://img.shields.io/badge/recipes-13-24292f?style=flat" alt="레시피 13개" /></a>
 </p>
 
 **Dev Recipe Manager**는 코딩 에이전트가 쓸 스킬을 대신 골라 줍니다. 만들고 싶은 것을 말하면 질문 몇 개로 범위를 좁히고, 레시피를 고른 뒤, 엄선한 목록에서 꼭 필요한 스킬만 묶어 줍니다. 단계마다 그대로 복사해 쓰는 요청 문장도 함께 줍니다. 설치는 승인하기 전에는 하지 않습니다.
@@ -88,7 +88,7 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 | 웹사이트 | `website` | 공통 레이아웃을 쓰는 여러 페이지 |
 | 아티팩트 | `document-artifact` | 한 원본으로 인쇄용 PDF와 모바일 웹을 함께 |
 | 위젯 | `phone-widget` | iOS·Android 홈 화면 위젯 |
-| 기존 코드 | `ui-redesign` · `legacy-project` · `debug-incident` · `bugfix-small` | 있는 것을 바꾸고, 파악하고, 고치기 |
+| 기존 코드 | `ui-redesign` · `motion-polish` · `legacy-project` · `debug-incident` · `bugfix-small` | 있는 것을 바꾸고, 파악하고, 고치기 |
 | 에이전트 | `ai-agent` | 챗봇, 도구를 쓰는 에이전트, 자동화 |
 | 없음 | `direct` | 작고 분명한 일은 바로 만들기 |
 

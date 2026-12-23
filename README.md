@@ -16,7 +16,7 @@
   &nbsp;
   <a href="#install"><img src="https://img.shields.io/badge/Codex-skill-24292f?style=flat" alt="Codex skill" /></a>
   &nbsp;
-  <a href="#recipes"><img src="https://img.shields.io/badge/recipes-12-24292f?style=flat" alt="12 recipes" /></a>
+  <a href="#recipes"><img src="https://img.shields.io/badge/recipes-13-24292f?style=flat" alt="13 recipes" /></a>
 </p>
 
 **Dev Recipe Manager** lets your coding agent choose the skills for you. Say what you want to build. It asks a few questions, picks a recipe and hands back the smallest set of skills that fits, from a curated list. Every step comes with a prompt you can copy. Nothing is installed until you approve it.
@@ -90,7 +90,7 @@ Korean works too: `Dev Recipe Manager로 [만들 것]을 만들 스킬 모음을
 | Website | `website` | Several pages with shared layout |
 | Artifact | `document-artifact` | Print PDF and mobile web from one source |
 | Widget | `phone-widget` | iOS or Android home-screen widget |
-| Existing code | `ui-redesign` · `legacy-project` · `debug-incident` · `bugfix-small` | Change, understand or fix what exists |
+| Existing code | `ui-redesign` · `motion-polish` · `legacy-project` · `debug-incident` · `bugfix-small` | Change, understand or fix what exists |
 | Agent | `ai-agent` | Chatbots, tool-using agents, automations |
 | None | `direct` | Small, clear work: just build it |
 

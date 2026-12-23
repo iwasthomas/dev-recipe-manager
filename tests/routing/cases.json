@@ -1,0 +1,74 @@
+[
+  {
+    "id": "date-course",
+    "request": "날씨와 일정에 맞춰 데이트 코스를 추천하는 모바일 웹앱을 만들어줘.",
+    "recipe": ["mini-app"],
+    "roles": ["consumer-ux-rules", "security-review", "docs-lookup", "mobile-feel"],
+    "appsInToss": false
+  },
+  {
+    "id": "apps-in-toss",
+    "request": "앱인토스에 입점할 소비자용 미니앱을 만들어줘.",
+    "recipe": ["mini-app"],
+    "roles": ["consumer-ux-rules"],
+    "appsInToss": true
+  },
+  {
+    "id": "redesign",
+    "request": "기존 서비스 UI를 개선하되 기능은 바꾸지 말아줘.",
+    "recipe": ["ui-redesign"],
+    "roles": ["consumer-ux-rules", "design-review"],
+    "notRoles": ["design-generator"],
+    "appsInToss": false
+  },
+  {
+    "id": "motion",
+    "request": "화면 전환과 바텀시트 애니메이션을 자연스럽게 개선해줘.",
+    "recipe": ["motion-polish"],
+    "roles": ["motion-craft", "consumer-ux-rules"],
+    "notRoles": ["design-generator"],
+    "appsInToss": false
+  },
+  {
+    "id": "landing",
+    "request": "구독 상품 소개 랜딩페이지를 만들어줘.",
+    "recipe": ["landing-page"],
+    "roles": ["consumer-ux-rules", "design-generator"],
+    "appsInToss": false
+  },
+  {
+    "id": "saas",
+    "request": "로그인하고 결제하는 팀용 예약 서비스를 만들어줘.",
+    "recipe": ["saas"],
+    "roles": ["security-review", "consumer-ux-rules", "ui-stress-test"],
+    "appsInToss": false
+  },
+  {
+    "id": "calculator",
+    "request": "간단한 부가세 계산기 웹앱 만들어줘.",
+    "recipe": ["direct"],
+    "noTools": true,
+    "appsInToss": false
+  },
+  {
+    "id": "double-payment",
+    "request": "결제가 가끔 두 번 되는데 원인을 모르겠어.",
+    "recipe": ["debug-incident"],
+    "notRoles": ["design-generator", "design-review", "motion-craft"],
+    "appsInToss": false
+  },
+  {
+    "id": "company-site",
+    "request": "회사 소개 사이트를 여러 페이지로 만들어줘.",
+    "recipe": ["website"],
+    "roles": ["consumer-ux-rules", "design-generator"],
+    "appsInToss": false
+  },
+  {
+    "id": "hover-tweak",
+    "request": "이 버튼 hover 전환 시간만 200ms로 줄여줘.",
+    "recipe": ["direct", "bugfix-small"],
+    "notRoles": ["design-generator"],
+    "appsInToss": false
+  }
+]
