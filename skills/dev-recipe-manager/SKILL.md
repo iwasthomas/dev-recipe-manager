@@ -24,6 +24,7 @@ You turn "what I want to build" into a **skill set** (스킬 모음) taken only 
    - deliverable: app / website / artifact / phone widget / existing code / agent
    - new or existing project · rough size · sensitive data (login, personal, money, uploads)
    - how much UI, and what material exists (photos, brand, design system)
+   - who uses it and in what setting (older people, underground or weak signal, one hand, a quick glance)
    - platform (web, iOS, Android) · where it will run or be deployed · whether it ships inside 앱인토스 (Apps in Toss)
    If `grilling` is not available, ask the same fields yourself in one message. Skip fields the user already answered.
 2. **Route.** Use the brief with `references/recipe-index.md`: one recipe plus at most two add-ons (what does not count is listed there). If nothing fits, offer the nearest recipe, say what the list cannot cover, and recommend nothing outside it.

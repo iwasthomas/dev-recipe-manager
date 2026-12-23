@@ -52,7 +52,7 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 
 ## 동작 방식
 
-**질문은 한 번에 끝냅니다.** [grill-me](https://github.com/mattpocock/skills)로 짧은 브리프를 채웁니다. 무엇을 만드는지, 신규인지 기존 코드인지, 민감 데이터, UI 비중, 플랫폼을 묻습니다. 이후 단계는 같은 질문을 다시 하지 않습니다.
+**질문은 한 번에 끝냅니다.** [grill-me](https://github.com/mattpocock/skills)로 짧은 브리프를 채웁니다. 무엇을 만드는지, 신규인지 기존 코드인지, 민감 데이터, UI 비중, 쓰는 사람과 장소, 플랫폼을 묻습니다. 이후 단계는 같은 질문을 다시 하지 않습니다.
 
 **목록 안에서만 고릅니다.** 목록에 없는 도구가 필요한 일이면 아무거나 추천하지 않고 목록에 없다고 말합니다. 도구 0개도 정답입니다. 부가세 계산기는 PRD도 플러그인도 없이 바로 만듭니다.
 
@@ -71,7 +71,7 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 
 | 항목 | 내용 |
 |---|---|
-| 브리프 | 결과물, 신규 여부, 규모, 민감 데이터, UI와 자료, 플랫폼, 배포 위치 |
+| 브리프 | 결과물, 신규 여부, 규모, 민감 데이터, UI와 자료, 쓰는 사람과 장소, 플랫폼, 배포 위치 |
 | 스킬 모음 | 도구별 역할과 상태(이미 있음, 설치 필요, 계정 필요, 확인 필요) |
 | 단계 | 단계마다 복사해 쓰는 요청 문장과 "이럴 땐 이 도구" |
 | 일부러 뺀 것 | 쓰지 않는 도구와 그 이유 |
@@ -104,7 +104,7 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 | 계획, TDD, 디버깅 | [Superpowers](https://github.com/obra/superpowers) |
 | 새 UI | [Hallmark](https://github.com/Nutlope/hallmark) 먼저, 다음은 [Taste Skill](https://github.com/Leonxlnx/taste-skill) |
 | 기존 UI | 웹 화면 몇 개면 [Unslop](https://github.com/heydamir/unslop), 화면이 많거나 네이티브면 [Impeccable](https://github.com/pbakaus/impeccable) |
-| 모션·인터랙션 완성도, 극단 데이터 검증 (생성기 아님) | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) |
+| 비슷한 서비스 조사, 시안 비교, 모션·인터랙션 완성도, 극단 데이터 검증 (생성기 아님) | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) |
 | 소비자 UX 원칙, 기획부터 마지막 점검까지 적용 (흐름, 다크패턴, 문구, 그래픽, 앱인토스 전용 층) | [앱인토스 UI/UX 가이드](https://developers-apps-in-toss.toss.im/design/consumer-ux-guide) · [토스 제품 원칙](https://toss.im/tossfeed/article/tossproductprinciples), `references/consumer-ux-principles.md`에 요약 |
 | 디자인 지침만 | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
 | 디자인 참고 데이터 (선택) | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |

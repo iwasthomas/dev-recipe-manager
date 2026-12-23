@@ -19,6 +19,8 @@ Categories: **skill** (instructions) · **MCP** (tool server) · **library** (pr
 | `architecture-map` | Understand Anything | Small or already-localized problem → skip |
 | `design-generator` | See § Design skill selection | — |
 | `design-reference` | UI/UX Pro Max (optional; needs Python 3) | Python unavailable → skip |
+| `product-research` | Emil `ui-research` (before the look or the flow is decided) | Not installed → the recipe's prompt without the skill name; the look and flow stay as they are → skip |
+| `design-variants` | Emil `prototype` (user-invoked; the user picks one) | Not installed → the recipe's prompt without the skill name; the direction is already chosen → skip |
 | `design-review` | Impeccable `critique` / `audit` / `polish` | One to a few web screens → Unslop · Page built with Hallmark → `/hallmark audit` |
 | `design-lint` (CI, no LLM) | `npx impeccable detect` | — |
 | `design-system-library` | Astryx | Project already has a UI library → keep it |
@@ -60,6 +62,7 @@ Emil's skills are not a design generator: they add motion, polish and checks on 
 - They never replace Hallmark, Taste Skill, Impeccable or Unslop, and never count as the project's one generator.
 - `emil-design-eng` has a broad description ("building or reviewing a UI component's interactions and polish"). Call a narrower Emil skill by name; do not rely on it triggering.
 - `review-animations`, `learn-taste`, `prototype` and `ask-emil` are user-invoked only (`disable-model-invocation: true`): the agent tells the user to run them, or the user asks for the work by name.
+- `ui-research` recommends one direction from products it opened; `prototype` builds 3 to 5 working versions outside the production code. The chosen version is the direction the generator, Unslop or Impeccable then follows, so neither of them proposes a new one.
 - Not curated: `animate-expo`, `write-swift`, `ask-sonner`, `apple-design`, `gestures`, `pick-ui-library`, `animation-vocabulary`, `find-animation-opportunities`, `remove-animations`, `choreograph`, `animation-performance`, `interrupt-ui`, `fix-layout-shift`. They come with the full install; recommend one only when the user names the need and say it is outside the curated subset.
 
 ## What each design tool is (verified 2026-12-18)

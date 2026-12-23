@@ -54,7 +54,7 @@ The agent never starts this skill by itself, so begin with the command. In a new
 
 ## How it works
 
-**Ask once.** One [grill-me](https://github.com/mattpocock/skills) session fills a short brief: what you are building, new or existing code, sensitive data, how much UI, which platform. Later steps never ask the same thing again.
+**Ask once.** One [grill-me](https://github.com/mattpocock/skills) session fills a short brief: what you are building, new or existing code, sensitive data, how much UI, who uses it and where, which platform. Later steps never ask the same thing again.
 
 **Pick from the list only.** If the job needs a tool that is not on the list, it says so instead of recommending a random one. Zero tools is a valid answer too: a VAT calculator gets built directly, with no PRD and no plugins.
 
@@ -73,7 +73,7 @@ The agent never starts this skill by itself, so begin with the command. In a new
 
 | Part | What it holds |
 |---|---|
-| Brief | Deliverable, new or existing, size, sensitive data, UI and material, platform, deploy target |
+| Brief | Deliverable, new or existing, size, sensitive data, UI and material, users and setting, platform, deploy target |
 | Skill set | Each tool, its job, and whether it is installed, needs installing, needs an account, or is unverified |
 | Steps | One prompt per step, ready to copy, with "use this instead when…" |
 | Left out | Tools skipped on purpose, and why |
@@ -106,7 +106,7 @@ A request that fits none of these gets the nearest recipe and a plain note about
 | Planning, TDD, debugging | [Superpowers](https://github.com/obra/superpowers) |
 | New UI | [Hallmark](https://github.com/Nutlope/hallmark) first, then [Taste Skill](https://github.com/Leonxlnx/taste-skill) |
 | Existing UI | [Unslop](https://github.com/heydamir/unslop) for one to a few web screens, [Impeccable](https://github.com/pbakaus/impeccable) for more screens or native |
-| Motion, polish, edge-case checks (not a generator) | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) |
+| Product research, design variants, motion, polish, edge-case checks (not a generator) | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) |
 | Consumer UX principles, applied from plan to final check (flow, dark patterns, copy, graphics; Apps in Toss layer) | [Apps in Toss UI/UX guide](https://developers-apps-in-toss.toss.im/design/consumer-ux-guide) · [Toss product principles](https://toss.im/tossfeed/article/tossproductprinciples), paraphrased in `references/consumer-ux-principles.md` |
 | Design guidance only | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
 | Design reference data (optional) | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
