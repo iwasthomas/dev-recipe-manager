@@ -19,7 +19,7 @@ Point: Without a baseline, "behaviour unchanged" cannot be proven.
 ### 1b. References and variants · roles `product-research`, `design-variants` · Emil `ui-research`, `prototype`
 Use when the user dislikes the look, the fonts or the design, even for one screen. Skip when: the request is about usability, consistency or accessibility and the look stays.
 Prompt (ko):
-> /emil:ui-research 로 <화면>과 같은 문제를 푸는 서비스를 직접 열어 비교하고, 이 앱을 쓰는 사람과 장소에 맞는 방향 하나를 추천해 줘. 못 연 것은 못 열었다고 적어 줘.
+> /emil:ui-research 로 <화면>과 같은 문제를 푸는 서비스를 직접 열어 비교하고, 이 앱을 쓰는 사람과 장소에 맞는 방향 하나를 추천해 줘. 요즘 쓰는 디자인 기법도 지금 찾아보고 이름, 장단점, 확인한 출처를 함께 알려 줘. 못 연 것은 못 열었다고 적어 줘.
 > /emil:prototype <화면>을 방향이 서로 다른 시안 3개로 만들어 줘. 실제로 눌리게 하고 앱 코드는 아직 바꾸지 마. 내가 모를 수 있는 디자인 기법도 이름과 함께 알려 주고, 뺀 기법은 이유를 한 줄씩 적어 줘.
 
 Point: The user can only ask for a technique they know by name, so name the options, including the ones you advise against. The user types the second prompt (`prototype` is user-invoked). Not installed: use both prompts without the skill name. Unslop's own proposal in step 2 does not replace this step: it shows one direction for the current screen, without looking at other products. Give it the chosen variant.

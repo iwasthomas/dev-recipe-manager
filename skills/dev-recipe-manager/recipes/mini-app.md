@@ -20,7 +20,7 @@ Point: Where data lives (browser, file, server) decides whether a backend, login
 ### 1b. References and variants · roles `product-research`, `design-variants` · Emil `ui-research`, `prototype`
 Skip when: an internal tool, or the user already gave the look and the reference.
 Prompt (ko):
-> /emil:ui-research 로 <화면>과 같은 문제를 푸는 서비스를 직접 열어 비교하고, 이 앱을 쓰는 사람과 장소에 맞는 방향 하나를 추천해 줘. 못 연 것은 못 열었다고 적어 줘.
+> /emil:ui-research 로 <화면>과 같은 문제를 푸는 서비스를 직접 열어 비교하고, 이 앱을 쓰는 사람과 장소에 맞는 방향 하나를 추천해 줘. 요즘 쓰는 디자인 기법도 지금 찾아보고 이름, 장단점, 확인한 출처를 함께 알려 줘. 못 연 것은 못 열었다고 적어 줘.
 > /emil:prototype <화면>을 방향이 서로 다른 시안 3개로 만들어 줘. 실제로 눌리게 하고 앱 코드는 아직 바꾸지 마. 내가 모를 수 있는 디자인 기법도 이름과 함께 알려 주고, 뺀 기법은 이유를 한 줄씩 적어 줘.
 
 Point: The user can only ask for a technique they know by name, so name the options, including the ones you advise against. The user types the second prompt (`prototype` is user-invoked). Not installed: use both prompts without the skill name.

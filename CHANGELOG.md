@@ -2,10 +2,13 @@
 
 ## Unreleased
 
+## 0.6.0 — 2026-12-23
+
 ### Added
 - Unslop (`github.com/heydamir/unslop`, read 2026-12-23, CC BY 4.0, no hooks found) for improving one to a few existing web screens, where Impeccable's engine and hook are more than the job needs. Impeccable stays the default for many screens, native screens and widgets; a project uses one of the two. It is no longer in the example exclusions. Routing case `one-screen-look`.
 - Step "References and variants" in `ui-redesign` and `mini-app`, with roles `product-research` (Emil `ui-research`) and `design-variants` (Emil `prototype`). Both skills were listed as optional, but no recipe said when to use them. The prompt also asks for techniques the user may not know by name and the reason each one was left out.
 - The brief asks who uses the product and in what setting.
+- The research prompt in that step also looks up design techniques in current use at that moment, with pros, cons and the sources checked, so the recipes keep no fixed list of styles to maintain.
 
 ## 0.5.0 — 2026-12-23
 
