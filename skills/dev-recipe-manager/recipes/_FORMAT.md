@@ -30,6 +30,7 @@ Rules
 - Step 1 takes over the recipe brief from grilling. It never asks again what the brief settled.
 - One default tool per step. Alternatives only with a condition.
 - Design steps follow `../catalog/tool-catalog.md` § Design skill selection and put the skill's name in the prompt.
+- Recipes do not repeat the consumer UX line; `../SKILL.md` step 3 adds it to every plan, design, build and fix prompt when `consumer-ux-rules` applies.
 - Prompts never ask the agent to invent prices, dates, names or quotes.
 - A step whose tool is unavailable on the host keeps its prompt and runs without the tool.
 - Install commands are not repeated here; see `../catalog/sources.md`.

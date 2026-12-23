@@ -1,14 +1,15 @@
 # Consumer UX principles
 
-A quality gate for screens that ordinary people use. It is a reference, not a tool: nothing is installed.
+Principles for screens that ordinary people use: applied while planning and building, then checked at the end. It is a reference, not a tool: nothing is installed.
 
 **Scope tags.** `[전체]` applies to every consumer-facing UI. `[앱인토스]` applies only when the brief says the product ships as an 앱인토스 (Apps in Toss) mini-app; never to other projects.
 **Strength tags.** `필수` is an Apps in Toss review or policy rule (the page says failing it means the review is not approved). `권장` is general good practice.
 
 - Source: Apps in Toss UI/UX guide, `developers-apps-in-toss.toss.im/design/consumer-ux-guide` (Markdown copy: same URL plus `.md`). Last confirmed 2026-12-20, paraphrased, not copied.
-- Brand voice wins. A project's own voice and style are never replaced by Toss's.
+- Source of §1.6: Toss product principles, `toss.im/tossfeed/article/tossproductprinciples` (published 2025-09-17, read 2026-12-23, paraphrased; two images on the page were not read).
+- The project's own rules win. Its screen, UX, copy, voice and style rules are never replaced by this file.
 - The page shows no last-updated date or version, so "last confirmed" is the date this file was checked against it. Every claim in this file was re-checked against the Markdown copy on 2026-12-20. The docs index also lists a 서비스 오픈 정책 that is revised from time to time (its URL looked broken): `확인 필요`.
-- Anything not on that page is `확인 필요`. Re-read the page before an 앱인토스 submission; SDK, console and asset URLs change.
+- Anything not on those pages is `확인 필요`. Re-read the page before an 앱인토스 submission; SDK, console and asset URLs change.
 
 ## 1. General principles `[전체]`
 
@@ -43,6 +44,22 @@ A quality gate for screens that ordinary people use. It is a reference, not a to
 ### 1.5 Resolution `[전체]` 권장
 One logical resolution, scaled; 1x and 2x assets (3x only where quality is critical); test on 3 to 5 devices: different aspect ratios, one large safe area, one small screen. No per-device layouts.
 
+### 1.6 Flow and scope `[전체]` 권장
+The ten Toss product principles. They decide what to build and in what order, so use them from the plan on.
+
+| Principle | Do |
+|---|---|
+| Casual Concept | Explain in everyday words; no internal or technical terms |
+| Simple Policy | Keep the rules behind the product simple; a polished screen cannot hide complicated rules |
+| Value First | Show what the user gets before asking for sign-up, permission or input |
+| Clear Action | The next action is obvious without reading |
+| Context Based | Finish the task where it started; the whole journey connects, with no detours or forced steps |
+| Easy to Answer | Every question can be answered within three seconds; fill in defaults and recommendations, fetch what the user cannot recall. Three easy questions beat one hard one; none is best |
+| Explain Why | Say why an input, permission or step is needed |
+| One Thing | One core message per screen |
+| No More Loading | Remove waiting by changing the flow, the policy or the technology |
+| Minimum Features | A new feature is the last resort; leave it out of the MVP unless the core flow needs it |
+
 ## 2. Apps in Toss only `[앱인토스]`
 Apply only after the brief says 앱인토스. Check the project's SDK version first.
 
@@ -64,6 +81,8 @@ Apply only after the brief says 앱인토스. Check the project's SDK version fi
 Run at the end of every UI recipe, separately from the browser check and from motion review.
 
 General `[전체]`
+- [ ] Each screen has one core message, and its questions can be answered in about three seconds, with defaults filled in.
+- [ ] The user sees the value, and the reason, before being asked for sign-up, permission or input.
 - [ ] First entry: no unrequested popup or permission prompt blocks the main task.
 - [ ] Back, close, decline, cancel and retry paths work.
 - [ ] Each primary CTA's result can be predicted from its label.
@@ -95,5 +114,8 @@ Emil's skills judge motion quality; this file judges user control and clarity. R
 | Chrome DevTools MCP, Playwright | Verify real behaviour | Define policy |
 
 ## 6. How the agent uses this file
-- Load it only for requests that build or change consumer-facing UI. Read §1 and §3; read §2 only for 앱인토스.
+- Load it only for requests that build or change consumer-facing UI. Read §2 only for 앱인토스.
+- **Plan:** use §1.6 to cut the MVP scope and the screen list.
+- **Design and build:** follow §1. Put the file's full path in every design, build and fix prompt, so the rules still apply when the user pastes the prompt into another session.
+- **Before done:** run the §3 checklist as its own step.
 - If unsure about the platform, ask once: "앱인토스 미니앱으로 낼 건가요?"
