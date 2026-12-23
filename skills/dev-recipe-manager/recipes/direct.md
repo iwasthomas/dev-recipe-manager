@@ -13,6 +13,8 @@ Done when: the working result plus one line on the defaults chosen.
 Prompt (ko):
 > <요청> 을 만들어 줘. 내가 말하지 않은 부분은 가장 흔한 기본값으로 정하고, 무엇을 골랐는지 마지막에 한 줄씩 알려 줘. 계산이나 규칙이 있는 부분은 테스트를 같이 써 줘.
 
+If it touches a UI screen or its copy: end the prompt with the consumer UX line from `../SKILL.md` step 3 (role `consumer-ux-rules`).
+
 Point: Workflow skills add questions and documents that a small task does not need. Stating the chosen defaults keeps the user in control without a question round.
 
 ### 2. Check · no tool

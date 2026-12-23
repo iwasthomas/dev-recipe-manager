@@ -70,5 +70,13 @@
     "recipe": ["direct", "bugfix-small"],
     "notRoles": ["design-generator"],
     "appsInToss": false
+  },
+  {
+    "id": "copy-tweak",
+    "request": "결제 버튼 문구를 더 알기 쉽게 바꿔줘.",
+    "recipe": ["direct", "bugfix-small"],
+    "roles": ["consumer-ux-rules"],
+    "notRoles": ["design-generator"],
+    "appsInToss": false
   }
 ]

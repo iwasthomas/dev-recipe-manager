@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.5.0 — 2026-12-23
+
+### Changed
+- **The skill runs only when you call it** (`/dev-recipe-manager`, or `$dev-recipe-manager` in Codex), the same way grill-me works. The agent no longer starts it from a request such as "build me an app", and sessions where it is not called are not affected. Set with `disable-model-invocation: true` and `agents/openai.yaml`; whether Muse and Claude Duet honour this is not verified.
+- Consumer UX principles apply to every UI screen and its copy, small edits included. The "consumer-facing only" and "skip for internal tools" conditions are gone: calling the skill is the decision.
+- 해요체 and 24 to 40 px icons are the default (권장) for every project, not only 앱인토스. The project's own rules win. Toss's own icons and images stay 앱인토스 only.
+
+### Added
+- Reviewing a screen: read the source page, cite the rule behind each finding, and mark the rest "일반 의견".
+- `direct` and `bugfix-small` point to the UX principles when the task touches a screen or its copy. Routing case `copy-tweak`.
+
 ## 0.4.1 — 2026-12-23
 
 ### Added

@@ -1,8 +1,8 @@
 # Consumer UX principles
 
-Principles for screens that ordinary people use: applied while planning and building, then checked at the end. It is a reference, not a tool: nothing is installed.
+Principles for UI screens and their copy, down to a one-line change: applied while planning and building, then checked at the end. It is a reference, not a tool: nothing is installed.
 
-**Scope tags.** `[전체]` applies to every consumer-facing UI. `[앱인토스]` applies only when the brief says the product ships as an 앱인토스 (Apps in Toss) mini-app; never to other projects.
+**Scope tags.** `[전체]` applies to every UI. `[앱인토스]` applies only when the brief says the product ships as an 앱인토스 (Apps in Toss) mini-app; never to other projects.
 **Strength tags.** `필수` is an Apps in Toss review or policy rule (the page says failing it means the review is not approved). `권장` is general good practice.
 
 - Source: Apps in Toss UI/UX guide, `developers-apps-in-toss.toss.im/design/consumer-ux-guide` (Markdown copy: same URL plus `.md`). Last confirmed 2026-12-20, paraphrased, not copied.
@@ -32,12 +32,14 @@ Principles for screens that ordinary people use: applied while planning and buil
 - Positive phrasing by default ("~하면 할 수 있어요"); negative sentences are right when policy blocks something (give the reason) or when naming exactly which feature is unavailable. 권장.
 - A dialog's dismiss button reads "닫기", not "취소", unless it really cancels the user's task. 권장.
 - Errors say cause, effect and what the user can do next. 권장.
-- Avoid stacked honorifics and noun+noun chains. 권장. The 해요체 tone itself is 앱인토스 only (§2).
+- Avoid stacked honorifics and noun+noun chains. 권장.
+- Korean copy uses 해요체 by default ("돼요", not "되어요"). 권장; 필수 in 앱인토스 (§2). This file extends the 앱인토스 rule to other projects as a default; the project's own tone wins.
 
 ### 1.4 Graphics and hierarchy
 - Graphics explain; they do not decorate. Size follows information density; one core graphic per screen. 권장.
 - Graphics never hide key information or push it below the fold, and never outshine text or the CTA. 권장.
 - No meaningless particles or heavy gradients. Show the true situation: no error icon without an error, no spinner when nothing loads. 권장.
+- Icons that illustrate a screen or a list item: 24 to 40 px by default. 권장; 필수 in 앱인토스 (§2). Extended from the 앱인토스 rule the same way; the project's design system wins. Toss's own icons stay 앱인토스 only.
 - Own graphics: clean, high resolution, readable in light and dark mode. 권장.
 - Motion has a purpose and never delays or blocks the CTA (see §4).
 
@@ -89,6 +91,7 @@ General `[전체]`
 - [ ] Empty, error and limited states say what to do next; long text and small screens still read clearly.
 - [ ] Paid, destructive or sensitive actions show result and cost first.
 - [ ] No fake urgency, hidden conditions or guilt copy.
+- [ ] Korean copy is 해요체 and icons are 24 to 40 px, unless the project has its own rule.
 
 Per recipe: SaaS: plans, add-ons, cancellation, account deletion and data export are not hidden or pre-selected against the user. Landing page: the CTA names the real destination, price and conditions are visible, no fake countdown. Website: navigation and back behave predictably, no needless interstitials. Redesign: no close, decline or cancel path got hidden for looks.
 
@@ -114,8 +117,9 @@ Emil's skills judge motion quality; this file judges user control and clarity. R
 | Chrome DevTools MCP, Playwright | Verify real behaviour | Define policy |
 
 ## 6. How the agent uses this file
-- Load it only for requests that build or change consumer-facing UI. Read §2 only for 앱인토스.
+- Load it for requests that build, change or review a UI screen or its copy, small edits included. Read §2 only for 앱인토스.
 - **Plan:** use §1.6 to cut the MVP scope and the screen list.
 - **Design and build:** follow §1. Put the file's full path in every design, build and fix prompt, so the rules still apply when the user pastes the prompt into another session.
 - **Before done:** run the §3 checklist as its own step.
+- **When reviewing a screen:** read the source page first (links at the top) and cite the rule behind each finding. Mark a finding the source does not cover as "일반 의견". If the page cannot be opened, say so, judge by this file and give its "last confirmed" date.
 - If unsure about the platform, ask once: "앱인토스 미니앱으로 낼 건가요?"

@@ -32,7 +32,6 @@ Prompt (ko):
 Use instead when: the same flows must be re-checked on every change → Playwright tests.
 
 ### 4. Consumer UX check · role `consumer-ux-rules` · reference
-Skip when: an internal tool.
 Prompt (ko):
 > 움직임 때문에 버튼이 늦게 나타나거나 닫기·거절·뒤로 가기가 막히는 곳이 없는지 확인하고 문제는 목록으로 보여 줘.
 

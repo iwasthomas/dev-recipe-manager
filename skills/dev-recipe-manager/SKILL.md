@@ -1,6 +1,7 @@
 ---
 name: dev-recipe-manager
-description: Pick the skill set for a development goal from a fixed, curated tool list, so the user does not choose tools themselves. Use when the user describes something to build (app, SaaS, website, landing page, document or print artifact, phone home-screen widget, AI agent), wants to change, redesign or debug existing code, or asks which skills, plugins or MCP servers to use or install (레시피, 어떤 스킬/도구를 쓸지, 무엇을 설치할지, 개발 도구 조합). Never install, connect accounts or change global settings without explicit approval. Not for simple coding questions or one-file tasks.
+description: Pick the skill set for a development goal from a fixed, curated tool list, then guide PRD, ROADMAP and MVP. Runs only when the user calls dev-recipe-manager by name; never start it from a general build, change or debug request. Never install, connect accounts or change global settings without explicit approval.
+disable-model-invocation: true
 ---
 
 # Dev Recipe Manager
@@ -14,11 +15,11 @@ You turn "what I want to build" into a **skill set** (스킬 모음) taken only 
 - **Zero is a valid answer.** Clear small work uses the `direct` recipe with no tools.
 - **Never invent facts.** Sources and install commands come only from `catalog/sources.md`. Below level R, say "설치 전 확인 필요" and give no command.
 - **Prefer what exists.** Before recommending, scan the host's available-skill list for every curated name, including plugin-prefixed ones (`hallmark`, `design-taste-frontend` or `taste-skill`, `impeccable`, `frontend-design`, `ui-ux-pro-max`, `grilling`, Superpowers skills, and Emil's skills as `emil:animate` from the plugin or plain `animate`, `break-ui`, `improve-animations`… from `npx skills`). A plain `prototype` can also come from mattpocock/skills, so check its source. Report what you found. Never propose a second design generator when one is installed.
-- **Load lazily.** Read `references/recipe-index.md`, the one chosen recipe, and only the catalog rows you need. Read `references/consumer-ux-principles.md` only when the request builds or changes consumer-facing UI (§2 only for 앱인토스).
+- **Load lazily.** Read `references/recipe-index.md`, the one chosen recipe, and only the catalog rows you need. Read `references/consumer-ux-principles.md` only when the request builds, changes or reviews a UI screen or its copy (§2 only for 앱인토스).
 
 ## Workflow
 
-0. **Quick triage.** If the request is clear and small (one file, one screen, a script), use `recipes/direct.md` and ask nothing. For an existing codebase, run `node <this-skill-dir>/scripts/project-check.mjs <project-root>` (read-only) and keep its output for step 2.
+0. **Quick triage.** If the request is clear and small (one file, one screen, a script), use `recipes/direct.md` and ask nothing. If it touches a UI screen or its copy, even one line, still follow `references/consumer-ux-principles.md` §1. For an existing codebase, run `node <this-skill-dir>/scripts/project-check.mjs <project-root>` (read-only) and keep its output for step 2.
 1. **Narrow it down with grilling.** Invoke the `grilling` skill (mattpocock; `/grill-me` is the user's shortcut to it and cannot be invoked by you). Ask only what changes the recipe, recommended answer first, and stop when the **recipe brief** is filled:
    - deliverable: app / website / artifact / phone widget / existing code / agent
    - new or existing project · rough size · sensitive data (login, personal, money, uploads)

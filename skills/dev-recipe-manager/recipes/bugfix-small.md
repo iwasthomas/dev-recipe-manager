@@ -19,6 +19,8 @@ Point: A failing test proves the bug and later proves the fix.
 Prompt (ko):
 > 가장 작은 수정으로 그 테스트를 통과시켜 줘. 관련 없는 코드나 서식은 건드리지 마.
 
+If it touches a UI screen or its copy: end the prompt with the consumer UX line from `../SKILL.md` step 3 (role `consumer-ux-rules`).
+
 Use instead when: Superpowers is installed → its `test-driven-development` skill covers steps 1–2.
 
 ### 3. Verify · no tool
