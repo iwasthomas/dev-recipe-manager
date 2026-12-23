@@ -25,7 +25,7 @@
     "id": "one-screen-look",
     "request": "화면 하나짜리 안내 웹페이지인데 디자인과 폰트가 마음에 안 들어. 기능은 그대로 두고 바꿔줘.",
     "recipe": ["ui-redesign"],
-    "roles": ["consumer-ux-rules", "design-review"],
+    "roles": ["consumer-ux-rules", "design-review", "product-research", "design-variants"],
     "notRoles": ["design-generator"],
     "appsInToss": false
   },
@@ -76,7 +76,7 @@
     "id": "hover-tweak",
     "request": "이 버튼 hover 전환 시간만 200ms로 줄여줘.",
     "recipe": ["direct", "bugfix-small"],
-    "notRoles": ["design-generator"],
+    "notRoles": ["design-generator", "design-variants"],
     "appsInToss": false
   },
   {

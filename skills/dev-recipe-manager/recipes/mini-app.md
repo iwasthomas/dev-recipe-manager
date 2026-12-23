@@ -5,7 +5,7 @@ Done when: a working app, a short README with run instructions, and a smoke-test
 
 ## 스킬 모음
 - 기본: Hallmark (app-screen scope) · Chrome DevTools MCP
-- 상황별: Emil `animate`, `break-ui`, `mobile-native` (phone-first app; empty and long-text states) · Superpowers `writing-plans` + `test-driven-development` (more than ~5 screens or several people) · Playwright (flows re-checked on every change) · UI/UX Pro Max (data-dense dashboard; needs Python)
+- 상황별: Emil `ui-research` + `prototype` (similar services exist, or the look is open) · Emil `animate`, `break-ui`, `mobile-native` (phone-first app; empty and long-text states) · Superpowers `writing-plans` + `test-driven-development` (more than ~5 screens or several people) · Playwright (flows re-checked on every change) · UI/UX Pro Max (data-dense dashboard; needs Python)
 - 상황별 규칙: `references/consumer-ux-principles.md` §1 and §3 (§2 if 앱인토스)
 - 안 씀: Serena, Understand Anything, security tooling without sensitive data, a second design generator
 
@@ -16,6 +16,14 @@ Prompt (ko):
 > 레시피 브리프를 바탕으로 핵심 사용 흐름 하나와 가장 작은 MVP 화면 목록을 정리해 줘. 브리프에 이미 있는 내용은 다시 묻지 마.
 
 Point: Where data lives (browser, file, server) decides whether a backend, login or backup is needed at all; grilling should have settled it.
+
+### 1b. References and variants · roles `product-research`, `design-variants` · Emil `ui-research`, `prototype`
+Skip when: an internal tool, or the user already gave the look and the reference.
+Prompt (ko):
+> /emil:ui-research 로 <화면>과 같은 문제를 푸는 서비스를 직접 열어 비교하고, 이 앱을 쓰는 사람과 장소에 맞는 방향 하나를 추천해 줘. 못 연 것은 못 열었다고 적어 줘.
+> /emil:prototype <화면>을 방향이 서로 다른 시안 3개로 만들어 줘. 실제로 눌리게 하고 앱 코드는 아직 바꾸지 마. 내가 모를 수 있는 디자인 기법도 이름과 함께 알려 주고, 뺀 기법은 이유를 한 줄씩 적어 줘.
+
+Point: The user can only ask for a technique they know by name, so name the options, including the ones you advise against. The user types the second prompt (`prototype` is user-invoked). Not installed: use both prompts without the skill name.
 
 ### 2. Design · role `design-generator` · default **Hallmark**
 Skip when: an internal tool where plain, consistent components are enough.
@@ -44,7 +52,7 @@ Prompt (ko):
 Point: Separate from the browser check and motion review; checklist in `../references/consumer-ux-principles.md` §3 (§2 only for 앱인토스).
 
 ## Approval gates
-Installing any tool above, adding a backend or account service, deploying.
+Installing any tool above, the variant to build, adding a backend or account service, deploying.
 
 ## Avoid
 Serena, Understand Anything, security tooling without sensitive data, two design generators.

@@ -5,7 +5,7 @@ Done when: before/after screenshots, a ranked findings list, changes limited to 
 
 ## 스킬 모음
 - 기본: Impeccable (웹 화면 몇 개면 대신 Unslop) · Chrome DevTools MCP · Playwright
-- 상황별: `npx impeccable detect` in CI (keep the result) · Hallmark only if the user names it (`/hallmark redesign`) · Emil `improve-animations` (many animations; plans only) · `break-ui` (data-driven screens) · `mobile-native` (phone use)
+- 상황별: Emil `ui-research` + `prototype` (the look itself is open) · `npx impeccable detect` in CI (keep the result) · Hallmark only if the user names it (`/hallmark redesign`) · Emil `improve-animations` (many animations; plans only) · `break-ui` (data-driven screens) · `mobile-native` (phone use)
 - 상황별 규칙: `references/consumer-ux-principles.md` §1 and §3 as the audit checklist (§2 if 앱인토스)
 - 안 씀: a new design system, Taste Skill, UI/UX Pro Max unless a systematic style reset is wanted
 
@@ -15,6 +15,14 @@ Prompt (ko):
 > 아무것도 고치기 전에 주요 화면을 모바일과 데스크톱 크기로 캡처하고, 핵심 동작(저장, 검색, 필터 등)이 되는지 기록해 줘. 로그인이 필요하면 테스트 계정을 나에게 요청해 줘.
 
 Point: Without a baseline, "behaviour unchanged" cannot be proven.
+
+### 1b. References and variants · roles `product-research`, `design-variants` · Emil `ui-research`, `prototype`
+Use when the user dislikes the look, the fonts or the design, even for one screen. Skip when: the request is about usability, consistency or accessibility and the look stays.
+Prompt (ko):
+> /emil:ui-research 로 <화면>과 같은 문제를 푸는 서비스를 직접 열어 비교하고, 이 앱을 쓰는 사람과 장소에 맞는 방향 하나를 추천해 줘. 못 연 것은 못 열었다고 적어 줘.
+> /emil:prototype <화면>을 방향이 서로 다른 시안 3개로 만들어 줘. 실제로 눌리게 하고 앱 코드는 아직 바꾸지 마. 내가 모를 수 있는 디자인 기법도 이름과 함께 알려 주고, 뺀 기법은 이유를 한 줄씩 적어 줘.
+
+Point: The user can only ask for a technique they know by name, so name the options, including the ones you advise against. The user types the second prompt (`prototype` is user-invoked). Not installed: use both prompts without the skill name. Unslop's own proposal in step 2 does not replace this step: it shows one direction for the current screen, without looking at other products. Give it the chosen variant.
 
 ### 2. Project context · role `design-review` · default **Impeccable**
 Prompt (ko):
@@ -54,7 +62,7 @@ Prompt (ko):
 > 1단계에서 기록한 핵심 동작을 Playwright 테스트로 만들어 돌리고, 전후 스크린샷을 나란히 보여 줘.
 
 ## Approval gates
-Installing Impeccable and, separately, its after-edit hook · installing Unslop · any paid image generation · installing Emil's skills (the full set unless limited) · running a plan from `plans/` · test account use · any change outside presentation files.
+Installing Impeccable and, separately, its after-edit hook · installing Unslop · any paid image generation · installing Emil's skills (the full set unless limited) · the variant to build · running a plan from `plans/` · test account use · any change outside presentation files.
 
 ## Avoid
 A new design system, UI/UX Pro Max unless the user wants a systematic style reset, Taste Skill, Hallmark unless named.
