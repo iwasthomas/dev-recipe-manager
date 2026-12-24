@@ -5,6 +5,9 @@
 결과물 · 신규/기존 · 규모 · 민감 데이터 · UI 비중과 자료 · 쓰는 사람과 장소 · 플랫폼 · 배포 위치 · 앱인토스 출시 여부
 [Fill from grilling; one line each.]
 
+## 완료 기준
+- [the recipe's "Done when", made specific to this project] → [how to check it: test, command, screen or file]
+
 ## 스킬 모음
 | Tool | Role | Status |
 |---|---|---|

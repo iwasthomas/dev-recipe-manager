@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- `templates/RECIPE-OUTPUT.md`: a "완료 기준" section that turns the recipe's "Done when" into project-specific conditions, each with a way to check it. Before, "Done when" stayed inside the recipe file and the user never saw it.
+
 ## 0.6.0 — 2026-12-23
 
 ### Added
