@@ -230,7 +230,11 @@ function main() {
   if (subprojects.length === 0) return;
   const uncovered = listChildDirs(rootDir)
     .filter((name) => !subprojects.includes(name) && scanProject(path.join(rootDir, name)).sourceFiles > 0);
-  if (uncovered.length > 0) console.log(`- 점검에서 빠진 소스 폴더: ${uncovered.join(', ')}`);
+  const rootFiles = fs.readdirSync(rootDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && sourceExts.has(path.extname(entry.name).toLowerCase()) && !minifiedPattern.test(entry.name))
+    .map((entry) => entry.name);
+  uncovered.push(...rootFiles);
+  if (uncovered.length > 0) console.log(`- 점검에서 빠진 소스 폴더·파일: ${uncovered.join(', ')}`);
 }
 
 main();

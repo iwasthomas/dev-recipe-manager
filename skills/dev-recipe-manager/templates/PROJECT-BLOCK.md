@@ -13,7 +13,7 @@ What stays in the project after setup, so the chosen skills and the UX principle
 ## Rules
 - Show the filled-in block, the target file and any copied file, then write only after a yes.
 - Read the instruction file from disk first; hosts can strip HTML comments from what is already in context.
-- Markers present: replace only the text between them. A marker is missing or doubled: stop and ask. No markers, but the file already has rules for the same thing: update those instead of adding a second set. Otherwise append at the end.
+- Markers present: replace the whole block, both marker lines included (the start marker carries the version). A marker is missing or doubled: stop and ask. No markers, but the file already has rules for the same thing: update those instead of adding a second set. Otherwise append at the end.
 - Older setups may keep the block in another of these files. Look for the marker in all of them before adding one.
 - Never change text outside the markers without showing it. If the block contradicts an existing rule, show the conflict and drop the block's line.
 - List only skills that are installed, with the exact names the host shows. A skill only the user can start goes in the last line, not in the table.
