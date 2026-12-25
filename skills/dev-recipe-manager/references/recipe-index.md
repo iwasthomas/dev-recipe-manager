@@ -53,6 +53,8 @@ Not counted: anything the recipe already lists in its 스킬 모음 box or steps
 | The user wants a ready design system and the stack fits | `design-system-library` |
 | Hosting already chosen and deployment is in scope | `deployment` |
 
+**"Look at it from the Toss UX point of view"** with no other goal: this is a review, not a recipe. Follow `consumer-ux-principles.md` §6, report the findings, and change nothing until asked.
+
 ## Step 3: size check (existing projects)
 
 `../scripts/project-check.mjs` prints which tools the project's size and signals call for (Serena, Understand Anything, Playwright, security review, Impeccable `audit`). New projects start without them; the check recommends them once the project grows. Thresholds: `../user-preferences.example.md`.

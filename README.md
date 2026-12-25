@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.6.1-e5533d?style=flat" alt="Version 0.6.1" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.7.0-e5533d?style=flat" alt="Version 0.7.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT License" /></a>
   &nbsp;
@@ -26,7 +26,7 @@
 /plugin install dev-recipe-manager@dev-recipe-manager
 ```
 
-This installs for **all your projects** (user scope). For one project only, see [Install](#install). It runs **only when you call it** with `/dev-recipe-manager`; projects where you do not call it are not affected.
+This installs for **all your projects** (user scope). For one project only, see [Install](#install). It runs **only when you call it** with `/dev-recipe-manager`; projects where you do not call it are not affected. Call it **once per project**: with your approval it leaves a short block in `CLAUDE.md` or `AGENTS.md`, so the chosen skills and UX principles keep applying.
 
 <p align="center">
   <img src="assets/flow-en.svg" width="100%" alt="A request for a date-course app goes through grill-me questions, the mini-app recipe and a four-tool skill set, then PRD and ROADMAP, and stops for approval before the MVP" />
@@ -50,7 +50,7 @@ Dev Recipe Manager is one skill on top of a curated list. It knows which tool co
 
 Korean works too: `/dev-recipe-manager [만들 것]을 만들 스킬 모음을 골라 줘.`
 
-The agent never starts this skill by itself, so begin with the command. In a new session, call it again.
+The agent never starts this skill by itself, so begin with the command. Once a project is set up, you do not need to call it again; just ask for the work ("fix this button"). Call it when you want to change the skill set.
 
 ## How it works
 
@@ -61,6 +61,8 @@ The agent never starts this skill by itself, so begin with the command. In a new
 **PRD → ROADMAP → MVP.** New work starts with a one-screen PRD and a three-phase roadmap (MVP, v1, later). After a single approval, the agent builds the MVP only. Unknowns go to open questions instead of being guessed.
 
 **One design generator per project.** Hallmark makes the first draft. If you don't like it, the agent offers to switch the project to Taste Skill and rebuild from the same brief. It never runs both on one page.
+
+**Set up once.** After the installs, the agent asks to leave a short block in the project's `CLAUDE.md` or `AGENTS.md`: which skill for which work, and where the UX principles are. New sessions read it, so everyday requests follow it without calling this skill.
 
 **Grow with the project.** New projects start lean. A read-only size check (`scripts/project-check.mjs`) suggests Serena, Understand Anything, Playwright or a security review once the code is big enough to need them.
 
@@ -169,7 +171,7 @@ See [`adapters/host-compatibility.md`](skills/dev-recipe-manager/adapters/host-c
 
 <br />
 
-Upload `skills/dev-recipe-manager/` as a ZIP in claude.ai. Skills on your account show up in Claude Duet too. Duet has no `/plugin` command, so the skill picks the set and writes the PRD and ROADMAP, and for each install it tells you what to enable or upload in claude.ai settings, or shows an install card for plugins in Anthropic's directory. Hooks are not available there. Not run end to end in Duet yet; see the [host table](skills/dev-recipe-manager/adapters/host-compatibility.md).
+Upload `skills/dev-recipe-manager/` as a ZIP in claude.ai, without the `disable-model-invocation` line in `SKILL.md`. Skills on your account show up in Claude Duet too. Duet has no `/plugin` command, so the skill picks the set and writes the PRD and ROADMAP, and for each install it tells you what to enable or upload in claude.ai settings, or shows an install card for plugins in Anthropic's directory. Hooks are not available there. Not run end to end in Duet yet; see the [host table](skills/dev-recipe-manager/adapters/host-compatibility.md).
 
 </details>
 
@@ -186,8 +188,10 @@ Cloud sessions (claude.ai/code, `claude --cloud`) start from your repository, no
 | The project repo (`.claude/skills/`) | Yes |
 | A marketplace declared in the repo settings | No (Anthropic-hosted environments) |
 | Skills and plugins enabled on your claude.ai account | Yes, synced at session start |
+| MCP servers in the repo's `.mcp.json` | Yes in one-repo sessions, no in project threads (use a claude.ai connector) |
+| Hooks in the repo settings | Not in project threads |
 
-To use it in the cloud, copy `skills/dev-recipe-manager/` into the project repo as `.claude/skills/dev-recipe-manager/` and commit it, or upload the skill folder as a ZIP in claude.ai.
+To use it in the cloud, copy `skills/dev-recipe-manager/` into the project repo as `.claude/skills/dev-recipe-manager/` and commit it, or upload the skill folder as a ZIP in claude.ai. For the ZIP, delete the `disable-model-invocation` line from `SKILL.md` first; claude.ai does not accept it. The tools it recommends need the same treatment; tell it you also work in the cloud and it picks an install route that works in both ("PC and cloud" in [`sources.md`](skills/dev-recipe-manager/catalog/sources.md)).
 
 Cloud environments ship with Node 22 and allow npm and GitHub by default. A tool that needs another host can fail with "Host not allowed" until you add the domain in the environment settings.
 
@@ -213,7 +217,7 @@ Copy `user-preferences.example.md` to `user-preferences.md` next to `SKILL.md`. 
 
 ## Status
 
-Version 0.6.1. The recommendation step is tested with twelve sample requests sent to a real agent (`tests/routing/`). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
+Version 0.7.0. The recommendation step is tested with twelve sample requests sent to a real agent (`tests/routing/`). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
 
 ## Disclaimer
 
