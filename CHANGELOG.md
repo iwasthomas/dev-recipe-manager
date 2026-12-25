@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+## 0.7.0 — 2026-12-25
+
+### Added
+- **Set up once, applied every time.** New step 7 and `templates/PROJECT-BLOCK.md`: after approval, a short marked block goes into the project's `CLAUDE.md` or `AGENTS.md` with which skill to use for which work and where the UX principles are. Before, nothing was left behind, so a later "fix this button" used neither unless the skill was called again.
+- Calling the skill in a project that is already set up changes only what was asked instead of starting over.
+- `metadata.version` in `SKILL.md`, so a copied folder can be told apart from a newer one.
+- Several projects in one repository: one combined skill set with a row per project. `project-check.mjs` reports each project separately.
+- `consumer-ux-principles.md` §1.7, phone screen layout: main button at the bottom, thumb reach, no stacked buttons on the first screen, safe area, keyboard, tap area. Rules that no source states are tagged `일반 의견`.
+- "PC and cloud" install route in `sources.md`, and a brief question about where the user works. Skills installed on a PC, and project-scope plugins, do not reach cloud sessions.
+- Cloud row in the host table.
+
+### Changed
+- `templates/RECIPE-OUTPUT.md` is in Korean and starts with what the user has to do; the agent runs the steps.
+- "I dislike the design", even about one screen, goes to `ui-redesign` instead of `direct`.
+- `browser-check` falls back to whichever browser tool the host has.
+
+### Fixed
+- The ZIP upload steps tell you to remove `disable-model-invocation`, which claude.ai does not accept.
+- `project-check.mjs` counted installed skills (`.claude`, `.agents`), backup folders and minified files as source, and missed the plain `playwright` package.
+
 ## 0.6.1 — 2026-12-24
 
 ### Added

@@ -20,6 +20,8 @@ Read, do not execute, and summarise:
 
 ## 4. Scope
 - Default to **project scope**. Global installs (`-g`, `~/.claude/skills`, `~/.agents/skills`, global npm) need a separate yes.
+- For a Claude Code plugin, project scope writes a setting, not the skill's files. Cloud sessions need the files: see "PC and cloud" in `../catalog/sources.md`.
+- Committing a third-party skill to a repository copies it: keep its licence file (and NOTICE) next to it, above all in a public repository.
 - Hooks are a separate approval from the skill itself, even when the installer offers them in the same prompt.
 
 ## 5. Secrets
@@ -30,6 +32,8 @@ Read, do not execute, and summarise:
 ```
 Install: <tool> from <canonical source> @ <version/SHA>
 Scope: project | global
+Works in: this PC | PC and cloud
+Licence: <name>, file kept: yes | no
 Adds hooks: none | <event> → <command>
 Runs: <runtime/scripts>
 Writes: <files/folders>

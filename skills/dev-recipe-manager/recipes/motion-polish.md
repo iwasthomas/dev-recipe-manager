@@ -6,7 +6,7 @@ Done when: a ranked list of motion findings, the approved ones fixed, and closin
 ## 스킬 모음
 - 기본: Emil's skills (`improve-animations`, `animate`) · Chrome DevTools MCP
 - 상황별: Emil `review-animations` (strict review of a finished change; the user runs it) · `mobile-native` (used mainly on a phone) · Playwright (flows re-checked on every change)
-- 상황별 규칙: `references/consumer-ux-principles.md` §3 and §4 (§2 if 앱인토스)
+- 상황별 규칙: `references/consumer-ux-principles.md` §1, §3 and §4 (§2 if 앱인토스)
 - 안 씀: Hallmark, Taste Skill, Impeccable (the look does not change), Hairline, a new animation library when the project has one
 
 ## Steps

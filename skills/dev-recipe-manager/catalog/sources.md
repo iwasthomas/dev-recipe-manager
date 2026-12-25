@@ -9,6 +9,23 @@ The only place this package states sources and install commands. Re-check anythi
 
 Run `../references/install-safety.md` before any command below. Commands are shown in **project scope** where the tool supports it; global variants need a separate yes. Claude Code plugin installs default to **user (global) scope**, so the commands below pass `--scope project` (flag taken from `claude plugin --help`, not from each tool's README). Run them in a terminal inside the project folder.
 
+## PC and cloud
+
+Cloud sessions (claude.ai/code, project threads) start from the repository. They do not see skills or plugins installed on a PC, and marketplaces declared in the repository are not added there (`code.claude.com/docs/en/cloud-environments`, `/plugins/loading`, read 2026-12-25). Two routes work in both places; use one per tool, or two copies compete:
+
+1. **Files in the repository.** From the repository root: `npx skills@latest add <owner/repo#commit> --skill <name> -a claude-code --copy -y`. It writes `.claude/skills/<name>/` and `skills-lock.json`; commit both after approval. Not in a subfolder: a session started at the root may not list those skills. Run with CLI 1.12.2 on 2026-12-25. The CLI sends anonymous usage data; `DISABLE_TELEMETRY=1` stops it.
+2. **The claude.ai account.** The user enables or uploads the skill or plugin in claude.ai settings. An uploaded skill may only have `name`, `description`, `license`, `compatibility`, `metadata` and `allowed-tools` in its frontmatter (Claude Code skills docs); remove other keys from the uploaded copy.
+
+| Tool | Route 1 |
+|---|---|
+| Hallmark, Unslop, Emil's skills, `grilling` + `grill-me`, Frontend Design | Works. Sources as below; `anthropics/skills` for Frontend Design |
+| Taste Skill | Works, but adds about 122 MB and a Stop hook; ask before committing that much |
+| Impeccable | Not with this CLI (its paths break). Use `npx impeccable install --providers=claude --scope=project` (from its README, not run) |
+| Superpowers | The skills copy, the SessionStart hook does not. Prefer route 2 |
+| MCP servers | `claude mcp add --scope project` writes `.mcp.json`, which works in one-repository cloud sessions. Project threads do not read it: use a claude.ai connector |
+
+Hooks in repository settings do not run in project threads. Updates are manual: `npx skills@latest check`, then `update -p`.
+
 ## Workflow skills
 
 | Tool | Canonical source | Install (as documented) | Needs | Hooks / side effects | Lvl · date |
@@ -33,7 +50,7 @@ Other repositories also publish skills named `grill-me`. Use the one above unles
 | Hairline | `github.com/lucasmarkes/hairline` | Project dependency: `npm i @lucasmarkes/hairline` · shadcn: `npx shadcn@latest add https://hairline.lucasmarkes.com/r/hairline.json` | Node; React 18+ only for the React entry | 33 pointer-reactive line figures; no dependencies. A separate agent skill was not verified | R (README) · 2026-12-18 |
 | 21st MCP (formerly Magic MCP) | `21st.dev/mcp` · `github.com/21st-dev/magic-mcp` | `npx @21st-dev/cli@latest init --client <claude\|codex\|…>` · Claude Code plugin: `claude plugin install 21st --marketplace 21st-dev/magic-mcp --scope project` (per CLI help, a marketplace added this way is recorded in user settings) | **21st.dev account**: OAuth sign-in on first use (or an API key; old Magic keys were reset) | Component `search` / `get_component` work without AI access; `generate` needs paid AI access | R (README) · 2026-12-18 |
 
-Emil's repository has 23 skills; the catalog curates 6 (plus 2 optional). The `skills` CLI (v1.11.0, run 2026-12-20) lists them with `npx skills@latest add emilkowalski/skills --list` and prints "Use --skill <name> to install specific skills", so a subset is `npx skills@latest add emilkowalski/skills --skill animate --skill review-animations …`. Emil's own README does not mention the flag; the support comes from the CLI. Installing a subset was not run. The Claude Code plugin install always takes the whole set.
+Emil's repository has 23 skills; the catalog curates 6 (plus 2 optional). The `skills` CLI (v1.11.0, run 2026-12-20) lists them with `npx skills@latest add emilkowalski/skills --list` and prints "Use --skill <name> to install specific skills", so a subset is `npx skills@latest add emilkowalski/skills --skill animate --skill review-animations …`. Emil's own README does not mention the flag; the support comes from the CLI. Subset install was run on 2026-12-25 (CLI 1.12.2). The Claude Code plugin install always takes the whole set.
 
 Several other repositories are also named `unslop` (for example `theclaymethod/unslop` and `mshumer/unslop`); some only edit prose. Use the one above unless the user picks another.
 
@@ -41,7 +58,7 @@ Several other repositories are also named `unslop` (for example `theclaymethod/u
 
 | Document | Source | Notes | Lvl · date |
 |---|---|---|---|
-| `references/consumer-ux-principles.md` | Apps in Toss UI/UX guide, `developers-apps-in-toss.toss.im/design/consumer-ux-guide` · Toss product principles, `toss.im/tossfeed/article/tossproductprinciples` (§1.6, read 2026-12-23) | Paraphrased, not copied; no install command exists. §2 is Apps in Toss only; each rule is tagged 필수 or 권장. SDK-specific rules (2.x vs 3.x) can change: re-read before use | R (page read in full, claims re-checked) · 2026-12-20 |
+| `references/consumer-ux-principles.md` | Apps in Toss UI/UX guide, `developers-apps-in-toss.toss.im/design/consumer-ux-guide` · Toss product principles, `toss.im/tossfeed/article/tossproductprinciples` (§1.6, read 2026-12-23) · §1.7 lists its own sources | Paraphrased, not copied; no install command exists. §2 is Apps in Toss only; each rule is tagged 필수 or 권장. SDK-specific rules (2.x vs 3.x) can change: re-read before use | R (page read in full, claims re-checked) · 2026-12-20 |
 
 ## Code understanding
 

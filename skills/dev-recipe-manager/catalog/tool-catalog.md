@@ -3,7 +3,7 @@
 **This is the whole list.** Recommend nothing that is not in it. Sources and install commands are in `sources.md`.
 
 Curated tools: Superpowers · mattpocock `grilling` (`/grill-me`) · Context7 · Serena · Understand Anything · Hallmark · Taste Skill · Impeccable · Unslop · Emil Kowalski's skills · Frontend Design · UI/UX Pro Max · Astryx · 21st MCP · Hairline · Playwright · Chrome DevTools MCP · the host's security review · the hosting provider the user chose.
-Excluded on purpose: see `../user-preferences.example.md`.
+The user's own exclusions: `../user-preferences.md`, if it exists.
 
 Categories: **skill** (instructions) · **MCP** (tool server) · **library** (project dependency) · **CLI** · **service** (account). A skill can tell an agent to use an MCP; it does not install or grant it.
 
@@ -31,7 +31,7 @@ Categories: **skill** (instructions) · **MCP** (tool server) · **library** (pr
 | `mobile-feel` | Emil `mobile-native` | Not a phone-facing web app → skip |
 | `taste-memory` | Emil `learn-taste` (user-invoked, end of a design session) | No design corrections were made → skip |
 | `motion-effect` | Hairline (npm library) | Anything other than pointer-reactive line figures → the design generator |
-| `browser-check` | Chrome DevTools MCP | Checks repeated on every change → Playwright |
+| `browser-check` | Chrome DevTools MCP | Checks repeated on every change → Playwright · Not available on this host → whichever browser tool is (Playwright, the host's own browser) |
 | `e2e-tests` | Playwright | — |
 | `security-review` | The host's security-review skill or a checklist pass | — |
 | `deployment` | The provider the user chose | Never assume a provider |

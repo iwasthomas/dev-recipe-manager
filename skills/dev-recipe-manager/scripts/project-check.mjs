@@ -9,7 +9,15 @@ const skipDirs = new Set([
   'node_modules', '.git', 'dist', 'build', 'out', '.next', '.nuxt', 'target', 'vendor',
   'coverage', '.venv', 'venv', '__pycache__', '.gradle', '.idea', 'Pods', 'DerivedData',
   '.hallmark', '.taste-skill', '.impeccable', '.ua',
+  // 설치한 스킬은 프로젝트 소스가 아니다.
+  '.claude', '.agents', '.codex',
 ]);
+const backupDirPattern = /^backups?([-_.].*)?$/i;
+const minifiedPattern = /\.min\.(js|css)$/i;
+// 이 중 하나가 바로 아래에 있는 폴더는 독립된 프로젝트로 본다.
+const projectMarkers = ['CLAUDE.md', 'AGENTS.md', '.claude', 'index.html'];
+// 한 앱을 이루는 폴더 이름. 표식이 있어도 독립된 프로젝트로 보지 않는다.
+const partDirPattern = /^(src|lib|tests?|e2e|docs?|public|static|assets|examples?|scripts|front-?end|back-?end|client|server|api|web)$/i;
 const sourceExts = new Set([
   '.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.vue', '.svelte', '.astro', '.html', '.css', '.scss',
   '.py', '.java', '.kt', '.kts', '.swift', '.go', '.rs', '.rb', '.php', '.cs', '.c', '.cpp', '.h', '.dart', '.sql',
@@ -21,7 +29,7 @@ const manifestNames = new Set([
 ]);
 // "author", "authors" 같은 메타데이터가 걸리지 않도록 auth는 단어 경계로만 찾는다.
 const sensitivePattern = /(?<![a-z])auth(?![a-z])|passport|jsonwebtoken|\bjwt\b|oauth|bcrypt|argon2|clerk|lucia|spring-boot-starter-security|stripe|paypal|tosspayments|iamport|portone|multer|formidable|busboy|uploadthing|@aws-sdk\/client-s3/i;
-const e2ePattern = /@playwright\/test|cypress|webdriverio|selenium|detox|appium/i;
+const e2ePattern = /@playwright\/test|"playwright(-core)?"\s*:|cypress|webdriverio|selenium|detox|appium/i;
 const maxReadBytes = 2 * 1024 * 1024;
 
 const defaultThresholds = {
@@ -68,7 +76,7 @@ function scanProject(rootDir) {
       const fullPath = path.join(currentDir, entry.name);
       if (entry.isDirectory()) {
         if (/^(e2e|cypress|playwright)$/i.test(entry.name)) stats.hasE2e = true;
-        if (!skipDirs.has(entry.name)) stack.push(fullPath);
+        if (!skipDirs.has(entry.name) && !backupDirPattern.test(entry.name)) stack.push(fullPath);
         continue;
       }
       if (!entry.isFile()) continue;
@@ -77,7 +85,7 @@ function scanProject(rootDir) {
         checkManifest(fullPath, stats);
       }
       const ext = path.extname(entry.name).toLowerCase();
-      if (!sourceExts.has(ext)) continue;
+      if (!sourceExts.has(ext) || minifiedPattern.test(entry.name)) continue;
       stats.sourceFiles += 1;
       if (uiExts.has(ext)) stats.uiFiles += 1;
       stats.sourceLines += countLines(fullPath);
@@ -148,22 +156,41 @@ function recommend(stats, thresholds) {
 }
 
 /**
- * 진입점: 점검 결과를 출력한다. 아무것도 쓰거나 설치하지 않는다.
+ * 점검 대상인 바로 아래 폴더 이름을 읽는다.
+ * @param {string} rootDir 저장소 경로
+ * @returns {string[]} 폴더 이름
  */
-function main() {
-  const rootDir = path.resolve(process.argv[2] ?? '.');
-  if (!fs.existsSync(rootDir) || !fs.statSync(rootDir).isDirectory()) {
-    console.error(`폴더가 아닙니다: ${rootDir}`);
-    process.exit(1);
-  }
-  const skillDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  const thresholds = loadThresholds(skillDir);
-  const stats = scanProject(rootDir);
+function listChildDirs(rootDir) {
+  return fs.readdirSync(rootDir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && !skipDirs.has(entry.name) && !backupDirPattern.test(entry.name))
+    .map((entry) => entry.name);
+}
+
+/**
+ * 한 저장소에 따로 놓인 프로젝트 폴더를 찾는다. 루트에 매니페스트나 index.html이 있으면 하나의 프로젝트로 본다.
+ * @param {string} rootDir 저장소 경로
+ * @returns {string[]} 프로젝트 폴더 이름. 둘보다 적으면 빈 배열
+ */
+function findSubprojects(rootDir) {
+  const hasMarker = (dir, markers) => markers.some((name) => fs.existsSync(path.join(dir, name)));
+  if (hasMarker(rootDir, [...manifestNames, 'index.html'])) return [];
+  const names = listChildDirs(rootDir)
+    .filter((name) => !partDirPattern.test(name))
+    .filter((name) => hasMarker(path.join(rootDir, name), [...manifestNames, ...projectMarkers]));
+  return names.length >= 2 ? names.sort() : [];
+}
+
+/**
+ * 프로젝트 하나의 집계와 판정을 출력한다.
+ * @param {string} projectDir 프로젝트 경로
+ * @param {typeof defaultThresholds} thresholds 기준값
+ */
+function printReport(projectDir, thresholds) {
+  const stats = scanProject(projectDir);
   const items = recommend(stats, thresholds);
   const isNew = stats.sourceFiles === 0 && stats.manifests.length === 0;
 
-  console.log('[dev-recipe-manager] 프로젝트 규모 점검 (읽기 전용)');
-  console.log(`- 경로: ${rootDir}`);
+  console.log(`- 경로: ${projectDir}`);
   console.log(`- 소스 파일 ${stats.sourceFiles}개, ${stats.sourceLines}줄, UI 파일 ${stats.uiFiles}개, 매니페스트 ${stats.manifests.length}개`);
   if (isNew) {
     console.log('- 판정: 신규 프로젝트. 추가할 도구 없음');
@@ -175,6 +202,35 @@ function main() {
   }
   console.log('- 추가를 고려할 도구 (설치는 사용자 승인 후):');
   for (const item of items) console.log(`  - ${item}`);
+}
+
+/**
+ * 진입점: 점검 결과를 출력한다. 아무것도 쓰거나 설치하지 않는다.
+ */
+function main() {
+  const rootDir = path.resolve(process.argv[2] ?? '.');
+  if (!fs.existsSync(rootDir) || !fs.statSync(rootDir).isDirectory()) {
+    console.error(`폴더가 아닙니다: ${rootDir}`);
+    process.exit(1);
+  }
+  try {
+    fs.accessSync(rootDir, fs.constants.R_OK | fs.constants.X_OK);
+  } catch {
+    console.error(`폴더를 읽을 권한이 없습니다: ${rootDir}`);
+    process.exit(1);
+  }
+  const skillDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const thresholds = loadThresholds(skillDir);
+  const subprojects = findSubprojects(rootDir);
+
+  console.log('[dev-recipe-manager] 프로젝트 규모 점검 (읽기 전용)');
+  if (subprojects.length > 0) console.log(`- 프로젝트로 보이는 폴더 ${subprojects.length}개를 따로 점검: ${subprojects.join(', ')}`);
+  const projectDirs = subprojects.length > 0 ? subprojects.map((name) => path.join(rootDir, name)) : [rootDir];
+  for (const projectDir of projectDirs) printReport(projectDir, thresholds);
+  if (subprojects.length === 0) return;
+  const uncovered = listChildDirs(rootDir)
+    .filter((name) => !subprojects.includes(name) && scanProject(path.join(rootDir, name)).sourceFiles > 0);
+  if (uncovered.length > 0) console.log(`- 점검에서 빠진 소스 폴더: ${uncovered.join(', ')}`);
 }
 
 main();
