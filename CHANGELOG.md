@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.7.1 — 2026-12-25
+
+### Fixed
+- Starting a new project in a repository that is already set up runs the full workflow for that project. The 0.7.0 wording could skip the recipe and the PRD.
+
 ## 0.7.0 — 2026-12-25
 
 ### Added
