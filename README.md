@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.7.0-e5533d?style=flat" alt="Version 0.7.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.7.1-e5533d?style=flat" alt="Version 0.7.1" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT License" /></a>
   &nbsp;
@@ -217,7 +217,7 @@ Copy `user-preferences.example.md` to `user-preferences.md` next to `SKILL.md`. 
 
 ## Status
 
-Version 0.7.0. The recommendation step is tested with twelve sample requests sent to a real agent (`tests/routing/`). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
+Version 0.7.1. The recommendation step is tested with twelve sample requests sent to a real agent (`tests/routing/`). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
 
 ## Disclaimer
 

@@ -3,7 +3,7 @@ name: dev-recipe-manager
 description: Pick the skill set for a development goal from a fixed, curated tool list, then guide PRD, ROADMAP and MVP, and leave the choice in the project so it keeps applying. Runs only when the user calls dev-recipe-manager by name; never start it from a general build, change or debug request. Never install, connect accounts or change global settings without explicit approval.
 disable-model-invocation: true
 metadata:
-  version: "0.7.0"
+  version: "0.7.1"
 ---
 
 # Dev Recipe Manager
@@ -22,10 +22,11 @@ You turn "what I want to build" into a **skill set** (스킬 모음) taken only 
 ## Workflow
 
 **Already set up?** First read the project's instruction file (`CLAUDE.md`, `.claude/CLAUDE.md` or `AGENTS.md`) from disk; its rules win over this skill. If it has a `dev-recipe-manager:start` marker, or its own rules for which skill to use when, do not start over:
-- The user brought a task → do it with those skills and principles.
+- The user is starting something new that those rules do not cover (a new project or folder) → run the workflow from step 0 for that part only, reusing skills already installed, and add it to the existing block or rules in step 7.
+- The user brought a task in a project the rules already cover → do it with those skills and principles.
 - The user wants to change the set → change only that part, show the difference, then go to steps 6 and 7.
 - Otherwise → check that each listed skill is still there and that the marker's version matches `metadata.version` above (older → offer to refresh the block and the copied principles file), and report in one or two lines.
-Route again only when the deliverable changed.
+Route an existing project again only when its deliverable changed.
 
 0. **Quick triage.** Disliking the look, the fonts or the design is not small, even on one screen: route it. If the request is clear and small (one file, one screen, a script), use `recipes/direct.md` and ask nothing. If it touches a UI screen or its copy, even one line, still follow `references/consumer-ux-principles.md` §1. For an existing codebase, run `node <this-skill-dir>/scripts/project-check.mjs <project-root>` (read-only) and keep its output for step 2.
 1. **Narrow it down with grilling.** Invoke the `grilling` skill (mattpocock; `/grill-me` is the user's shortcut to it and cannot be invoked by you). Ask only what changes the recipe, recommended answer first, and stop when the **recipe brief** is filled:
