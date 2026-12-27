@@ -52,7 +52,7 @@ function findPreferencesFile(rootDir, skillDir) {
     path.join(rootDir, '.dev-recipe-manager', 'preferences.md'),
     path.join(skillDir, 'user-preferences.md'),
   ];
-  return candidates.find((file) => fs.existsSync(file)) ?? null;
+  return candidates.find((file) => fs.statSync(file, { throwIfNoEntry: false })?.isFile()) ?? null;
 }
 
 /**
@@ -239,7 +239,9 @@ function main() {
   const subprojects = findSubprojects(rootDir);
 
   console.log('[dev-recipe-manager] 프로젝트 규모 점검 (읽기 전용)');
-  const prefLabel = prefFile && !path.relative(rootDir, prefFile).startsWith('..') ? path.relative(rootDir, prefFile) : prefFile;
+  const prefRelative = prefFile ? path.relative(rootDir, prefFile) : '';
+  const isOutside = prefRelative === '..' || prefRelative.startsWith(`..${path.sep}`) || path.isAbsolute(prefRelative);
+  const prefLabel = prefFile && !isOutside ? prefRelative : prefFile;
   console.log(`- 기준값: ${prefLabel ?? '기본값 (설정 파일 없음)'}`);
   if (subprojects.length > 0) console.log(`- 프로젝트로 보이는 폴더 ${subprojects.length}개를 따로 점검: ${subprojects.join(', ')}`);
   const projectDirs = subprojects.length > 0 ? subprojects.map((name) => path.join(rootDir, name)) : [rootDir];

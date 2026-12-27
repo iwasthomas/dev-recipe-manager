@@ -12,6 +12,10 @@ const skillDir = path.join(repoDir, 'skills/dev-recipe-manager');
 const recipeDir = path.join(skillDir, 'recipes');
 // 사용자가 만들 때만 있는 파일. 없어도 오류가 아니다.
 const optionalPaths = new Set(['user-preferences.md']);
+// 스킬 폴더 기준으로 적는 경로의 첫 폴더
+const skillRootDirs = ['references', 'catalog', 'templates', 'scripts', 'recipes', 'agents', 'adapters'];
+// 같은 이름이지만 다른 도구에 속한 파일 (sources.md가 설명하는 외부 스킬의 파일)
+const foreignPaths = new Set(['scripts/gate.mjs']);
 const recipeSections = ['## 스킬 모음', '## Steps', '## Approval gates', '## Avoid'];
 const staleDays = 90;
 
@@ -41,26 +45,46 @@ function checkVersions() {
 }
 
 /**
+ * 코드 펜스 안의 줄을 뺀 줄 목록을 돌려준다.
+ * @param {string} text Markdown 본문
+ * @returns {string[]} 펜스 밖의 줄
+ */
+function withoutCodeFences(text) {
+  let inFence = false;
+  return text.split(/\r?\n/).filter((line) => {
+    if (line.trimStart().startsWith('```')) {
+      inFence = !inFence;
+      return false;
+    }
+    return !inFence;
+  });
+}
+
+/**
  * 레시피 파일, recipe-index.md, 추천 테스트 케이스가 서로 맞는지 본다.
  */
 function checkRecipes() {
   const recipes = fs.readdirSync(recipeDir).filter((name) => name.endsWith('.md') && !name.startsWith('_')).map((name) => name.slice(0, -3));
   const index = fs.readFileSync(path.join(skillDir, 'references/recipe-index.md'), 'utf8');
   const cases = JSON.parse(read('tests/routing/cases.json'));
-  const expected = new Set(cases.flatMap((testCase) => testCase.recipe));
+  const expected = new Set(cases.flatMap((testCase) => (Array.isArray(testCase.recipe) ? testCase.recipe : [])));
   const ids = new Set();
 
   for (const recipe of recipes) {
     if (!index.includes(`\`${recipe}.md\``)) errors.push(`recipe-index.md에 ${recipe}.md가 없음`);
     if (!expected.has(recipe)) errors.push(`추천 테스트에 ${recipe} 레시피를 기대하는 케이스가 없음 (tests/routing/cases.json)`);
-    const text = fs.readFileSync(path.join(recipeDir, `${recipe}.md`), 'utf8');
+    const lines = withoutCodeFences(fs.readFileSync(path.join(recipeDir, `${recipe}.md`), 'utf8'));
     for (const section of recipeSections) {
-      if (!text.split(/\r?\n/).includes(section)) errors.push(`recipes/${recipe}.md에 "${section}" 절이 없음 (_FORMAT.md)`);
+      if (!lines.includes(section)) errors.push(`recipes/${recipe}.md에 "${section}" 절이 없음 (_FORMAT.md)`);
     }
   }
   for (const testCase of cases) {
     if (ids.has(testCase.id)) errors.push(`추천 테스트 케이스 id 중복: ${testCase.id}`);
     ids.add(testCase.id);
+    if (!Array.isArray(testCase.recipe)) {
+      errors.push(`케이스 ${testCase.id}의 recipe가 배열이 아님`);
+      continue;
+    }
     for (const recipe of testCase.recipe) {
       if (recipe !== 'none' && !recipes.includes(recipe)) errors.push(`케이스 ${testCase.id}가 없는 레시피 ${recipe}를 기대함`);
     }
@@ -68,7 +92,8 @@ function checkRecipes() {
 }
 
 /**
- * 스킬 폴더의 Markdown 파일에 백틱으로 적은 ./ 또는 ../ 상대 경로가 실제로 있는지 본다.
+ * 스킬 폴더의 Markdown 파일에 백틱으로 적은 경로가 실제로 있는지 본다.
+ * ./ 또는 ../로 시작하면 그 파일 기준, references/ 같은 스킬 폴더 이름으로 시작하면 스킬 폴더 기준으로 찾는다.
  */
 function checkRelativePaths() {
   const stack = [skillDir];
@@ -82,10 +107,12 @@ function checkRelativePaths() {
       }
       if (!entry.name.endsWith('.md')) continue;
       const text = fs.readFileSync(full, 'utf8');
-      for (const match of text.matchAll(/`(\.{1,2}\/[^`\s]+)`/g)) {
+      const rootPattern = new RegExp(`\`((?:\\.{1,2}/|(?:${skillRootDirs.join('|')})/)[^\`\\s]+)\``, 'g');
+      for (const match of text.matchAll(rootPattern)) {
         const target = match[1].replace(/[#§].*$/, '');
-        if (optionalPaths.has(path.basename(target))) continue;
-        if (!fs.existsSync(path.resolve(dir, target))) {
+        if (optionalPaths.has(path.basename(target)) || foreignPaths.has(target) || target.includes('<')) continue;
+        const base = target.startsWith('.') ? dir : skillDir;
+        if (!fs.existsSync(path.resolve(base, target))) {
           errors.push(`${path.relative(repoDir, full)}: 없는 경로 ${match[1]}`);
         }
       }
@@ -112,6 +139,10 @@ function checkSourceDates() {
     if (dates.length === 0) continue;
     const newest = dates.sort().at(-1);
     const ageDays = Math.floor((now - Date.parse(newest)) / 86400000);
+    if (Number.isNaN(ageDays)) {
+      warnings.push(`sources.md: ${line.split('|')[1].trim()} 날짜 ${newest}를 읽을 수 없음`);
+      continue;
+    }
     if (ageDays > staleDays) warnings.push(`sources.md: ${line.split('|')[1].trim()} 확인 날짜 ${newest} (${ageDays}일 전). 설치 전에 다시 확인 필요`);
   }
 }
