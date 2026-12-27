@@ -6,7 +6,7 @@ The default way to start building. It runs after routing and before the recipe's
 - **Applies to:** new work in the App, Website, Artifact, Widget and Agent groups.
 - **Skipped for:** `direct` and `bugfix-small`.
 - **Existing code** (`ui-redesign`, `motion-polish`, `legacy-project`, `debug-incident`): write a short change plan instead (goal, files in scope, checks). Skip the PRD.
-- **User preference** `workflow:` in `user-preferences.md`:
+- **User preference** `workflow:` in the preferences file (`../SKILL.md` § User preferences):
   - `prd-roadmap-mvp` (default): run it.
   - `none`: skip it unless the user asks.
 
@@ -31,7 +31,7 @@ The default way to start building. It runs after routing and before the recipe's
    - ask before starting v1.
 
 ## Language
-Write headings and content in the user's language (Korean by default in `user-preferences.md`); translate the template headings.
+Write headings and content in the user's language (Korean by default in `user-preferences.example.md`); translate the template headings.
 
 ## Files
 - Write `PRD.md` and `ROADMAP.md` at the project root, or under `docs/` if the project already keeps docs there.

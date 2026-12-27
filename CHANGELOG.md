@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.8.1 — 2026-12-27
+
+### Fixed
+- **Preferences survive plugin updates and reach cloud sessions.** The skill and `scripts/project-check.mjs` read `.dev-recipe-manager/preferences.md` at the project root first. Before, they read only `user-preferences.md` next to `SKILL.md`, which is inside a plugin's folder: that path changes with every version (as `templates/PROJECT-BLOCK.md` already said) and cloud sessions do not have it. The old file is still read when the project has none. `project-check.mjs` prints which file it used.
+
+### Added
+- `tests/static/check.mjs`: a static check with no agent call and no cost. It fails on mismatched versions (plugin files, `SKILL.md`, README badges, a missing CHANGELOG entry), a recipe missing from `recipe-index.md` or from the routing cases, a recipe without the `_FORMAT.md` sections, a relative path that does not exist, or `project-check.mjs` failing; it warns about `sources.md` rows checked more than 90 days ago.
+- `.github/workflows/check.yml` runs it on every push to `main` and every pull request.
+- Routing cases for the four recipes no case covered: `mail-agent` (ai-agent), `print-invitation` (document-artifact), `legacy-feature` (legacy-project), `schedule-widget` (phone-widget). Checked by an agent following the skill by hand, not yet with `run.mjs`.
+- Version tags start with this release (`v0.8.1`), so an install can be pinned to a tag.
+
 ## 0.8.0 — 2026-12-27
 
 ### Added

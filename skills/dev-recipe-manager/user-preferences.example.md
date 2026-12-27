@@ -1,6 +1,7 @@
 # User preferences (example)
 
-Copy to `user-preferences.md` next to `SKILL.md` and edit. The skill reads it after routing.
+Copy to `.dev-recipe-manager/preferences.md` at your project root and edit. The skill reads it after routing, and `scripts/project-check.mjs` reads the thresholds from it.
+A `user-preferences.md` next to `SKILL.md` is read only when the project file does not exist; it is lost when a plugin updates and is missing in cloud sessions.
 Preferences can exclude tools, set defaults and change thresholds. They never override the approval gates.
 
 ## Exclude
