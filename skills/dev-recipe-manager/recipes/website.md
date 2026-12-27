@@ -5,7 +5,7 @@ Done when: deployed site, a locked design system file, checked key journeys.
 
 ## 스킬 모음
 - 기본: Hallmark (with `design.md` lock) · Chrome DevTools MCP
-- 상황별: Emil `animate` + `review-animations` (menus, drawers, page transitions) · `break-ui` (long titles, empty lists) · Playwright (maintained by a team) · Astryx (wants ready React components; changes the stack) · Taste Skill instead of Hallmark (portfolio or image-led site)
+- 상황별: Emil `animate` + `review-animations` (menus, drawers, page transitions) · `break-ui` (long titles, empty lists) · Playwright (maintained by a team) · Astryx (wants ready React components; changes the stack) · shadcn MCP with `@magicui` / `@react-bits` (a missing animated component or effect; shadcn/ui projects) · Taste Skill instead of Hallmark (portfolio or image-led site)
 - 상황별 규칙: `references/consumer-ux-principles.md` §1 and §3
 - 안 씀: auth/backend unless a feature needs it, a second design generator, Serena
 
@@ -42,7 +42,7 @@ Prompt (ko):
 > 내가 고른 호스팅에 배포하고 배포 주소에서 모든 페이지가 열리는지 확인해 줘.
 
 ## Approval gates
-Installing tools, introducing a design-system library, deploying.
+Installing tools, introducing a design-system library, each registry component before it is added, deploying.
 
 ## Avoid
 Auth/backend unless a feature needs it; a second design generator.

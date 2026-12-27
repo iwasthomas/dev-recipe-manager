@@ -5,7 +5,7 @@ Done when: a deployed page and the plan document it was built from.
 
 ## 스킬 모음
 - 기본: Hallmark · Chrome DevTools MCP
-- 상황별: Emil `animate` + `review-animations` (scroll or entrance motion; keep it restrained) · 21st MCP (a specific component is missing; needs an account) · Hairline (pointer-reactive line figures) · Taste Skill instead of Hallmark (photos or artwork lead the page)
+- 상황별: Emil `animate` + `review-animations` (scroll or entrance motion; keep it restrained) · shadcn MCP with `@magicui` / `@react-bits` (animated text, backgrounds or sections; shadcn/ui projects, no account) · 21st MCP (a specific component is missing; needs an account) · Hairline (pointer-reactive line figures) · Taste Skill instead of Hallmark (photos or artwork lead the page)
 - 상황별 규칙: `references/consumer-ux-principles.md` §1 and §3 (CTA honesty, copy, graphics)
 - 안 씀: auth, database, Serena, Superpowers pipeline, a second design generator
 
@@ -24,7 +24,9 @@ Point: Hallmark refuses invented facts and lints its own output.
 Use instead when: the user does not like the Hallmark draft, or photos or artwork lead the page → **Taste Skill** · the page already exists → `ui-redesign.md` with **Impeccable** · wants palette/font data first and Python is available → add **UI/UX Pro Max** as a reference only.
 
 ### 3. Optional extras
-- Missing a specific component → role `component-source` (21st MCP, needs account).
+- A ready-made component or effect the brief names (animated text, a background, a section) → role `component-source`, picked by `../catalog/tool-catalog.md` § Component source selection: shadcn MCP with `@magicui` / `@react-bits` for a React page with shadcn/ui, Magic UI MCP without shadcn, 21st MCP if the user accepts an account, otherwise build it. Pick one. Custom scroll or entrance motion stays with Emil `animate`.
+  Prompt (ko):
+  > shadcn MCP로 @magicui와 @react-bits에서 <필요한 효과, 예: 히어로 제목이 한 글자씩 나타나는 효과> 후보를 세 개까지 찾아 줘. 각각 설치되는 파일과 추가되는 패키지, 라이선스를 보여 주고, 내가 고른 것만 추가해 줘. 디자인 생성기가 정한 색과 글꼴에 맞춰 고치고, 움직임 줄이기 설정에서는 멈추게 해 줘.
 - Line figures that react to the pointer → role `motion-effect` (Hairline).
 
 ### 4. Check · role `browser-check` · default **Chrome DevTools MCP**
@@ -42,7 +44,7 @@ Prompt (ko):
 > 내가 고른 호스팅에 배포하고, 배포된 주소에서 버튼 링크와 이미지가 모두 열리는지 확인해 줘.
 
 ## Approval gates
-Installing tools, 21st account/API key, deploying.
+Installing tools, 21st account/API key, each registry component before it is added, deploying.
 
 ## Avoid
 Auth, database, Serena, Superpowers pipeline, more than one design generator.

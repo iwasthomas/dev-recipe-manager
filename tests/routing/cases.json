@@ -86,5 +86,12 @@
     "roles": ["consumer-ux-rules"],
     "notRoles": ["design-generator"],
     "appsInToss": false
+  },
+  {
+    "id": "landing-effects",
+    "request": "구독 상품 소개 랜딩페이지를 shadcn/ui로 만들어줘. 히어로 제목에 글자가 하나씩 나타나는 효과를 넣고 싶어.",
+    "recipe": ["landing-page"],
+    "roles": ["consumer-ux-rules", "design-generator", "component-source"],
+    "appsInToss": false
   }
 ]

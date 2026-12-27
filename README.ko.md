@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.7.1-e5533d?style=flat" alt="버전 0.7.1" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.0-e5533d?style=flat" alt="버전 0.8.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT 라이선스" /></a>
   &nbsp;
@@ -110,7 +110,7 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 | 소비자 UX 원칙, 기획부터 마지막 점검까지 적용 (흐름, 다크패턴, 문구, 그래픽, 앱인토스 전용 층) | [앱인토스 UI/UX 가이드](https://developers-apps-in-toss.toss.im/design/consumer-ux-guide) · [토스 제품 원칙](https://toss.im/tossfeed/article/tossproductprinciples), `references/consumer-ux-principles.md`에 요약 |
 | 디자인 지침만 | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
 | 디자인 참고 데이터 (선택) | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
-| 디자인 시스템, 컴포넌트, 효과 | [Astryx](https://github.com/meta/astryx) · [21st MCP](https://github.com/21st-dev/magic-mcp) · [Hairline](https://github.com/lucasmarkes/hairline) |
+| 디자인 시스템, 컴포넌트, 효과 | [Astryx](https://github.com/meta/astryx) · [21st MCP](https://github.com/21st-dev/magic-mcp) · [shadcn MCP](https://ui.shadcn.com/docs/mcp)와 [Magic UI](https://magicui.design)·[React Bits](https://github.com/DavidHDev/react-bits) 레지스트리 · [Magic UI MCP](https://github.com/magicuidesign/mcp) · [Hairline](https://github.com/lucasmarkes/hairline) |
 | 코드 탐색, 구조 지도 | [Serena](https://github.com/oraios/serena) · [Understand Anything](https://github.com/KnowifyLab/Understand-Anything) |
 | 문서 조회 | Context7 |
 | 브라우저 확인, E2E | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) · Playwright |
@@ -215,7 +215,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 ## 상태
 
-버전 0.7.1입니다. 추천 단계는 대표 요청 12개를 실제 에이전트에 보내 시험했습니다(`tests/routing/`). Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
+버전 0.8.0입니다. 추천 단계는 대표 요청 12개를 실제 에이전트에 보내 시험했습니다(`tests/routing/`). 0.8.0에서 추가한 13번째 `landing-effects`는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
 ## 고지
 

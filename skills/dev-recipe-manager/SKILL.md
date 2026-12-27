@@ -3,7 +3,7 @@ name: dev-recipe-manager
 description: Pick the skill set for a development goal from a fixed, curated tool list, then guide PRD, ROADMAP and MVP, and leave the choice in the project so it keeps applying. Runs only when the user calls dev-recipe-manager by name; never start it from a general build, change or debug request. Never install, connect accounts or change global settings without explicit approval.
 disable-model-invocation: true
 metadata:
-  version: "0.7.1"
+  version: "0.8.0"
 ---
 
 # Dev Recipe Manager
