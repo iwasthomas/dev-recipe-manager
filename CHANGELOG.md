@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.8.0 — 2026-12-27
+
+### Added
+- **Component sources without an account.** shadcn MCP with the `@magicui` (Magic UI) and `@react-bits` (React Bits) registries, and Magic UI MCP for projects without shadcn/ui. All three read from their official docs on 2026-12-27 (level R). Before, `component-source` had only 21st MCP, which needs a 21st.dev account.
+- `tool-catalog.md` § Component source selection: which source fits which project, one component server per project, free registries only, and showing licence and files before a component is added. Routing case `landing-effects`.
+- Sites looked at and not curated, with the reason: Refero MCP (paid plan), Supahero, Codrops, GDWEB, Uiverse, ThreeUI (no official MCP found).
+
+### Changed
+- 21st MCP row re-checked: `setup` writes to every agent on the computer (global), main tools are now `find`, `show`, `create`, `check`, `more`, hosted server URL added.
+
 ## 0.7.1 — 2026-12-25
 
 ### Fixed

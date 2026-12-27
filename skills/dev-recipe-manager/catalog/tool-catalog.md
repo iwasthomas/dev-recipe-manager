@@ -2,7 +2,7 @@
 
 **This is the whole list.** Recommend nothing that is not in it. Sources and install commands are in `sources.md`.
 
-Curated tools: Superpowers · mattpocock `grilling` (`/grill-me`) · Context7 · Serena · Understand Anything · Hallmark · Taste Skill · Impeccable · Unslop · Emil Kowalski's skills · Frontend Design · UI/UX Pro Max · Astryx · 21st MCP · Hairline · Playwright · Chrome DevTools MCP · the host's security review · the hosting provider the user chose.
+Curated tools: Superpowers · mattpocock `grilling` (`/grill-me`) · Context7 · Serena · Understand Anything · Hallmark · Taste Skill · Impeccable · Unslop · Emil Kowalski's skills · Frontend Design · UI/UX Pro Max · Astryx · 21st MCP · shadcn MCP (with the `@magicui` and `@react-bits` registries) · Magic UI MCP · Hairline · Playwright · Chrome DevTools MCP · the host's security review · the hosting provider the user chose.
 The user's own exclusions: `../user-preferences.md`, if it exists.
 
 Categories: **skill** (instructions) · **MCP** (tool server) · **library** (project dependency) · **CLI** · **service** (account). A skill can tell an agent to use an MCP; it does not install or grant it.
@@ -24,7 +24,7 @@ Categories: **skill** (instructions) · **MCP** (tool server) · **library** (pr
 | `design-review` | Impeccable `critique` / `audit` / `polish` | One to a few web screens → Unslop · Page built with Hallmark → `/hallmark audit` |
 | `design-lint` (CI, no LLM) | `npx impeccable detect` | — |
 | `design-system-library` | Astryx | Project already has a UI library → keep it |
-| `component-source` | 21st MCP (account, OAuth) | No account wanted → build the component |
+| `component-source` | See § Component source selection | — |
 | `consumer-ux-rules` | `../references/consumer-ux-principles.md` (a reference file, nothing to install) | Document or widget → skip; §2 only for 앱인토스 |
 | `motion-craft` | Emil `animate` (build) · `review-animations` (review) | Whole-codebase motion audit → `improve-animations`; nothing animates → skip |
 | `ui-stress-test` | Emil `break-ui` | No UI → skip |
@@ -65,6 +65,25 @@ Emil's skills are not a design generator: they add motion, polish and checks on 
 - `ui-research` recommends one direction from products it opened; `prototype` builds 3 to 5 working versions outside the production code. The chosen version is the direction the generator, Unslop or Impeccable then follows, so neither of them proposes a new one.
 - Not curated: `animate-expo`, `write-swift`, `ask-sonner`, `apple-design`, `gestures`, `pick-ui-library`, `animation-vocabulary`, `find-animation-opportunities`, `remove-animations`, `choreograph`, `animation-performance`, `interrupt-ui`, `fix-layout-shift`. They come with the full install; recommend one only when the user names the need and say it is outside the curated subset.
 
+## Component source selection
+
+A component source fills one missing piece (a section, a text effect, an animated background). It never replaces the design generator and never counts as the project's one generator; the generator still decides the look.
+
+| Situation (from the brief) | Component source | Why (from its official docs, read 2026-12-27) |
+|---|---|---|
+| The project uses shadcn/ui (`components.json` exists, or the user accepts adding it) and wants animated components or text and background effects | **shadcn MCP** with `@magicui` (Magic UI) and `@react-bits` (React Bits) | One server searches and installs from every registry the project uses; both registries are in the shadcn registry directory. No account |
+| No shadcn setup, Magic UI components only | **Magic UI MCP** (`@magicuidesign/mcp`) | Two read-only tools that look up Magic UI items, their source and install commands; nothing is installed by the server. No account mentioned. Node 22+ |
+| A section or component from a large catalog, and the user accepts a 21st.dev account | **21st MCP** | Search (`find`) works without AI access; drafting with 21st AI needs a paid account |
+| No account wanted and no shadcn setup | No tool: build the component | — |
+
+Rules:
+1. **One component server per project.** shadcn MCP already covers Magic UI, so do not add Magic UI MCP next to it.
+2. **Free registries only.** `@magicui-pro`, `@reactbits-pro` and `@reactbits-starter` need a paid licence; recommend them only when the user says they have one.
+3. **Show the licence.** React Bits is "MIT + Commons Clause" (free for personal and commercial use, per its README); Magic UI is MIT.
+4. **Review before adding.** Registry items are copied into the project as source. Show the files and dependencies a component brings before running `shadcn add`.
+
+Looked at and not curated (2026-12-27): Refero MCP (real product screens and flows; needs a paid Pro, Team or Lifetime plan, up to 8,000 tool calls a month) · Supahero, Codrops, GDWEB, Uiverse, ThreeUI (no official MCP found; browse and copy by hand).
+
 ## What each design tool is (verified 2026-12-18)
 
 | Tool | Kind | Writes into project | Watch out |
@@ -78,6 +97,8 @@ Emil's skills are not a design generator: they add motion, polish and checks on 
 | UI/UX Pro Max | skill + Python search DB | `design-system/<project>/` with `--persist` | Not a builder |
 | Astryx | library + CLI + skill | `@astryxdesign/*` dependencies | Changes the UI stack; versions pinned together |
 | Hairline | npm library (33 line figures) | dependency | Narrow use; no skill verified |
+| shadcn MCP + `@magicui` / `@react-bits` | MCP (runs `npx shadcn@latest mcp`) | `.mcp.json`; components copied into the project's component folder | Needs a valid `components.json`. Project threads do not read `.mcp.json` (see `sources.md` § PC and cloud). Verified 2026-12-27 |
+| Magic UI MCP | MCP (read-only lookup) | MCP config only | Node 22+ (v3). Verified 2026-12-27 |
 
 ## Files that collide
 

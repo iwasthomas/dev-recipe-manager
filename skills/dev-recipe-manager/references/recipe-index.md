@@ -42,7 +42,7 @@ Not counted: anything the recipe already lists in its 스킬 모음 box or steps
 | Login, personal or financial data, **location**, payments, uploads, public API | `security-review` |
 | Data from an outside API (weather, maps, places, payments) | `docs-lookup` (Context7 if available) + API keys, quotas and costs listed as approval items in the ROADMAP phase that needs them |
 | An AI or LLM feature inside the product (recommendations, generation, chat) | Borrow from `ai-agent.md` its failure tests (step 4) and cost cap (step 6), and send no personal data to the model unless approved |
-| A concrete component is missing and the user accepts a 21st.dev account | `component-source` |
+| A concrete component or effect is missing (a section, animated text, an animated background) | `component-source`: shadcn MCP with `@magicui` / `@react-bits` when the project uses shadcn/ui; 21st MCP only if the user accepts a 21st.dev account |
 | The design calls for pointer-reactive line figures | `motion-effect` |
 | Any UI screen or its copy, small edits included (not documents) | `consumer-ux-rules`: `consumer-ux-principles.md` §1 in every plan, design, build and fix prompt, §3 as the final check |
 | The brief says the product ships as an 앱인토스 (Apps in Toss) mini-app | `consumer-ux-rules` §2 as well; ask once if unclear |
