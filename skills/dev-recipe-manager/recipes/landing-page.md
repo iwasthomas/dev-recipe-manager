@@ -24,7 +24,7 @@ Point: Hallmark refuses invented facts and lints its own output.
 Use instead when: the user does not like the Hallmark draft, or photos or artwork lead the page → **Taste Skill** · the page already exists → `ui-redesign.md` with **Impeccable** · wants palette/font data first and Python is available → add **UI/UX Pro Max** as a reference only.
 
 ### 3. Optional extras
-- Missing a specific component or effect → role `component-source`: shadcn MCP with `@magicui` / `@react-bits` if the page uses shadcn/ui, otherwise 21st MCP (needs account). Pick one.
+- A ready-made component or effect the brief names (animated text, a background, a section) → role `component-source`, picked by `../catalog/tool-catalog.md` § Component source selection: shadcn MCP with `@magicui` / `@react-bits` for a React page with shadcn/ui, Magic UI MCP without shadcn, 21st MCP if the user accepts an account, otherwise build it. Pick one. Custom scroll or entrance motion stays with Emil `animate`.
   Prompt (ko):
   > shadcn MCP로 @magicui와 @react-bits에서 <필요한 효과, 예: 히어로 제목이 한 글자씩 나타나는 효과> 후보를 세 개까지 찾아 줘. 각각 설치되는 파일과 추가되는 패키지, 라이선스를 보여 주고, 내가 고른 것만 추가해 줘. 디자인 생성기가 정한 색과 글꼴에 맞춰 고치고, 움직임 줄이기 설정에서는 멈추게 해 줘.
 - Line figures that react to the pointer → role `motion-effect` (Hairline).

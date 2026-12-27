@@ -42,7 +42,7 @@ Prompt (ko):
 > 내가 고른 호스팅에 배포하고 배포 주소에서 모든 페이지가 열리는지 확인해 줘.
 
 ## Approval gates
-Installing tools, introducing a design-system library, deploying.
+Installing tools, introducing a design-system library, each registry component before it is added, deploying.
 
 ## Avoid
 Auth/backend unless a feature needs it; a second design generator.

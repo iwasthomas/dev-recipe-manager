@@ -71,9 +71,9 @@ A component source fills one missing piece (a section, a text effect, an animate
 
 | Situation (from the brief) | Component source | Why (from its official docs, read 2026-12-27) |
 |---|---|---|
-| The project uses shadcn/ui (`components.json` exists, or the user accepts adding it) and wants animated components or text and background effects | **shadcn MCP** with `@magicui` (Magic UI) and `@react-bits` (React Bits) | One server searches and installs from every registry the project uses; both registries are in the shadcn registry directory. No account |
-| No shadcn setup, Magic UI components only | **Magic UI MCP** (`@magicuidesign/mcp`) | Two read-only tools that look up Magic UI items, their source and install commands; nothing is installed by the server. No account mentioned. Node 22+ |
-| A section or component from a large catalog, and the user accepts a 21st.dev account | **21st MCP** | Search (`find`) works without AI access; drafting with 21st AI needs a paid account |
+| A React project that uses shadcn/ui (`components.json` exists, or the user accepts adding it) and wants animated components or text and background effects | **shadcn MCP** with `@magicui` (Magic UI) and `@react-bits` (React Bits) | One server searches and installs from every registry the project uses; both registries are listed in the shadcn registry directory. No account |
+| No shadcn setup, Magic UI components only | **Magic UI MCP** (`@magicuidesign/mcp`) | Two tools that look up Magic UI items, their source and install commands; nothing is installed by the server. No account mentioned. Node 22+ |
+| A section or component from a large catalog, and the user accepts a 21st.dev account | **21st MCP** | Search (`find`) works without AI access; drafting with 21st AI needs AI access (credits only on the paid Professional plan) |
 | No account wanted and no shadcn setup | No tool: build the component | — |
 
 Rules:
@@ -81,6 +81,9 @@ Rules:
 2. **Free registries only.** `@magicui-pro`, `@reactbits-pro` and `@reactbits-starter` need a paid licence; recommend them only when the user says they have one.
 3. **Show the licence.** React Bits is "MIT + Commons Clause" (free for personal and commercial use, per its README); Magic UI is MIT.
 4. **Review before adding.** Registry items are copied into the project as source. Show the files and dependencies a component brings before running `shadcn add`.
+5. **Check the stack first.** shadcn/ui, Magic UI and React Bits items are React components. If the generator's output is not React, use 21st MCP or build the component.
+6. **Ready-made effect or custom motion.** A ready-made effect (animated text, a background, a marquee) is `component-source`; tuning how the page's own elements move is `motion-craft`. Do not recommend both for the same effect.
+7. **Project threads** read no `.mcp.json` and have no claude.ai connector for shadcn: use `npx shadcn@latest add @magicui/<name>` or `@react-bits/<name>` after approval.
 
 Looked at and not curated (2026-12-27): Refero MCP (real product screens and flows; needs a paid Pro, Team or Lifetime plan, up to 8,000 tool calls a month) · Supahero, Codrops, GDWEB, Uiverse, ThreeUI (no official MCP found; browse and copy by hand).
 
@@ -98,7 +101,7 @@ Looked at and not curated (2026-12-27): Refero MCP (real product screens and flo
 | Astryx | library + CLI + skill | `@astryxdesign/*` dependencies | Changes the UI stack; versions pinned together |
 | Hairline | npm library (33 line figures) | dependency | Narrow use; no skill verified |
 | shadcn MCP + `@magicui` / `@react-bits` | MCP (runs `npx shadcn@latest mcp`) | `.mcp.json`; components copied into the project's component folder | Needs a valid `components.json`. Project threads do not read `.mcp.json` (see `sources.md` § PC and cloud). Verified 2026-12-27 |
-| Magic UI MCP | MCP (read-only lookup) | MCP config only | Node 22+ (v3). Verified 2026-12-27 |
+| Magic UI MCP | MCP (lookup only) | MCP config only | Node 22+ (v3). The installer's config scope was not checked. Verified 2026-12-27 |
 
 ## Files that collide
 
