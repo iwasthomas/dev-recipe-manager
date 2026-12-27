@@ -93,5 +93,37 @@
     "recipe": ["landing-page"],
     "roles": ["consumer-ux-rules", "design-generator", "component-source"],
     "appsInToss": false
+  },
+  {
+    "id": "mail-agent",
+    "request": "고객 문의 메일을 읽고 답장 초안을 써 주는 AI 에이전트를 만들어줘.",
+    "recipe": ["ai-agent"],
+    "roles": ["requirements-engine", "security-review"],
+    "notRoles": ["design-generator"],
+    "appsInToss": false
+  },
+  {
+    "id": "print-invitation",
+    "request": "결혼식 청첩장을 인쇄용 PDF로 만들어줘.",
+    "recipe": ["document-artifact"],
+    "roles": ["design-generator"],
+    "notRoles": ["consumer-ux-rules", "security-review"],
+    "appsInToss": false
+  },
+  {
+    "id": "legacy-feature",
+    "request": "처음 보는 오래된 Java 프로젝트야. 구조를 파악하고 기능 하나를 추가해줘.",
+    "recipe": ["legacy-project"],
+    "roles": ["planning-execution"],
+    "notRoles": ["design-generator"],
+    "appsInToss": false
+  },
+  {
+    "id": "schedule-widget",
+    "request": "안드로이드 홈 화면에 오늘 일정을 보여 주는 위젯을 만들어줘.",
+    "recipe": ["phone-widget"],
+    "roles": ["design-generator", "docs-lookup"],
+    "notRoles": ["browser-check", "consumer-ux-rules"],
+    "appsInToss": false
   }
 ]

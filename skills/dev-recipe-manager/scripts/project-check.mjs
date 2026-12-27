@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const skipDirs = new Set([
   'node_modules', '.git', 'dist', 'build', 'out', '.next', '.nuxt', 'target', 'vendor',
   'coverage', '.venv', 'venv', '__pycache__', '.gradle', '.idea', 'Pods', 'DerivedData',
-  '.hallmark', '.taste-skill', '.impeccable', '.ua',
+  '.hallmark', '.taste-skill', '.impeccable', '.ua', '.dev-recipe-manager',
   // 설치한 스킬은 프로젝트 소스가 아니다.
   '.claude', '.agents', '.codex',
 ]);
@@ -41,14 +41,28 @@ const defaultThresholds = {
 };
 
 /**
- * user-preferences.md의 "- 키: 숫자" 줄로 기준값을 덮어쓴다.
+ * 설정 파일을 찾는다. 프로젝트의 .dev-recipe-manager/preferences.md를 먼저 보고, 없으면 스킬 폴더의 user-preferences.md를 본다.
+ * 플러그인 폴더는 버전마다 경로가 바뀌고 클라우드 세션에는 없으므로 프로젝트 파일이 우선이다.
+ * @param {string} rootDir 프로젝트 경로
  * @param {string} skillDir 이 스킬 폴더
+ * @returns {string | null} 찾은 파일 경로. 없으면 null
+ */
+function findPreferencesFile(rootDir, skillDir) {
+  const candidates = [
+    path.join(rootDir, '.dev-recipe-manager', 'preferences.md'),
+    path.join(skillDir, 'user-preferences.md'),
+  ];
+  return candidates.find((file) => fs.statSync(file, { throwIfNoEntry: false })?.isFile()) ?? null;
+}
+
+/**
+ * 설정 파일의 "- 키: 숫자" 줄로 기준값을 덮어쓴다.
+ * @param {string | null} prefFile 설정 파일 경로
  * @returns {typeof defaultThresholds} 적용할 기준값
  */
-function loadThresholds(skillDir) {
+function loadThresholds(prefFile) {
   const thresholds = { ...defaultThresholds };
-  const prefFile = path.join(skillDir, 'user-preferences.md');
-  if (!fs.existsSync(prefFile)) return thresholds;
+  if (!prefFile) return thresholds;
   const text = fs.readFileSync(prefFile, 'utf8');
   for (const match of text.matchAll(/^-\s*(\w+):\s*(\d+)\s*$/gm)) {
     if (match[1] in thresholds) thresholds[match[1]] = Number(match[2]);
@@ -220,10 +234,15 @@ function main() {
     process.exit(1);
   }
   const skillDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  const thresholds = loadThresholds(skillDir);
+  const prefFile = findPreferencesFile(rootDir, skillDir);
+  const thresholds = loadThresholds(prefFile);
   const subprojects = findSubprojects(rootDir);
 
   console.log('[dev-recipe-manager] 프로젝트 규모 점검 (읽기 전용)');
+  const prefRelative = prefFile ? path.relative(rootDir, prefFile) : '';
+  const isOutside = prefRelative === '..' || prefRelative.startsWith(`..${path.sep}`) || path.isAbsolute(prefRelative);
+  const prefLabel = prefFile && !isOutside ? prefRelative : prefFile;
+  console.log(`- 기준값: ${prefLabel ?? '기본값 (설정 파일 없음)'}`);
   if (subprojects.length > 0) console.log(`- 프로젝트로 보이는 폴더 ${subprojects.length}개를 따로 점검: ${subprojects.join(', ')}`);
   const projectDirs = subprojects.length > 0 ? subprojects.map((name) => path.join(rootDir, name)) : [rootDir];
   for (const projectDir of projectDirs) printReport(projectDir, thresholds);

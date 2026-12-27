@@ -3,7 +3,7 @@
 **This is the whole list.** Recommend nothing that is not in it. Sources and install commands are in `sources.md`.
 
 Curated tools: Superpowers · mattpocock `grilling` (`/grill-me`) · Context7 · Serena · Understand Anything · Hallmark · Taste Skill · Impeccable · Unslop · Emil Kowalski's skills · Frontend Design · UI/UX Pro Max · Astryx · 21st MCP · shadcn MCP (with the `@magicui` and `@react-bits` registries) · Magic UI MCP · Hairline · Playwright · Chrome DevTools MCP · the host's security review · the hosting provider the user chose.
-The user's own exclusions: `../user-preferences.md`, if it exists.
+The user's own exclusions: the preferences file (`.dev-recipe-manager/preferences.md` in the project, else `../user-preferences.md`; see `../SKILL.md` § User preferences), if it exists.
 
 Categories: **skill** (instructions) · **MCP** (tool server) · **library** (project dependency) · **CLI** · **service** (account). A skill can tell an agent to use an MCP; it does not install or grant it.
 

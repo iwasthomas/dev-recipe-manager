@@ -6,7 +6,7 @@ Done when: the widget builds and runs on a device or simulator in each size the 
 ## 스킬 모음
 - 기본: Impeccable (native iOS/Android references) · Superpowers `test-driven-development`
 - 상황별: Context7 (platform widget docs, if available on the host) · UI/UX Pro Max (`--stack swiftui` or `jetpack-compose`; needs Python)
-- 안 씀: Hallmark and Taste Skill (web pages only) · Chrome DevTools MCP and Playwright (no browser) · Serena, Understand Anything
+- 안 씀: `consumer-ux-rules` (widgets skip it, per `../catalog/tool-catalog.md`) · Hallmark and Taste Skill (web pages only) · Chrome DevTools MCP and Playwright (no browser) · Serena, Understand Anything
 - 목록에 없음: a device or simulator automation tool. Step 6 is a manual checklist.
 
 ## Steps

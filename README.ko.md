@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.0-e5533d?style=flat" alt="버전 0.8.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.1-e5533d?style=flat" alt="버전 0.8.1" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT 라이선스" /></a>
   &nbsp;
@@ -211,11 +211,11 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 ## 내 방식으로 바꾸기
 
-`user-preferences.example.md`를 `SKILL.md` 옆에 `user-preferences.md`로 복사해서 고칩니다. 쓰지 않을 도구, 디자인 생성기 순서, PRD·ROADMAP 단계 끄기, 규모 점검 기준값을 바꿀 수 있습니다.
+`user-preferences.example.md`를 프로젝트 루트의 `.dev-recipe-manager/preferences.md`로 복사해서 고치고 커밋합니다. 쓰지 않을 도구, 디자인 생성기 순서, PRD·ROADMAP 단계 끄기, 규모 점검 기준값을 바꿀 수 있습니다. 프로젝트에 있는 파일은 플러그인을 업데이트해도 남고 클라우드 세션에서도 읽힙니다. `SKILL.md` 옆의 `user-preferences.md`는 스킬 폴더를 복사해 쓸 때만 쓸모가 있고, 프로젝트에 설정 파일이 없을 때만 읽힙니다.
 
 ## 상태
 
-버전 0.8.0입니다. 추천 단계는 대표 요청 12개를 실제 에이전트에 보내 시험했습니다(`tests/routing/`). 0.8.0에서 추가한 13번째 `landing-effects`는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
+버전 0.8.1입니다. 추천 단계는 대표 요청을 실제 에이전트에 보내 시험합니다(`tests/routing/`). 그렇게 실행한 것은 12개이고, 0.8.0의 `landing-effects`와 남은 레시피를 모두 덮도록 0.8.1에서 추가한 4개는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. 비용이 들지 않는 정적 검사(`node tests/static/check.mjs`)는 `main`에 푸시할 때와 PR마다 실행됩니다. 버전 일치, 모든 레시피의 색인과 테스트 케이스, 레시피 절, 스킬 문서에 적힌 파일 경로, 규모 점검 스크립트를 확인하고, 확인한 지 90일이 넘은 출처는 경고합니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
 ## 고지
 
