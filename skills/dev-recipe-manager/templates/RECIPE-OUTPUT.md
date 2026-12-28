@@ -3,7 +3,7 @@
 # 폴더별 레시피
 | 폴더 | 결과물 | 레시피 | 이 폴더에 둘 스킬 | 새로 설치할 것 |
 |---|---|---|---|---|
-| `<folder>/` | | [recipe name in plain words] (`<recipe>`) | | 없음 / [tool] |
+| `<folder>/` | | [recipe name in plain words] (`<recipe>`) | | 없음 / [tool] / 루트에서 옮김: [skill] |
 저장소 전체에 두는 것: [this skill and other repository-wide skills, or "없음"]
 -->
 # 추천: [recipe name in plain words] [several projects: · `<folder>/`]

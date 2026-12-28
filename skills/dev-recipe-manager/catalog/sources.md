@@ -30,11 +30,13 @@ Each folder has its own recipe, so each folder holds that recipe's skills. A ski
 
 | What | Where |
 |---|---|
-| Every skill in a folder's recipe: the design skill, Emil's skills, other add-ons | `<folder>/.claude/skills/<name>/`, with the folder's own `skills-lock.json` |
+| Every skill in a folder's recipe that installs as files: the design skill, Emil's skills, other add-ons | `<folder>/.claude/skills/<name>/`, with the folder's own `skills-lock.json` |
 | The same skill in two folders' recipes | A copy in each folder. Update them together, or say which version each one has |
 | Skills for the repository itself: this skill, `grilling` (it fills the brief before there is a recipe), a review or release skill the user made | `.claude/skills/<name>/` at the root |
 | A library or test tool (Playwright, Astryx, Hairline) | The folder's own `package.json` |
-| MCP servers and plugins | Per session, not per folder: set them up once for the repository or the account, and name them in the folder block of the folders whose recipe uses them |
+| MCP servers, plugins and account skills (Superpowers, route 2) | Per session, not per folder: set them up once for the repository or the account, and name them in the "폴더 밖의 도구" line of the folder blocks whose recipe uses them |
+
+**Moving a skill from the root into folders.** It is a move, not a download, so list it as "루트에서 옮김" and ask once for the whole move. Copy the skill's folder unchanged into each folder whose recipe has it, copy its entry from the root `skills-lock.json` into each folder's, compare the copies with the original, then remove the root copy and its entry. Update the rules that point to the old path in the same change.
 
 When a subfolder's skill is listed:
 
