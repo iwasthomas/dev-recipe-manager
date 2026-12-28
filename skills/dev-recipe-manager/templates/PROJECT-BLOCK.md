@@ -68,7 +68,7 @@ Goes in `<folder>/CLAUDE.md` (`<folder>/AGENTS.md` on hosts that read that), wit
 ```
 <!-- dev-recipe-manager:start <version> -->
 ## 이 폴더의 레시피: <쉬운 이름>(`<recipe>`)
-- 아래 표에서 맞는 스킬을 쓴다. 스킬 목록에 없으면 `<folder>/.claude/skills/<이름>/SKILL.md`를 직접 읽고, 그것도 없으면 없다고 알리고 스킬 없이 한다. 같은 이름이 여럿이면 `<folder>:<이름>`을 쓴다.
+- 아래 표에서 맞는 스킬을 쓴다. 스킬 목록에 없으면 `<folder>/.claude/skills/<이름>/SKILL.md`(루트에 둔 스킬은 `.claude/skills/<이름>/SKILL.md`)를 직접 읽고, 그것도 없으면 없다고 알리고 스킬 없이 한다. 같은 이름이 여럿이면 `<folder>:<이름>`을 쓴다.
 - 작은 수정에는 디자인 스킬을 쓰지 않는다.
 - 사용자가 지금 한 말, 이 파일에 정해 둔 것, 저장소 공통 원칙, 스킬 순서로 따른다. 부딪히는 스킬의 규칙은 쓰지 않는다.
 

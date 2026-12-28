@@ -5,7 +5,7 @@
 ## 0.10.0 — 2026-12-28
 
 ### Changed
-- **Each project folder gets its own recipe, not only its own design skill.** With several projects in one repository, every folder has its own brief, recipe, add-ons and PRD. All skills of that recipe are installed in the folder, also when another folder uses the same skill; only skills for the repository itself stay at the root. 0.9.0 split only the design skill and kept Emil's skills at the root, where they applied to folders whose recipe left them out.
+- **Each project folder gets its own recipe, not only its own design skill.** With several projects in one repository, every folder has its own brief, recipe, add-ons and PRD. All skills of that recipe are installed in the folder, also when another folder uses the same skill; only skills for the repository itself stay at the root, plus a skill that every folder's recipe has when the user prefers one copy. 0.9.0 split only the design skill and kept Emil's skills at the root, where they applied to folders whose recipe left them out.
 - `RECIPE-OUTPUT.md`: an overview table (folder, recipe, skills, installs), then one full output per folder. Before, several projects shared one output.
 - `PROJECT-BLOCK.md`: separate blocks for one project, for the root of a repository with several projects (folder and recipe table), and for each folder (recipe name, its skills and paths). The one-project block names its recipe too.
 - `sources.md` § Several projects in one repository: where skills, libraries and MCP servers go, and how two folders' skills with the same name are called.
