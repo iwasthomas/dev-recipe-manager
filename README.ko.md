@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.10.0-e5533d?style=flat" alt="버전 0.10.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.11.0-e5533d?style=flat" alt="버전 0.11.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT 라이선스" /></a>
   &nbsp;
@@ -60,7 +60,7 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 
 **디자인 생성기는 프로젝트당 하나입니다.** Hallmark로 첫 시안을 만들고, 마음에 들지 않으면 Taste Skill로 바꿔 같은 브리프로 다시 만들자고 제안합니다. 한 페이지에 둘을 같이 쓰지 않습니다.
 
-**설정은 한 번만 합니다.** 설치가 끝나면 프로젝트의 `CLAUDE.md`나 `AGENTS.md`에 어떤 일에 어떤 스킬을 쓰는지와 UX 원칙 문서의 위치를 짧게 남길지 묻습니다. 새 세션도 이 규칙을 읽으므로, 이 스킬을 부르지 않은 평소 요청에도 적용됩니다.
+**설정은 한 번만 합니다.** 설치가 끝나면 프로젝트의 `CLAUDE.md`나 `AGENTS.md`에 어떤 일에 어떤 스킬을 쓰는지와 UX 원칙·한국어 글쓰기 지침 문서의 위치를 짧게 남길지 묻습니다. 새 세션도 이 규칙을 읽으므로, 이 스킬을 부르지 않은 평소 요청에도 적용됩니다.
 
 **한 저장소에 프로젝트가 여럿이면 폴더마다 레시피를 고릅니다.** 레시피의 스킬은 그 폴더에 설치하고, 폴더의 `CLAUDE.md`에 레시피 이름과 어떤 일에 어떤 스킬을 쓰는지 남깁니다. 최상위에는 이 스킬처럼 저장소 전체에 필요한 것만 둡니다.
 
@@ -110,6 +110,7 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 | 기존 UI | 웹 화면 몇 개면 [Unslop](https://github.com/heydamir/unslop), 화면이 많거나 네이티브면 [Impeccable](https://github.com/pbakaus/impeccable) |
 | 비슷한 서비스 조사, 시안 비교, 모션·인터랙션 완성도, 극단 데이터 검증 (생성기 아님) | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) |
 | 소비자 UX 원칙, 기획부터 마지막 점검까지 적용 (흐름, 다크패턴, 문구, 그래픽, 앱인토스 전용 층) | [앱인토스 UI/UX 가이드](https://developers-apps-in-toss.toss.im/design/consumer-ux-guide) · [토스 제품 원칙](https://toss.im/tossfeed/article/tossproductprinciples), `references/consumer-ux-principles.md`에 요약 |
+| 한국어 글쓰기 지침 (긴 글을 쓸 때만 읽음) | [fluent-korean](https://github.com/snflkd/fluent-korean) (MIT), `references/fluent-korean.md`에 원문 포함 |
 | 디자인 지침만 | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
 | 디자인 참고 데이터 (선택) | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
 | 디자인 시스템, 컴포넌트, 효과 | [Astryx](https://github.com/meta/astryx) · [21st MCP](https://github.com/21st-dev/magic-mcp) · [shadcn MCP](https://ui.shadcn.com/docs/mcp)와 [Magic UI](https://magicui.design)·[React Bits](https://github.com/DavidHDev/react-bits) 레지스트리 · [Magic UI MCP](https://github.com/magicuidesign/mcp) · [Hairline](https://github.com/lucasmarkes/hairline) |
@@ -117,7 +118,7 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 | 문서 조회 | Context7 |
 | 브라우저 확인, E2E | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) · Playwright |
 
-이 저장소에는 위 도구가 하나도 들어 있지 않습니다. Dev Recipe Manager는 이름만 알려 주고, 승인을 받은 뒤 각 도구의 원래 출처에서 설치합니다. 도구별 라이선스, 훅, 데이터 수집 여부는 [`catalog/sources.md`](skills/dev-recipe-manager/catalog/sources.md)에 있습니다.
+이 저장소에는 위 도구가 하나도 들어 있지 않습니다. 참고 문서 두 개(소비자 UX 원칙, 한국어 글쓰기 지침)만 들어 있습니다. Dev Recipe Manager는 이름만 알려 주고, 승인을 받은 뒤 각 도구의 원래 출처에서 설치합니다. 도구별 라이선스, 훅, 데이터 수집 여부는 [`catalog/sources.md`](skills/dev-recipe-manager/catalog/sources.md)에 있습니다.
 
 ## 설치
 
@@ -218,7 +219,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 ## 상태
 
-버전 0.10.0입니다. 추천 단계는 대표 요청을 실제 에이전트에 보내 시험합니다(`tests/routing/`). 그렇게 실행한 것은 12개이고, 0.8.0의 `landing-effects`와 남은 레시피를 모두 덮도록 0.8.1에서 추가한 4개는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. 비용이 들지 않는 정적 검사(`node tests/static/check.mjs`)는 `main`에 푸시할 때와 PR마다 실행됩니다. 버전 일치, 모든 레시피의 색인과 테스트 케이스, 레시피 절, 스킬 문서에 적힌 파일 경로, 규모 점검 스크립트를 확인하고, 확인한 지 90일이 넘은 출처는 경고합니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
+버전 0.11.0입니다. 추천 단계는 대표 요청을 실제 에이전트에 보내 시험합니다(`tests/routing/`). 그렇게 실행한 것은 12개이고, 0.8.0의 `landing-effects`와 남은 레시피를 모두 덮도록 0.8.1에서 추가한 4개는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. 비용이 들지 않는 정적 검사(`node tests/static/check.mjs`)는 `main`에 푸시할 때와 PR마다 실행됩니다. 버전 일치, 모든 레시피의 색인과 테스트 케이스, 레시피 절, 스킬 문서에 적힌 파일 경로, 규모 점검 스크립트를 확인하고, 확인한 지 90일이 넘은 출처는 경고합니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
 ## 고지
 

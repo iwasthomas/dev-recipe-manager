@@ -37,7 +37,7 @@ If two fit, pick the one closer to the deliverable and say why in one line.
 
 ## Step 2: add-ons (at most two, or three when an outside API is involved)
 
-Not counted: anything the recipe already lists in its 스킬 모음 box or steps, and `consumer-ux-rules` (a check that installs nothing). `security-review` is never dropped for the limit. When more than the limit match, keep the rows nearest the top and name what was left out.
+Not counted: anything the recipe already lists in its 스킬 모음 box or steps, `consumer-ux-rules` and `korean-writing` (reference files that install nothing). `security-review` is never dropped for the limit. When more than the limit match, keep the rows nearest the top and name what was left out.
 
 | Trigger | Add role |
 |---|---|
@@ -48,6 +48,7 @@ Not counted: anything the recipe already lists in its 스킬 모음 box or steps
 | The design calls for pointer-reactive line figures | `motion-effect` |
 | Any UI screen or its copy, small edits included (not documents or phone widgets) | `consumer-ux-rules`: `consumer-ux-principles.md` §1 in every plan, design, build and fix prompt, §3 as the final check |
 | The brief says the product ships as an 앱인토스 (Apps in Toss) mini-app | `consumer-ux-rules` §2 as well; ask once if unclear |
+| The user works in Korean | `korean-writing`: on by default. One line in the project block; `fluent-korean.md` is read only for Korean prose of several paragraphs, not for chat replies or screen copy |
 | The UI has transitions, drawers, menus or other motion to build or review | `motion-craft` (Emil `animate`, `review-animations`); an existing app with many animations → `improve-animations` first |
 | Lists, names or counts come from users or an API (long text, empty, huge numbers) | `ui-stress-test` (Emil `break-ui`) |
 | A web app mainly used on a phone (PWA, bottom sheet, full-screen layout) | `mobile-feel` (Emil `mobile-native`) |
