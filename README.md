@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.9.0-e5533d?style=flat" alt="Version 0.9.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.10.0-e5533d?style=flat" alt="Version 0.10.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT License" /></a>
   &nbsp;
@@ -63,6 +63,8 @@ The agent never starts this skill by itself, so begin with the command. Once a p
 **One design generator per project.** Hallmark makes the first draft. If you don't like it, the agent offers to switch the project to Taste Skill and rebuild from the same brief. It never runs both on one page.
 
 **Set up once.** After the installs, the agent asks to leave a short block in the project's `CLAUDE.md` or `AGENTS.md`: which skill for which work, and where the UX principles are. New sessions read it, so everyday requests follow it without calling this skill.
+
+**Several projects in one repository.** Each folder gets its own recipe. The skills of that recipe are installed in that folder, and its `CLAUDE.md` records the recipe and when to use which skill. Only skills for the repository itself, such as this one, stay at the root.
 
 **Grow with the project.** New projects start lean. A read-only size check (`scripts/project-check.mjs`) suggests Serena, Understand Anything, Playwright or a security review once the code is big enough to need them.
 
@@ -218,7 +220,7 @@ Copy `user-preferences.example.md` to `.dev-recipe-manager/preferences.md` at yo
 
 ## Status
 
-Version 0.9.0. The recommendation step is tested with sample requests sent to a real agent (`tests/routing/`): twelve were run that way; `landing-effects` (0.8.0) and the four added in 0.8.1, which cover every remaining recipe, have so far been checked only by an agent following the skill by hand. A free static check (`node tests/static/check.mjs`) runs on every push to `main` and every pull request: matching versions, every recipe indexed and covered by a case, recipe sections, file paths in the skill's Markdown, the size-check script, and source dates older than 90 days (a warning). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
+Version 0.10.0. The recommendation step is tested with sample requests sent to a real agent (`tests/routing/`): twelve were run that way; `landing-effects` (0.8.0) and the four added in 0.8.1, which cover every remaining recipe, have so far been checked only by an agent following the skill by hand. A free static check (`node tests/static/check.mjs`) runs on every push to `main` and every pull request: matching versions, every recipe indexed and covered by a case, recipe sections, file paths in the skill's Markdown, the size-check script, and source dates older than 90 days (a warning). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
 
 ## Disclaimer
 

@@ -26,12 +26,15 @@ Cloud sessions (claude.ai/code, project threads) start from the repository. They
 
 ### Several projects in one repository
 
-Design skills trigger on the same requests, so two of them at the root compete in every folder. Place each skill by who uses it:
+Each folder has its own recipe, so each folder holds that recipe's skills. A skill at the root is offered in every folder, whatever that folder's recipe left out.
 
-| Skill | Where |
+| What | Where |
 |---|---|
-| A design skill (Hallmark, Taste Skill, Impeccable, Unslop, Frontend Design), or anything only one project uses | `<folder>/.claude/skills/<name>/` |
-| A skill several projects use the same way (Emil's skills, `grilling`, this skill) | `.claude/skills/<name>/` at the root |
+| Every skill in a folder's recipe: the design skill, Emil's skills, other add-ons | `<folder>/.claude/skills/<name>/`, with the folder's own `skills-lock.json` |
+| The same skill in two folders' recipes | A copy in each folder. Update them together, or say which version each one has |
+| Skills for the repository itself: this skill, `grilling` (it fills the brief before there is a recipe), a review or release skill the user made | `.claude/skills/<name>/` at the root |
+| A library or test tool (Playwright, Astryx, Hairline) | The folder's own `package.json` |
+| MCP servers and plugins | Per session, not per folder: set them up once for the repository or the account, and name them in the folder block of the folders whose recipe uses them |
 
 When a subfolder's skill is listed:
 
@@ -40,6 +43,8 @@ When a subfolder's skill is listed:
 | Claude Code started in that folder | At start, together with the root's skills; other folders' skills are not |
 | Claude Code started above it | After the first file in that folder is read or edited (`code.claude.com/docs/en/skills`; run on 2.1.358, 2026-12-28) |
 | Project thread | Not listed even after a file there was read, in one check on 2026-12-28 with a skill added during the session; a skill committed before the thread started was not checked |
+
+Two folders with a skill of the same name: after a file in each was read, both were listed as `<folder>:<name>`, and the plain name then failed (run on 2.1.358, 2026-12-28). Call the one with the prefix of the folder being worked on.
 
 For a folder's own skill use route 1 (files in the repository), not a plugin: a plugin installed with `--scope project` in a subfolder is off in a session started at the root, and it leaves no `SKILL.md` in the folder.
 

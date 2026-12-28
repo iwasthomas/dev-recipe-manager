@@ -34,5 +34,6 @@ The default way to start building. It runs after routing and before the recipe's
 Write headings and content in the user's language (Korean by default in `user-preferences.example.md`); translate the template headings.
 
 ## Files
+- Several projects in one repository: "project root" below means the folder being set up; each folder has its own pair.
 - Write `PRD.md` and `ROADMAP.md` at the project root, or under `docs/` if the project already keeps docs there.
 - Never overwrite existing ones; update them instead.

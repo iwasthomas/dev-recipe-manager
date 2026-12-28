@@ -1,5 +1,7 @@
 # Recipe index
 
+Several projects in one repository: go through every step below once per folder, with that folder's brief. Folders do not share a recipe or an add-on limit.
+
 ## Step 0: does this need a recipe at all?
 
 Check in order. Stop at the first match.
