@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.8.1-e5533d?style=flat" alt="Version 0.8.1" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.9.0-e5533d?style=flat" alt="Version 0.9.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT License" /></a>
   &nbsp;
@@ -186,6 +186,7 @@ Cloud sessions (claude.ai/code, `claude --cloud`) start from your repository, no
 |---|---|
 | Your PC (`~/.claude/skills`, plugins installed with `/plugin`) | No |
 | The project repo (`.claude/skills/`) | Yes |
+| A subfolder of the repo (`<folder>/.claude/skills/`) | Once a file in that folder is read; project threads did not list it in one check, so the folder's `CLAUDE.md` names the path |
 | A marketplace declared in the repo settings | No (Anthropic-hosted environments) |
 | Skills and plugins enabled on your claude.ai account | Yes, synced at session start |
 | MCP servers in the repo's `.mcp.json` | Yes in one-repo sessions, no in project threads (use a claude.ai connector) |
@@ -217,7 +218,7 @@ Copy `user-preferences.example.md` to `.dev-recipe-manager/preferences.md` at yo
 
 ## Status
 
-Version 0.8.1. The recommendation step is tested with sample requests sent to a real agent (`tests/routing/`): twelve were run that way; `landing-effects` (0.8.0) and the four added in 0.8.1, which cover every remaining recipe, have so far been checked only by an agent following the skill by hand. A free static check (`node tests/static/check.mjs`) runs on every push to `main` and every pull request: matching versions, every recipe indexed and covered by a case, recipe sections, file paths in the skill's Markdown, the size-check script, and source dates older than 90 days (a warning). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
+Version 0.9.0. The recommendation step is tested with sample requests sent to a real agent (`tests/routing/`): twelve were run that way; `landing-effects` (0.8.0) and the four added in 0.8.1, which cover every remaining recipe, have so far been checked only by an agent following the skill by hand. A free static check (`node tests/static/check.mjs`) runs on every push to `main` and every pull request: matching versions, every recipe indexed and covered by a case, recipe sections, file paths in the skill's Markdown, the size-check script, and source dates older than 90 days (a warning). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
 
 ## Disclaimer
 

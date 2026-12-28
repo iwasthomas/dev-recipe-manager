@@ -19,6 +19,7 @@ Read, do not execute, and summarise:
 - **Network calls and accounts** (API keys, telemetry, hosted endpoints).
 
 ## 4. Scope
+- Several projects in one repository: a design skill goes in the folder it was chosen for (`../catalog/sources.md` § Several projects in one repository).
 - Default to **project scope**. Global installs (`-g`, `~/.claude/skills`, `~/.agents/skills`, global npm) need a separate yes.
 - For a Claude Code plugin, project scope writes a setting, not the skill's files. Cloud sessions need the files: see "PC and cloud" in `../catalog/sources.md`.
 - Committing a third-party skill to a repository copies it: keep its licence file (and NOTICE) next to it, above all in a public repository.
@@ -31,7 +32,7 @@ Read, do not execute, and summarise:
 
 ```
 Install: <tool> from <canonical source> @ <version/SHA>
-Scope: project | global
+Scope: project (<folder>) | global
 Works in: this PC | PC and cloud
 Licence: <name>, file kept: yes | no
 Adds hooks: none | <event> → <command>

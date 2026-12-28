@@ -5,7 +5,7 @@ What stays in the project after setup, so the chosen skills and the UX principle
 ## Where
 - **File:** the agent instruction file at the repository root. `CLAUDE.md` or `.claude/CLAUDE.md` if one exists (if it imports `@AGENTS.md` or is a symlink to it, edit `AGENTS.md`; a mention in words does not load that file); else `AGENTS.md` if it exists; else `CLAUDE.md` on Claude Code and `AGENTS.md` elsewhere.
 - **Only `AGENTS.md`, and the user also works in the cloud:** project threads may not load it (not tested). Offer a `CLAUDE.md` whose only line is `@AGENTS.md`.
-- **Several projects in one repository:** one block at the root with the per-folder table. Do not repeat it in each folder.
+- **Several projects in one repository:** the root block holds what every folder shares (the UX line, shared skills). Each folder that has its own skill gets the short folder block below in its own `CLAUDE.md`. Do not repeat the root's lines there.
 - **Principles file:** `<UX>` below is a path inside the repository, written in backticks, never as an `@` import (an import loads the whole file every session).
   - This skill's folder is committed in the repository → point to its `references/consumer-ux-principles.md`.
   - Otherwise → copy that file to `docs/consumer-ux-principles.md`, adding only a first line, `<!-- dev-recipe-manager <version>에서 복사 -->`. A plugin's own folder does not work: its path changes with every version, and cloud sessions do not have it.
@@ -17,7 +17,7 @@ What stays in the project after setup, so the chosen skills and the UX principle
 - Older setups may keep the block in another of these files. Look for the marker in all of them before adding one.
 - Never change text outside the markers without showing it. If the block contradicts an existing rule, show the conflict and drop the block's line.
 - List only skills that are installed, with the exact names the host shows. A skill only the user can start goes in the last line, not in the table.
-- Drop the lines that do not apply: no UI → no UX line, no principles file; one project → no folder table. 앱인토스 → write "§1, §2".
+- Drop the lines that do not apply: no UI → no UX line, no principles file; one project → no folder table and no folder block. 앱인토스 → write "§1, §2".
 
 ## Block (translate if the user does not write Korean)
 
@@ -34,11 +34,25 @@ What stays in the project after setup, so the chosen skills and the UX principle
 |---|---|
 | <새 화면 만들기> | `<skill>` |
 
-| 폴더 | 늘 함께 볼 스킬 |
-|---|---|
-| `<folder>/` | `<skill>` |
+| 폴더 | 늘 함께 볼 공통 스킬 | 그 폴더의 디자인 스킬 |
+|---|---|---|
+| `<folder>/` | `<skill>` | `<skill>` (`<folder>/.claude/skills/<skill>/`) |
+
+- 디자인 스킬은 그 폴더의 작업에만 쓴다. 다른 폴더의 디자인 스킬을 가져다 쓰지 않는다.
 
 - 사용자만 실행할 수 있는 스킬: <언제> `/<skill>` 실행을 권한다.
 - 스킬 구성을 바꿀 때만 `dev-recipe-manager`를 부른다.
+<!-- dev-recipe-manager:end -->
+```
+
+## Folder block (only with several projects in one repository)
+
+Goes in `<folder>/CLAUDE.md`, with the same rules as above. The path matters: some hosts do not list a subfolder's skills (`../catalog/sources.md` § Several projects in one repository).
+
+```
+<!-- dev-recipe-manager:start <version> -->
+## 이 폴더의 디자인 스킬
+- <하는 일>에는 `<skill>`을 쓴다. 스킬 목록에 없으면 `<folder>/.claude/skills/<skill>/SKILL.md`를 직접 읽고 따른다.
+- 사용자가 지금 한 말, 이 파일에 정해 둔 것, 저장소 공통 원칙, 스킬 순서로 따른다. 부딪히는 스킬의 규칙은 쓰지 않는다.
 <!-- dev-recipe-manager:end -->
 ```

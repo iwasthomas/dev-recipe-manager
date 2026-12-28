@@ -40,7 +40,7 @@ Categories: **skill** (instructions) · **MCP** (tool server) · **library** (pr
 
 All five design skills trigger on "build a new UI", so installing several makes the outcome unpredictable. Rules:
 
-1. **One generator per project.** Pick from the table, install it at project scope, and name it in every design prompt.
+1. **One generator per project.** Pick from the table, install it at project scope, and name it in every design prompt. Several projects in one repository: install it in that project's folder, not at the root (`sources.md` § Several projects in one repository).
 2. **Impeccable and Unslop are for what already exists.** Pick one per project by size: Unslop for one to a few web screens; Impeccable for many screens, native iOS/Android, or a CI check. If one is already installed and fits, use it.
 3. **UI/UX Pro Max is never required.** It is a reference database; add it only when its data is needed.
 4. **Check what is installed first.** If a generator is already installed and fits, use it.

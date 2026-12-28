@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.9.0 — 2026-12-28
+
+### Changed
+- **Each project folder gets its own design skill.** With several projects in one repository, a design skill is installed in the folder it was chosen for (`<folder>/.claude/skills/`), and only skills that several projects share stay at the root. 0.8.1 told the agent to install everything at the root, where two design skills compete in every folder.
+- `sources.md` § Several projects in one repository: where each kind of skill goes, and when a subfolder's skill is listed (started in the folder, started above it, project threads), with what was run and what was not checked.
+- `PROJECT-BLOCK.md`: a short folder block for `<folder>/CLAUDE.md` that names the skill and its path, so it also works where a subfolder's skills are not listed. The root table has a column for each folder's design skill.
+
+### Added
+- Taste Skill's compact package (about 2 MB, no hook) as an option next to the full kit (about 122 MB).
+
 ## 0.8.1 — 2026-12-27
 
 ### Fixed
