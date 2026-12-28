@@ -229,4 +229,4 @@ This project is not affiliated with or endorsed by the authors of the tools it l
 
 ## License
 
-[MIT](LICENSE). It covers the files in this repository, not the tools it recommends.
+[MIT](LICENSE). It covers the files in this repository, not the tools it recommends. `references/fluent-korean.md` is © 2026 snflkd, also [MIT](skills/dev-recipe-manager/references/fluent-korean.LICENSE).

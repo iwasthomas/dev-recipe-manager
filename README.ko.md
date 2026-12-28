@@ -227,4 +227,4 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 ## 라이선스
 
-[MIT](LICENSE). 이 저장소의 파일에만 적용되며, 추천하는 도구들에는 적용되지 않습니다.
+[MIT](LICENSE). 이 저장소의 파일에만 적용되며, 추천하는 도구들에는 적용되지 않습니다. `references/fluent-korean.md`의 저작권은 snflkd(2026)에게 있고, 이 문서도 [MIT](skills/dev-recipe-manager/references/fluent-korean.LICENSE)입니다.
