@@ -41,7 +41,9 @@ When a subfolder's skill is listed:
 | Claude Code started above it | After the first file in that folder is read or edited (`code.claude.com/docs/en/skills`; run on 2.1.358, 2026-12-28) |
 | Project thread | Not listed even after a file there was read, in one check on 2026-12-28 with a skill added during the session; a skill committed before the thread started was not checked |
 
-So always write the skill's path in that folder's `CLAUDE.md` (`../templates/PROJECT-BLOCK.md` § Folder block). That file loads when the agent reads a file in the folder, in project threads too, and the agent then reads the `SKILL.md` directly. A skill read this way does not register its own hooks: run its check script by hand.
+For a folder's own skill use route 1 (files in the repository), not a plugin: a plugin installed with `--scope project` in a subfolder is off in a session started at the root, and it leaves no `SKILL.md` in the folder.
+
+Always write the skill's path in that folder's `CLAUDE.md` (`../templates/PROJECT-BLOCK.md` § Folder block). That file loads when the agent reads a file in the folder, in project threads too, and the agent then reads the `SKILL.md` directly. A skill read this way does not register its own hooks: run its check script by hand.
 
 Hooks in repository settings do not run in project threads. Updates are manual: `npx skills@latest check`, then `update -p`.
 

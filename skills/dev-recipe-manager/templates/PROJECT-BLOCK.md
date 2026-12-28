@@ -17,7 +17,7 @@ What stays in the project after setup, so the chosen skills and the UX principle
 - Older setups may keep the block in another of these files. Look for the marker in all of them before adding one.
 - Never change text outside the markers without showing it. If the block contradicts an existing rule, show the conflict and drop the block's line.
 - List only skills that are installed, with the exact names the host shows. A skill only the user can start goes in the last line, not in the table.
-- Drop the lines that do not apply: no UI → no UX line, no principles file; one project → no folder table and no folder block. 앱인토스 → write "§1, §2".
+- Drop the lines that do not apply: no UI → no UX line, no principles file; one project → no folder table, no folder block and no `<folder>/` path. 앱인토스 → write "§1, §2".
 
 ## Block (translate if the user does not write Korean)
 
@@ -27,7 +27,7 @@ What stays in the project after setup, so the chosen skills and the UX principle
 `dev-recipe-manager`를 부르지 않아도 따른다. 사용자가 지금 한 말과 이 파일의 다른 규칙이 먼저다.
 
 - 화면이나 화면 문구를 만들거나 고치거나 검토할 때는 한 줄이라도 먼저 `<UX>`의 §1을 읽고 지킨다. 끝내기 전에 이번에 바꾼 부분을 §3으로 확인한다.
-- 아래 표에서 맞는 스킬을 쓴다. 스킬 목록에 없으면 `.claude/skills/<이름>/SKILL.md`를 직접 읽고, 그것도 없으면 없다고 알리고 스킬 없이 한다.
+- 아래 표에서 맞는 스킬을 쓴다. 스킬 목록에 없으면 `.claude/skills/<이름>/SKILL.md`(폴더의 디자인 스킬은 `<folder>/.claude/skills/<이름>/SKILL.md`)를 직접 읽고, 그것도 없으면 없다고 알리고 스킬 없이 한다.
 - 작은 수정에는 디자인 스킬을 쓰지 않고 위 원칙만 지킨다.
 
 | 하는 일 | 스킬 |
