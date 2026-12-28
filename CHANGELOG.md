@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.11.0 — 2026-12-28
+
+### Added
+- **Korean writing guide, on by default for users who work in Korean.** `references/fluent-korean.md` is the coding version of [fluent-korean](https://github.com/snflkd/fluent-korean) (MIT, licence included), unchanged under a short header. Like the UX principles it installs nothing: setup leaves one line in the project block.
+- To save tokens the guide is read only when Korean prose of several paragraphs is written, once per session. Chat replies follow the short rule in the block, and screen copy follows `consumer-ux-principles.md` §1.3.
+- Role `korean-writing` in `tool-catalog.md` and `recipe-index.md`; it does not count toward the add-on limit.
+
 ## 0.10.0 — 2026-12-28
 
 ### Changed

@@ -5,10 +5,11 @@ What stays in the project after setup, so the chosen skills and the UX principle
 ## Where
 - **File:** the agent instruction file at the repository root. `CLAUDE.md` or `.claude/CLAUDE.md` if one exists (if it imports `@AGENTS.md` or is a symlink to it, edit `AGENTS.md`; a mention in words does not load that file); else `AGENTS.md` if it exists; else `CLAUDE.md` on Claude Code and `AGENTS.md` elsewhere.
 - **Only `AGENTS.md`, and the user also works in the cloud:** project threads may not load it (not tested). Offer a `CLAUDE.md` whose only line is `@AGENTS.md`.
-- **Several projects in one repository:** use the root block for several projects, which holds only what every folder shares (the UX line, which folder has which recipe). Each folder gets the folder block in its own instruction file, with its recipe's name and skills. Do not repeat the root's lines there.
+- **Several projects in one repository:** use the root block for several projects, which holds only what every folder shares (the UX line, the Korean writing line, which folder has which recipe). Each folder gets the folder block in its own instruction file, with its recipe's name and skills. Do not repeat the root's lines there.
 - **Principles file:** `<UX>` below is a path inside the repository, written in backticks, never as an `@` import (an import loads the whole file every session).
   - This skill's folder is committed in the repository → point to its `references/consumer-ux-principles.md`.
   - Otherwise → copy that file to `docs/consumer-ux-principles.md`, adding only a first line, `<!-- dev-recipe-manager <version>에서 복사 -->`. A plugin's own folder does not work: its path changes with every version, and cloud sessions do not have it.
+- **Korean writing guide:** `<KO>` follows the same two cases: `references/fluent-korean.md` in the committed skill folder, or a copy at `docs/fluent-korean.md` together with `docs/fluent-korean.LICENSE`. Never an `@` import: it is read only when long Korean prose is written.
 
 ## Rules
 - Show the filled-in block, the target file and any copied file, then write only after a yes.
@@ -18,7 +19,7 @@ What stays in the project after setup, so the chosen skills and the UX principle
 - Whatever the user decided (exceptions, sources, checks) stays outside the markers: the next refresh replaces everything between them.
 - Never change text outside the markers without showing it. If the block contradicts an existing rule, show the conflict and drop the block's line.
 - List only skills that are installed, with the exact names the host shows. A skill only the user can start goes in the last line, not in the table.
-- Drop the lines that do not apply: no UI → no UX line, no principles file. 앱인토스 → write "§1, §2".
+- Drop the lines that do not apply: no UI → no UX line, no principles file. The user does not work in Korean, or fluent-korean is already on everywhere they work → no Korean writing line, no guide file. 앱인토스 → write "§1, §2".
 
 ## Block: one project (translate if the user does not write Korean)
 
@@ -29,6 +30,7 @@ What stays in the project after setup, so the chosen skills and the UX principle
 레시피: <쉬운 이름>(`<recipe>`)
 
 - 화면이나 화면 문구를 만들거나 고치거나 검토할 때는 한 줄이라도 먼저 `<UX>`의 §1을 읽고 지킨다. 끝내기 전에 이번에 바꾼 부분을 §3으로 확인한다.
+- 여러 문단짜리 한국어 글(문서, 보고서, 안내문)을 쓰거나 크게 고칠 때만 먼저 `<KO>`를 읽고 지킨다. 한 세션에 한 번이면 되고, 같은 지침이 출력 스타일로 이미 켜져 있으면 읽지 않는다. 대화 답변과 화면 문구에는 읽지 않는다. 대화 답변은 조사와 어미를 빼지 않고 완성된 문장으로 쓴다.
 - 아래 표에서 맞는 스킬을 쓴다. 스킬 목록에 없으면 `.claude/skills/<이름>/SKILL.md`를 직접 읽고, 그것도 없으면 없다고 알리고 스킬 없이 한다.
 - 작은 수정에는 디자인 스킬을 쓰지 않고 위 원칙만 지킨다.
 
@@ -51,6 +53,7 @@ Repository-wide skills (a review skill, for example) keep the rules they already
 `dev-recipe-manager`를 부르지 않아도 따른다. 사용자가 지금 한 말과 이 파일의 다른 규칙이 먼저다.
 
 - 화면이나 화면 문구를 만들거나 고치거나 검토할 때는 한 줄이라도 먼저 `<UX>`의 §1을 읽고 지킨다. 끝내기 전에 이번에 바꾼 부분을 §3으로 확인한다.
+- 여러 문단짜리 한국어 글(문서, 보고서, 안내문)을 쓰거나 크게 고칠 때만 먼저 `<KO>`를 읽고 지킨다. 한 세션에 한 번이면 되고, 같은 지침이 출력 스타일로 이미 켜져 있으면 읽지 않는다. 대화 답변과 화면 문구에는 읽지 않는다. 대화 답변은 조사와 어미를 빼지 않고 완성된 문장으로 쓴다.
 - 폴더마다 레시피가 다르다. 작업하기 전에 그 폴더의 `<CLAUDE.md 또는 AGENTS.md>`를 읽고, 거기 적힌 스킬을 쓴다. 다른 폴더의 스킬은 가져다 쓰지 않는다. 루트의 `.claude/skills/`에 있는 저장소 공통 스킬은 어느 폴더에서나 쓴다.
 
 | 폴더 | 레시피 |

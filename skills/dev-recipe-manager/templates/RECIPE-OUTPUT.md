@@ -25,7 +25,7 @@
 | | | 이미 있음 / 설치 필요 / 계정 필요 / 먼저 확인 필요 |
 
 ## 적용 원칙
-[Any UI screen or copy: `references/consumer-ux-principles.md` §1 while planning and building, §3 before done (§2 for 앱인토스). Otherwise "없음".]
+[Any UI screen or copy: `references/consumer-ux-principles.md` §1 while planning and building, §3 before done (§2 for 앱인토스). The user works in Korean: `references/fluent-korean.md` for prose of several paragraphs. Neither: "없음".]
 
 ## 단계
 에이전트가 차례대로 실행합니다. 다른 세션에서 직접 하실 때만 문장을 복사해 쓰세요.

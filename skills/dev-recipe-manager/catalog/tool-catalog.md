@@ -26,6 +26,7 @@ Categories: **skill** (instructions) · **MCP** (tool server) · **library** (pr
 | `design-system-library` | Astryx | Project already has a UI library → keep it |
 | `component-source` | See § Component source selection | — |
 | `consumer-ux-rules` | `../references/consumer-ux-principles.md` (a reference file, nothing to install) | Document or widget → skip; §2 only for 앱인토스 |
+| `korean-writing` | `../references/fluent-korean.md` (a reference file, nothing to install) | The user does not work in Korean, or fluent-korean is already on everywhere they work (an output style covers one PC, not cloud sessions) → skip · Screen copy → `consumer-ux-rules` |
 | `motion-craft` | Emil `animate` (build) · `review-animations` (review) | Whole-codebase motion audit → `improve-animations`; nothing animates → skip |
 | `ui-stress-test` | Emil `break-ui` | No UI → skip |
 | `mobile-feel` | Emil `mobile-native` | Not a phone-facing web app → skip |

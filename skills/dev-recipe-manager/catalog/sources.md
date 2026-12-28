@@ -92,6 +92,7 @@ Several other repositories are also named `unslop` (for example `theclaymethod/u
 | Document | Source | Notes | Lvl · date |
 |---|---|---|---|
 | `references/consumer-ux-principles.md` | Apps in Toss UI/UX guide, `developers-apps-in-toss.toss.im/design/consumer-ux-guide` · Toss product principles, `toss.im/tossfeed/article/tossproductprinciples` (§1.6, read 2026-12-23) · §1.7 lists its own sources | Paraphrased, not copied; no install command exists. §2 is Apps in Toss only; each rule is tagged 필수 or 권장. SDK-specific rules (2.x vs 3.x) can change: re-read before use | R (page read in full, claims re-checked) · 2026-12-20 |
+| `references/fluent-korean.md` | `github.com/snflkd/fluent-korean` (MIT) → `plugins/fluent-korean/output-styles/fluent-korean.md`, the coding version | Copied unchanged under a short header, with its licence in `references/fluent-korean.LICENSE`. About 6 KB. Loading it in every session or for every reply is what this package avoids | R (read in full) · 2026-12-28 (commit ce8683f) |
 
 ## Code understanding
 
