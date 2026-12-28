@@ -13,16 +13,37 @@ Run `../references/install-safety.md` before any command below. Commands are sho
 
 Cloud sessions (claude.ai/code, project threads) start from the repository. They do not see skills or plugins installed on a PC, and marketplaces declared in the repository are not added there (`code.claude.com/docs/en/cloud-environments`, `/plugins/loading`, read 2026-12-25). Two routes work in both places; use one per tool, or two copies compete:
 
-1. **Files in the repository.** From the repository root: `npx skills@latest add <owner/repo#commit> --skill <name> -a claude-code --copy -y`. It writes `.claude/skills/<name>/` and `skills-lock.json`; commit both after approval. Not in a subfolder: a session started at the root may not list those skills. Run with CLI 1.12.2 on 2026-12-25. The CLI sends anonymous usage data; `DISABLE_TELEMETRY=1` stops it.
+1. **Files in the repository.** From the project's folder (the repository root when the repository holds one project): `npx skills@latest add <owner/repo#commit> --skill <name> -a claude-code --copy -y`. It writes `.claude/skills/<name>/` and `skills-lock.json`; commit both after approval. Run with CLI 1.12.2 at a root on 2026-12-25 and in a subfolder on 2026-12-28 (both files land in the folder it runs from). The CLI sends anonymous usage data; `DISABLE_TELEMETRY=1` stops it.
 2. **The claude.ai account.** The user enables or uploads the skill or plugin in claude.ai settings. An uploaded skill may only have `name`, `description`, `license`, `compatibility`, `metadata` and `allowed-tools` in its frontmatter (Claude Code skills docs); remove other keys from the uploaded copy.
 
 | Tool | Route 1 |
 |---|---|
 | Hallmark, Unslop, Emil's skills, `grilling` + `grill-me`, Frontend Design | Works. Sources as below; `anthropics/skills` for Frontend Design |
-| Taste Skill | Works, but adds about 122 MB and a Stop hook; ask before committing that much |
+| Taste Skill | Works, but adds about 122 MB and a Stop hook; ask before committing that much. Smaller: the author's compact package, `design-taste-frontend-2.6.0.zip` on the repository's v2.6.0 release page (about 2 MB, no hook; check it against `SHA256SUMS.txt`, then copy its `design-taste-frontend/` folder into `.claude/skills/`). It leaves out the full kit's templates, asset library and finish gate (read 2026-12-28) |
 | Impeccable | Not with this CLI (its paths break). Use `npx impeccable install --providers=claude --scope=project` (from its README, not run) |
 | Superpowers | The skills copy, the SessionStart hook does not. Prefer route 2 |
 | MCP servers | `claude mcp add --scope project` writes `.mcp.json`, which works in one-repository cloud sessions. Project threads do not read it: use a claude.ai connector |
+
+### Several projects in one repository
+
+Design skills trigger on the same requests, so two of them at the root compete in every folder. Place each skill by who uses it:
+
+| Skill | Where |
+|---|---|
+| A design skill (Hallmark, Taste Skill, Impeccable, Unslop, Frontend Design), or anything only one project uses | `<folder>/.claude/skills/<name>/` |
+| A skill several projects use the same way (Emil's skills, `grilling`, this skill) | `.claude/skills/<name>/` at the root |
+
+When a subfolder's skill is listed:
+
+| Session | Listed |
+|---|---|
+| Claude Code started in that folder | At start, together with the root's skills; other folders' skills are not |
+| Claude Code started above it | After the first file in that folder is read or edited (`code.claude.com/docs/en/skills`; run on 2.1.358, 2026-12-28) |
+| Project thread | Not listed even after a file there was read, in one check on 2026-12-28 with a skill added during the session; a skill committed before the thread started was not checked |
+
+For a folder's own skill use route 1 (files in the repository), not a plugin: a plugin installed with `--scope project` in a subfolder is off in a session started at the root, and it leaves no `SKILL.md` in the folder.
+
+Always write the skill's path in that folder's `CLAUDE.md` (`../templates/PROJECT-BLOCK.md` § Folder block). That file loads when the agent reads a file in the folder, in project threads too, and the agent then reads the `SKILL.md` directly. A skill read this way does not register its own hooks: run its check script by hand.
 
 Hooks in repository settings do not run in project threads. Updates are manual: `npx skills@latest check`, then `update -p`.
 
