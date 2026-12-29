@@ -39,15 +39,15 @@
 > [!IMPORTANT]
 > **0.13.0부터 이 스킬은 개발·디자인 요청에 스스로 시작하고, Claude Code 플러그인에는 훅이 들어 있습니다.** 순서는 질문 → 레시피와 스킬 선택 → 승인 → 설치 → 만들기입니다.
 >
-> > 설치만 하면 됩니다. `CLAUDE.md`나 `AGENTS.md`는 고치지 않아도 되고, 고른 스킬을 다음 세션에도 기억시키고 싶을 때만 선택해서 남깁니다. **Codex**에서는 스킬이 스스로 시작할 수 있을 뿐이고 훅은 없습니다(실행해 확인하지 않았습니다).
+> 설치만 하면 됩니다. `CLAUDE.md`나 `AGENTS.md`는 고치지 않아도 되고, 고른 스킬을 다음 세션에도 기억시키고 싶을 때만 선택해서 남깁니다. **Codex**는 `codex plugin marketplace add iwasthomas/dev-recipe-manager`와 `codex plugin add dev-recipe-manager@dev-recipe-manager`로 설치하고, **`/hooks`에서 훅을 한 번 신뢰해야** 훅이 돕니다(업데이트로 스크립트가 바뀌면 다시 신뢰합니다).
 >
 > | 무엇 | 얼마나 보장되나 |
 > |---|---|
 > | 세션을 시작할 때 이 순서를 알려 주기 (훅) | 매번 들어갑니다 |
-> | 프로젝트 파일을 처음 고치기 전에 멈추기 (훅) | 파일 편집 도구(Edit, Write, NotebookEdit)는 막힙니다. 세션마다 처음 한 번, 확인 창에서 승인해야 열립니다. 권한 확인을 건너뛰는 모드에서도 뜹니다 |
+> | 프로젝트 파일을 처음 고치기 전에 멈추기 (훅) | 파일 편집 도구와 흔한 셸 쓰기(`>`, `tee`, `sed -i`, `cp`, `npm install` 등)는 막힙니다. 세션마다 처음 한 번 승인해야 열립니다. Claude Code는 확인 창(권한 확인을 건너뛰는 모드에서도 뜹니다), Codex는 확인 창을 띄우는 훅 기능이 없어 **"승인" 한 단어로 답**해야 합니다 |
 > | 질문을 제대로 했는지 | **보장되지 않습니다.** AI의 판단입니다. 확인 창이 떴을 때 질문을 못 받았다면 거절하세요 |
 >
-> 훅이 막지 못하는 것: 터미널 명령으로 쓰는 파일, 같은 세션의 두 번째 작업. 훅이 없는 곳: 플러그인 없이 스킬 폴더만 복사한 경우, Codex, Muse. 저장소 `.claude/settings.json`의 훅은 클라우드 프로젝트 스레드에서 실행되지 않습니다. Node가 필요합니다. 답할 사람이 없는 실행(`claude -p`, 예약 작업)에서는 파일 수정이 거절되므로 `DEV_RECIPE_MANAGER_GATE=off`로 끄세요. 한 프로젝트에서만 끄려면 `.dev-recipe-manager/gate-off` 파일을 만듭니다.
+> 훅이 막지 못하는 것: 스크립트나 프로그램이 안에서 쓰는 파일(`python build.py` 등), MCP 도구로 쓰는 파일, 같은 세션의 두 번째 작업. 훅이 없는 곳: 플러그인 없이 스킬 폴더만 복사한 경우, Muse, Claude Duet. 저장소 `.claude/settings.json`의 훅은 클라우드 프로젝트 스레드에서 실행되지 않습니다. Node가 필요합니다. 답할 사람이 없는 실행(`claude -p`, `codex exec`, 예약 작업)에서는 파일 수정이 거절되므로 `DEV_RECIPE_MANAGER_GATE=off`로 끄세요. 한 프로젝트에서만 끄려면 `.dev-recipe-manager/gate-off` 파일을 만듭니다.
 
 ## 왜 만들었나
 
@@ -172,7 +172,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 <br />
 
-`skills/dev-recipe-manager/`를 프로젝트의 `.agents/skills/`나 `~/.agents/skills/`에 복사합니다. `$dev-recipe-manager`로 부를 수 있고, 개발 요청에는 스스로 시작할 수 있습니다. 훅은 없습니다.
+`skills/dev-recipe-manager/`를 프로젝트의 `.agents/skills/`나 `~/.agents/skills/`에 복사합니다. `$dev-recipe-manager`로 부를 수 있고, 개발 요청에는 스스로 시작할 수 있습니다. 폴더를 복사하는 이 방법에는 훅이 없습니다. 훅까지 쓰려면 위의 `codex plugin` 명령으로 설치하세요.
 
 </details>
 
@@ -237,7 +237,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 ## 상태
 
-버전 0.13.1입니다. 게이트 훅은 단위 테스트(`tests/hooks/`)와, Claude Code 2.1.358에 플러그인으로 설치해 가짜 모델 서버로 편집 차단·확인 요청을 확인했습니다. 실제 화면에서 확인 창을 누르는 것과 클라우드에서의 동작은 시험하지 않았습니다. 추천 단계는 대표 요청을 실제 에이전트에 보내 시험합니다(`tests/routing/`). 그렇게 실행한 것은 12개이고, 0.8.0의 `landing-effects`와 남은 레시피를 모두 덮도록 0.8.1에서 추가한 4개, 0.12.0에서 추가한 3개는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. 비용이 들지 않는 정적 검사(`node tests/static/check.mjs`)는 `main`에 푸시할 때와 PR마다 실행됩니다. 버전 일치, 모든 레시피의 색인과 테스트 케이스, 레시피 절, 스킬 문서에 적힌 파일 경로, 규모 점검 스크립트를 확인하고, 확인한 지 90일이 넘은 출처는 경고합니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
+버전 0.13.1입니다. 게이트 훅은 단위 테스트(`tests/hooks/`)와, Claude Code 2.1.358과 Codex 0.172.0에 플러그인으로 설치해 가짜 모델 서버로 편집·셸 쓰기 차단과 열리는 방식을 확인했습니다. 실제 화면에서 확인 창을 누르는 것과 클라우드에서의 동작은 시험하지 않았습니다. 추천 단계는 대표 요청을 실제 에이전트에 보내 시험합니다(`tests/routing/`). 그렇게 실행한 것은 12개이고, 0.8.0의 `landing-effects`와 남은 레시피를 모두 덮도록 0.8.1에서 추가한 4개, 0.12.0에서 추가한 3개는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. 비용이 들지 않는 정적 검사(`node tests/static/check.mjs`)는 `main`에 푸시할 때와 PR마다 실행됩니다. 버전 일치, 모든 레시피의 색인과 테스트 케이스, 레시피 절, 스킬 문서에 적힌 파일 경로, 규모 점검 스크립트를 확인하고, 확인한 지 90일이 넘은 출처는 경고합니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
 ## 고지
 

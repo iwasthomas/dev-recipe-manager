@@ -9,6 +9,12 @@ From trial runs of 0.13.0 as an installed plugin:
 - Questions continue after the first answer until no decision is open.
 - "Skip the questions" no longer skips showing the skill set and waiting for the yes.
 - A tool that loads only in a new session stops the work there, instead of building first and checking later.
+- Hooks failed on Codex (it does not take `args`). The command now runs the same way on both.
+- Questions are asked also in a read-only or non-interactive session.
+
+### Added
+- The gate works on Codex: `apply_patch` and shell writes are refused, and the user opens it by answering "승인" or "approve".
+- The gate also refuses common shell writes (redirects, `tee`, `sed -i`, `cp`/`mv`, package installs) until it is open.
 
 ## 0.13.0 — 2026-12-29
 
