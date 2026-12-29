@@ -9,6 +9,8 @@
 - **Questions first, with no cap.** Each new feature or design task is grilled until there is a shared understanding, then recipe and skills are chosen. Only typos and bugs with a known location skip it.
 - **One yes before anything is made**, then every missing skill is installed and read before the first PRD or line of code. A skill that is missing stops the work instead of being skipped quietly.
 
+- The block in `CLAUDE.md`/`AGENTS.md` is offered as optional; installing is enough.
+
 ### Added
 - **Hooks in the Claude Code plugin** (`skills/hooks/`). At session start the order above is put in context. Editing a file in the project is refused until the user answers a confirmation prompt for the session's first edit. Needs Node. Off with `DEV_RECIPE_MANAGER_GATE=off` or a `.dev-recipe-manager/gate-off` file.
 

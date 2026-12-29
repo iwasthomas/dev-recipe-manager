@@ -39,6 +39,8 @@ This installs for **all your projects** (user scope). For one project only, see 
 > [!IMPORTANT]
 > **Since 0.13.0 the skill starts by itself for development and design requests, and the Claude Code plugin has hooks.** The order is: questions → recipe and skills → your yes → installs → build.
 >
+> Installing is enough. You do not have to edit `CLAUDE.md` or `AGENTS.md`; leaving the chosen skills there is optional. On **Codex** the skill can start by itself and there are no hooks (not run there).
+>
 > | What | How far it is guaranteed |
 > |---|---|
 > | The order is put in context at session start (hook) | Every time |
