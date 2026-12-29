@@ -36,5 +36,5 @@ Rules
 - Design steps follow `../catalog/tool-catalog.md` § Design skill selection and put the skill's name in the prompt.
 - Recipes do not repeat the consumer UX line; `../SKILL.md` step 3 adds it to every plan, design, build and fix prompt when `consumer-ux-rules` applies.
 - Prompts never ask the agent to invent prices, dates, names or quotes.
-- A step whose tool is unavailable on the host keeps its prompt and runs without the tool.
+- A step whose tool is unavailable keeps its prompt. It runs without the tool only after the user agreed to that (`../SKILL.md` step 5).
 - Install commands are not repeated here; see `../catalog/sources.md`.

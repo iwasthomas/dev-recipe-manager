@@ -4,12 +4,12 @@ Use when: the request is clear and small: one file, one screen, a script, a styl
 Done when: the working result plus one line on the defaults chosen.
 
 ## Questions
-None.
+No fixed ones. `../SKILL.md` step 1 still applies: ask what is open, then get a yes.
 
 ## 스킬 모음
 - 기본: none
 - 상황별: —
-- 안 씀: everything else; grilling is skipped too
+- 안 씀: everything else
 
 ## Steps
 ### 1. Build · no tool
@@ -18,7 +18,7 @@ Prompt (ko):
 
 If it touches a UI screen or its copy: end the prompt with the consumer UX line from `../SKILL.md` step 3 (role `consumer-ux-rules`).
 
-Point: Workflow skills add questions and documents that a small task does not need. Stating the chosen defaults keeps the user in control without a question round.
+Point: Workflow skills add questions and documents that a small task does not need. Stating the chosen defaults keeps the user in control without installing anything.
 
 ### 2. Check · no tool
 Prompt (ko):

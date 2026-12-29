@@ -147,11 +147,23 @@ function checkSourceDates() {
   }
 }
 
+/**
+ * hooks.json이 읽히는지, 가리키는 스크립트가 있는지 본다.
+ */
+function checkHooks() {
+  const text = read('skills/hooks/hooks.json');
+  JSON.parse(text);
+  for (const [, target] of text.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([^"]+)/g)) {
+    if (!fs.existsSync(path.join(repoDir, 'skills', target))) errors.push(`hooks.json: 없는 파일 ${target}`);
+  }
+}
+
 checkVersions();
 checkRecipes();
 checkRelativePaths();
 checkProjectScript();
 checkSourceDates();
+checkHooks();
 
 for (const warning of warnings) console.log(`경고 ${warning}`);
 for (const error of errors) console.log(`오류 ${error}`);

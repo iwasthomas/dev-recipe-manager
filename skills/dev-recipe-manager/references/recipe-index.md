@@ -8,7 +8,7 @@ Check in order. Stop at the first match.
 
 | If the request is… | Use |
 |---|---|
-| Clear, small, one file or one obvious change (a calculator, a script, a style tweak) | `direct.md` (no tools) |
+| Clear, small, new, one file (a calculator, a script) | `direct.md` (no tools; questions and a yes still apply) |
 | A bug with a known location, or a small change to existing code | `bugfix-small.md` |
 | A failure or wrong behaviour whose cause is unknown | `debug-incident.md` |
 
@@ -31,8 +31,8 @@ Two separate guesses. **What is made** picks the recipe and its tools; **how it 
 
 | How it is used | Usually | Weight |
 |---|---|---|
-| **한 번 쓰고 끝** (one occasion, then nobody opens or edits it) | 문서·초대장 | At most 2 questions. No PRD or ROADMAP, no variants, no project block: content list → design → check |
-| **내가 계속 씀** | 앱·도구, 위젯, AI 에이전트 | At most 4 questions. PRD and ROADMAP; features in phases; each one tried with the user's real data or files |
+| **한 번 쓰고 끝** (one occasion, then nobody opens or edits it) | 문서·초대장 | Few decisions, so few questions. No PRD or ROADMAP, no variants, no project block: content list → design → check |
+| **내가 계속 씀** | 앱·도구, 위젯, AI 에이전트 | PRD and ROADMAP; features in phases; each one tried with the user's real data or files |
 | **남들도 계속 씀** | 웹사이트, anything with a login | As above, plus first-time and error screens, `security-review` when it takes in anyone's data, and who fixes and backs it up |
 
 기존 화면·코드 has no weight to guess: it follows its recipe with a short change plan.
@@ -40,7 +40,7 @@ Two separate guesses. **What is made** picks the recipe and its tools; **how it 
 - If two recipes fit, pick the one closer to the deliverable and say why in one line. "아티팩트" says where it runs, not what it is: a tool published as an artifact is 앱·도구.
 - **"Site or app"** (the user is open to either): unless a store release is required, start with a mobile-first web app in `mini-app` or `saas`. Store-published native apps are outside the curated list.
 - **Login decides App recipes:** no accounts or server-side user data → `mini-app`; accounts or data shared between users → `saas`.
-- **Last question for anything not used once**, when a place is left: "언제까지, 어느 정도로 만들까요?" In a hurry → no variants, MVP only. Default: no hurry.
+- **Also ask, for anything not used once:** "언제까지, 어느 정도로 만들까요?" In a hurry → no variants, MVP only. Default: no hurry.
 - **Nothing fits** (for example a store-published mobile app, a desktop program or a game): offer the nearest recipe, list which of its steps still apply, and say plainly that the curated list has no tool for the rest. Do not recommend tools outside the list.
 
 ## Step 2: add-ons (at most two, or three when an outside API is involved)
