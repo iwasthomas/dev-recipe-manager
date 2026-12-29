@@ -3,6 +3,9 @@ Group: Existing code
 Use when: the app exists and the request is only about how it moves: transitions, bottom sheets, drawers, drag and swipe, animations that feel slow, jumpy or excessive. One known value (a duration, an easing) uses `direct.md`; a wider visual change uses `ui-redesign.md`.
 Done when: a ranked list of motion findings, the approved ones fixed, and closing, going back, interrupting and reduced motion checked in a browser.
 
+## Questions
+None: the findings list in step 1 is what the user chooses from.
+
 ## 스킬 모음
 - 기본: Emil's skills (`improve-animations`, `animate`) · Chrome DevTools MCP
 - 상황별: Emil `review-animations` (strict review of a finished change; the user runs it) · `mobile-native` (used mainly on a phone) · Playwright (flows re-checked on every change)

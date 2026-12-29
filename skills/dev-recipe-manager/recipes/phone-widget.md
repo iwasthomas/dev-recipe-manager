@@ -3,6 +3,12 @@ Group: Widget
 Use when: a widget on the iPhone or Android home screen that shows data at a glance (weather, schedule, a counter, a goal).
 Done when: the widget builds and runs on a device or simulator in each size the brief named, its data and refresh logic are tested, and the user has checked the device checklist.
 
+## Questions
+1. iPhone인가요, 안드로이드인가요? Decides the framework in steps 2 to 5 · 모름 → ask which phone they carry
+2. 보여 줄 내용은 어디에 있나요? 앱이나 웹 서비스 → `docs-lookup` for its API, key as an approval item · 직접 입력, 모름 → typed in and kept on the phone
+3. 위젯을 담을 앱이 이미 있나요? 예 → add to it · 아니요, 모름 → a minimal host app first
+4. 눌러서 바꾸는 것이 있나요? 예 → an interaction step and its tests · 아니요, 모름 → display only
+
 ## 스킬 모음
 - 기본: Impeccable (native iOS/Android references) · Superpowers `test-driven-development`
 - 상황별: Context7 (platform widget docs, if available on the host) · UI/UX Pro Max (`--stack swiftui` or `jetpack-compose`; needs Python)

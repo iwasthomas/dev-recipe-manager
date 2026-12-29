@@ -3,6 +3,9 @@ Group: None
 Use when: the request is clear and small: one file, one screen, a script, a style tweak, a calculator.
 Done when: the working result plus one line on the defaults chosen.
 
+## Questions
+None.
+
 ## 스킬 모음
 - 기본: none
 - 상황별: —

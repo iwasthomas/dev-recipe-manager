@@ -7,6 +7,7 @@
 저장소 전체에 두는 것: [this skill and other repository-wide skills, or "없음"]
 -->
 # 추천: [recipe name in plain words] [several projects: · `<folder>/`]
+**분류:** [what is made] · [how it is used]
 [One line: why this recipe. If no tools are needed, say so and stop here with the direct prompt.]
 
 **직접 하실 일:** [approvals, accounts, commands only the user can type. "없음" if none.]
@@ -14,15 +15,19 @@
 
 ## 파악한 내용
 결과물 · 신규/기존 · 규모 · 민감 데이터 · UI 비중과 자료 · 쓰는 사람과 장소 · 플랫폼 · 배포 위치 · 앱인토스 출시 여부 · 작업하는 곳(PC만 / 클라우드·휴대폰도)
-[Fill from grilling; one line each. Several projects: this folder only.]
+[One line each, only what matters here. Several projects: this folder only.]
+**답해 주신 것:** [question → answer → what it decided]
+**이렇게 가정했어요:** [what was not asked or was "모르겠다", and the default taken. "다르면 말씀해 주세요."]
 
 ## 완료 기준
 - [the recipe's "Done when", made specific to this project] → [how to check it: test, command, screen or file]
 
 ## 스킬 모음
-| 도구 | 하는 일 | 상태 |
-|---|---|---|
-| | | 이미 있음 / 설치 필요 / 계정 필요 / 먼저 확인 필요 |
+| 도구 | 하는 일 | 고른 이유 | 상태 |
+|---|---|---|---|
+| | | [the answer or assumption that chose it] | 이미 있음 / 설치 필요 / 계정 필요 / 먼저 확인 필요 |
+
+[One tool per job, already chosen. No "~이면", "필요하면" or "대신" here, in 단계 or in 일부러 뺀 것: decide with the answers, and with the default where there is none.]
 
 ## 적용 원칙
 [Any UI screen or copy: `references/consumer-ux-principles.md` §1 while planning and building, §3 before done (§2 for 앱인토스). The user works in Korean: `references/fluent-korean.md` for prose of several paragraphs. Neither: "없음".]

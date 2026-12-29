@@ -3,6 +3,12 @@ Group: App
 Use when: accounts, persistent user data, APIs, roles, payments or multi-user workflows.
 Done when: PRD with decisions and acceptance criteria, a deployed staging build, E2E tests for core flows, a security review note.
 
+## Questions
+1. 다른 사람과 내용을 나누거나 여러 기기에서 봐야 하나요? 예 → stay · 아니요 → `mini-app.md`, no login
+2. 결제나 개인정보를 다루나요? 예 → both in the security and E2E steps · 아니요, 모름 → login data only
+3. 주로 어디서 쓰나요? 휴대폰 → Emil `mobile-native` · PC, 모름 → wide screen first
+4. 닮고 싶은 화면이 있나요? 캡처 → follow the capture · 사이트 이름 → `style-reference` · 없음, 모름 → the generator picks the direction
+
 ## 스킬 모음
 - 기본: grilling · Superpowers (`writing-plans`, `test-driven-development`) · Hallmark (landing and app screens) · Playwright · security review
 - 상황별: Emil `break-ui` (tables, names, huge counts) · `animate` + `review-animations` · `mobile-native` · `learn-taste` at the end of a design session · Context7 (several version-sensitive libraries) · UI/UX Pro Max (chart-heavy dashboard; needs Python) · Chrome DevTools MCP (performance)

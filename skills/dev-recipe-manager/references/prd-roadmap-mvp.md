@@ -3,8 +3,8 @@
 The default way to start building. It runs after routing and before the recipe's build steps.
 
 ## When it applies
-- **Applies to:** new work in the App, Website, Artifact, Widget and Agent groups.
-- **Skipped for:** `direct` and `bugfix-small`.
+- **Applies to:** new work that will keep being used (`recipe-index.md` § Step 1).
+- **Skipped for:** work used once, `direct` and `bugfix-small`. Used once: the content list in the chat is the plan; go on to design after one "이대로 만들까요?".
 - **Existing code** (`ui-redesign`, `motion-polish`, `legacy-project`, `debug-incident`): write a short change plan instead (goal, files in scope, checks). Skip the PRD.
 - **User preference** `workflow:` in the preferences file (`../SKILL.md` § User preferences):
   - `prd-roadmap-mvp` (default): run it.
