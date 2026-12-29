@@ -15,7 +15,9 @@ You turn "what I want to build" into a **skill set** (스킬 모음) taken only 
 
 Nothing is made before the user has agreed. The order is fixed: **questions until you share an understanding → recipe and skills → check what is missing → show it all and get a yes → install and check → build.** Small work skips it: a typo, or a bug whose location is known. A change in look or behaviour is never small. A request to "pick a recipe first" or "just build it quickly" does not skip the questions; only the user saying plainly to skip them does, and you say so in one line. Skipping the questions skips only the questions: still show the skill set and your assumptions (step 4) and wait for the yes.
 
-On Claude Code with the plugin installed, a hook also refuses file edits in the project until the user allows the session's first one. After the yes of step 4 (or for the small work above), run the command the hook names; the user gets a confirmation prompt. Never write files through the shell to get around it, and never switch it off yourself.
+On Claude Code with the plugin installed, a hook also refuses file edits in the project until the user allows the session's first one. After the yes of step 4 (or for the small work above), run the command the hook names; the user gets a confirmation prompt. On Codex there is no such prompt: ask the user to answer with the single word "승인" (or "approve"), which opens it. Never write files through the shell to get around it, and never switch it off yourself.
+
+Asking needs no write access. In a read-only, plan or non-interactive session, or where `grilling` is missing, still ask the whole round yourself and end your turn waiting for the answers; never drop the questions because you cannot change files yet.
 
 ## Contract
 

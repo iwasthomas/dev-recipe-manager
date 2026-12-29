@@ -153,7 +153,7 @@ function checkSourceDates() {
 function checkHooks() {
   const text = read('skills/hooks/hooks.json');
   JSON.parse(text);
-  for (const [, target] of text.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([^"]+)/g)) {
+  for (const [, target] of text.matchAll(/CLAUDE_PLUGIN_ROOT\+'\/([^']+)'/g)) {
     if (!fs.existsSync(path.join(repoDir, 'skills', target))) errors.push(`hooks.json: 없는 파일 ${target}`);
   }
 }
