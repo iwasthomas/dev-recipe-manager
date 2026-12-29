@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.13.1 — 2026-12-29
+
+### Fixed
+From trial runs of 0.13.0 as an installed plugin:
+- Questions continue after the first answer until no decision is open.
+- "Skip the questions" no longer skips showing the skill set and waiting for the yes.
+- A tool that loads only in a new session stops the work there, instead of building first and checking later.
+
 ## 0.13.0 — 2026-12-29
 
 ### Changed
