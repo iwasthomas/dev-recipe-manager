@@ -2,8 +2,11 @@
 
 ## Unreleased
 
+## 0.12.1 — 2026-12-29
+
 ### Changed
 - `SKILL.md` step 8: after each phase the agent reports whether each acceptance criterion of that phase passes and what shows it, instead of a general "verify them".
+- `mini-app` asks four questions, not five, so the list fits the limit in `SKILL.md` step 1. "Are the files large or many?" is no longer asked: the work-tool track always tries a large file in step 1a.
 
 ## 0.12.0 — 2026-12-29
 

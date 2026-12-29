@@ -8,7 +8,6 @@ Done when: a working app, a short README with run instructions, and a smoke-test
 2. 고친 결과를 어디에 저장하나요? (always ask when it opens the user's files, a work tool too) 원래 파일 자리, 또는 파일을 옮기거나 지움 → § Work tool, step 1a tries it on the host, a copy of the original kept first · 새 파일, 모름 → the original is never touched
 3. 여러 기기에서 같은 내용을 봐야 하나요? 예 → `saas.md` if that needs a login, else a place to store it · 아니요, 모름 → stays on the device
 4. 주로 어디서 쓰나요? 휴대폰 → Emil `mobile-native`, checked at phone size · PC, 모름 → wide screen first
-5. 다룰 파일이 크거나 많나요? (work tool only) 예 → a large-file test in step 1a · 아니요, 모름 → ordinary files
 
 ## 스킬 모음
 - 기본: Hallmark (app-screen scope) · Chrome DevTools MCP
@@ -67,7 +66,8 @@ Point: Separate from the browser check and motion review; checklist in `../refer
 ## Work tool (작업 도구)
 Use it when the answers name several must-have features, or the app saves over, moves or deletes the user's own files. Call the recipe "작업 도구" in the output. Same steps, with these changes:
 - **1 Scope:** list every feature, split into 1차 (MVP) and 2차, and name the real file that proves each one. This goes into the PRD and ROADMAP.
-- **1a** runs right after the PRD and before 1b and 2.
+- **1a** runs right after the PRD and before 1b and 2, and always includes a large file. Do not ask whether the files are large. Add to its prompt:
+  > 큰 파일로도 시험해 줘. 내가 준 파일 중 가장 큰 것을 쓰고, 없으면 큰 시험용 파일을 만들어서 여는 시간, 저장, 멈춤이나 오류를 확인해 줘. 파일 여러 개를 다루는 기능이면 한꺼번에 여러 개로도 해 줘. 시험한 크기와 개수를 표에 적어 줘.
 - **3 Build:** Superpowers `writing-plans` + `test-driven-development`, one feature at a time. Add to its prompt:
   > <새 파일로 저장할 때: 원본은 덮어쓰지 말고 새 파일로 저장해 줘. / 원래 자리에 저장할 때: 처음 저장하기 전에 원본 사본을 남기고, 되돌리는 방법을 넣어 줘.> 지우는 것은 휴지통으로 보내고, 휴지통을 쓸 수 없으면 지우기 전에 목록을 보여 줘. 기능 하나를 끝낼 때마다 실제 파일의 사본으로 시험하고, 결과를 보여 준 뒤 다음 기능으로 넘어가 줘.
 - **4 Check:** also a wrong file type, a damaged file, and closing halfway.
