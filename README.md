@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.13.0-e5533d?style=flat" alt="Version 0.13.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.13.1-e5533d?style=flat" alt="Version 0.13.1" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT License" /></a>
   &nbsp;
@@ -39,15 +39,15 @@ This installs for **all your projects** (user scope). For one project only, see 
 > [!IMPORTANT]
 > **Since 0.13.0 the skill starts by itself for development and design requests, and the Claude Code plugin has hooks.** The order is: questions → recipe and skills → your yes → installs → build.
 >
-> Installing is enough. You do not have to edit `CLAUDE.md` or `AGENTS.md`; leaving the chosen skills there is optional. On **Codex** the skill can start by itself and there are no hooks (not run there).
+> Installing is enough. You do not have to edit `CLAUDE.md` or `AGENTS.md`; leaving the chosen skills there is optional. On **Codex**, install with `codex plugin marketplace add iwasthomas/dev-recipe-manager` and `codex plugin add dev-recipe-manager@dev-recipe-manager`, then **trust the hooks once in `/hooks`** (again after an update changes the script).
 >
 > | What | How far it is guaranteed |
 > |---|---|
 > | The order is put in context at session start (hook) | Every time |
-> | A stop before the first edit of a project file (hook) | The file tools (Edit, Write, NotebookEdit) are refused. Once per session you have to answer a confirmation prompt, also in modes that skip permission prompts |
+> | A stop before the first edit of a project file (hook) | File edit tools and common shell writes (`>`, `tee`, `sed -i`, `cp`, `npm install` and the like) are refused until you approve, once per session. Claude Code shows a confirmation prompt, also in modes that skip permission prompts. Codex hooks cannot show one, so you **answer with the single word "승인" or "approve"** |
 > | That the questions were actually asked | **Not guaranteed.** It is the model's judgment. If the prompt appears and you were not asked anything, say no |
 >
-> Not stopped: files written by shell commands, and a second task in the same session. No hooks: a copied skill folder without the plugin, Codex, Muse. Hooks in a repository's `.claude/settings.json` do not run in cloud project threads. Needs Node. Where nobody can answer (`claude -p`, scheduled runs) edits are refused, so set `DEV_RECIPE_MANAGER_GATE=off`; for one project, create `.dev-recipe-manager/gate-off`.
+> Not stopped: files written inside a script or program (`python build.py`), files written by MCP tools, and a second task in the same session. No hooks: a copied skill folder without the plugin, Muse, Claude Duet. Hooks in a repository's `.claude/settings.json` do not run in cloud project threads. Needs Node. Where nobody can answer (`claude -p`, `codex exec`, scheduled runs) edits are refused, so set `DEV_RECIPE_MANAGER_GATE=off`; for one project, create `.dev-recipe-manager/gate-off`.
 
 ## Why
 
@@ -174,7 +174,7 @@ Copy `skills/dev-recipe-manager/` into `.claude/skills/` in your project, or int
 
 <br />
 
-Copy `skills/dev-recipe-manager/` into `.agents/skills/` in your project, or into `~/.agents/skills/`. Call it with `$dev-recipe-manager`; it can also start by itself on development requests. No hooks.
+Copy `skills/dev-recipe-manager/` into `.agents/skills/` in your project, or into `~/.agents/skills/`. Call it with `$dev-recipe-manager`; it can also start by itself on development requests. Copying the folder gives no hooks; for those, install with the `codex plugin` commands above.
 
 </details>
 
@@ -239,7 +239,7 @@ Copy `user-preferences.example.md` to `.dev-recipe-manager/preferences.md` at yo
 
 ## Status
 
-Version 0.13.0. The gate hook has unit tests (`tests/hooks/`) and was checked in Claude Code 2.1.358, installed as a plugin, against a stand-in model server (edit refused, confirmation asked). Clicking the prompt on screen and cloud behaviour are not tested. The recommendation step is tested with sample requests sent to a real agent (`tests/routing/`): twelve were run that way; `landing-effects` (0.8.0) the four added in 0.8.1, which cover every remaining recipe, and the three added in 0.12.0 have so far been checked only by an agent following the skill by hand. A free static check (`node tests/static/check.mjs`) runs on every push to `main` and every pull request: matching versions, every recipe indexed and covered by a case, recipe sections, file paths in the skill's Markdown, the size-check script, and source dates older than 90 days (a warning). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
+Version 0.13.1. The gate hook has unit tests (`tests/hooks/`) and was checked in Claude Code 2.1.358 and Codex 0.172.0, installed as a plugin, against a stand-in model server (edits and shell writes refused, and how it opens). Clicking the prompt on screen and cloud behaviour are not tested. The recommendation step is tested with sample requests sent to a real agent (`tests/routing/`): twelve were run that way; `landing-effects` (0.8.0) the four added in 0.8.1, which cover every remaining recipe, and the three added in 0.12.0 have so far been checked only by an agent following the skill by hand. A free static check (`node tests/static/check.mjs`) runs on every push to `main` and every pull request: matching versions, every recipe indexed and covered by a case, recipe sections, file paths in the skill's Markdown, the size-check script, and source dates older than 90 days (a warning). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
 
 ## Disclaimer
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// dev-recipe-manager 게이트. 세션에서 프로젝트 파일을 처음 고치기 전에, 사용자가 확인 창에서 승인해야 열린다.
-// 훅: gate.mjs session-start | pre-edit | pre-shell | post-shell (stdin으로 훅 입력 JSON)
+// dev-recipe-manager 게이트. 세션에서 프로젝트 파일을 처음 고치기 전에, 사용자가 승인해야 열린다.
+// Claude Code는 확인 창으로, Codex는 확인 창을 띄우는 훅 응답이 없어 사용자가 "승인"이라고 답해야 열린다.
+// 훅: gate.mjs session-start | user-prompt | pre-edit | pre-shell | post-shell (stdin으로 훅 입력 JSON)
 // 에이전트: gate.mjs open "<무엇을 왜 만드는지 한 줄>"  → pre-shell 훅이 사용자에게 확인을 받고, 실행되면 post-shell 훅이 연다.
 // 끄기: 환경 변수 DEV_RECIPE_MANAGER_GATE=off 또는 프로젝트의 .dev-recipe-manager/gate-off 파일.
 import fs from 'node:fs';
@@ -13,7 +14,12 @@ const openPattern = /gate\.mjs["']?\s+open\b/;
 const openCommand = `node "${self}" open "<무엇을 만들거나 고치는지 한 줄>"`;
 const stateDir = path.join(os.tmpdir(), 'dev-recipe-manager-gate');
 
-const mode = process.argv[2];
+// 훅은 `node -e "import(...)" <mode>`로 불러서 mode의 위치가 직접 실행할 때와 다르다. 셸마다 다른 변수 문법을 쓰지 않기 위해서다.
+const modes = ['open', 'session-start', 'user-prompt', 'pre-edit', 'pre-shell', 'post-shell'];
+const mode = process.argv.slice(1, 3).find((argument) => modes.includes(argument));
+// Codex만 플러그인 훅에 PLUGIN_ROOT를 준다.
+const codex = Boolean(process.env.PLUGIN_ROOT);
+const approvalPattern = /^\s*(승인(합니다|해|이야)?|approved?)\s*[.!]*\s*$/i;
 
 if (mode === 'open') {
   console.log('dev-recipe-manager 게이트 열기 요청을 실행했습니다.');
@@ -40,31 +46,74 @@ const insideProject = (file) => {
 
 const command = String(input.tool_input?.command ?? '');
 
+const howToOpen = codex
+  ? '사용자에게 이해한 내용과 쓸 스킬을 보여 주고 "승인" 한 단어로 답해 달라고 하세요. 그 답이 오면 열립니다.'
+  : `승인받았거나 오타·위치가 분명한 버그라면 먼저 실행하세요(사용자에게 확인 창이 뜹니다): ${openCommand}`;
+const closedReason = `dev-recipe-manager 게이트가 닫혀 있습니다. dev-recipe-manager 스킬을 따라 질문하세요. ${howToOpen}`;
+
+const open = () => {
+  fs.mkdirSync(stateDir, { recursive: true });
+  fs.writeFileSync(marker, `${new Date().toISOString()}\n`);
+};
+
+/** 고치려는 파일 목록. Codex의 apply_patch는 패치 본문에 파일 이름이 있다. */
+const editedFiles = () => {
+  const file = input.tool_input?.file_path ?? input.tool_input?.notebook_path;
+  if (file) return [file];
+  return [...command.matchAll(/^\*\*\* (?:(?:Add|Update|Delete) File|Move to): (.+?)\s*$/gm)].map((match) => match[1]);
+};
+
+/**
+ * 셸 명령이 프로젝트에 파일을 쓰는 흔한 모양인지 본다. 막을 수 있는 것만 막는 것이라,
+ * 스크립트나 프로그램이 안에서 쓰는 파일은 알 수 없다.
+ */
+const writesProject = (line) => {
+  const quoted = [];
+  const bare = line.replace(/"(?:\\.|[^"\\])*"|'[^']*'/g, (text) => `\u0000${quoted.push(text.slice(1, -1)) - 1}\u0000`);
+  const restore = (word) => word.replace(/\u0000(\d+)\u0000/g, (_, index) => quoted[Number(index)]);
+  const isTarget = (word) => {
+    const target = restore(word);
+    return !/^(&|\/dev\/|\$|%|NUL$)/i.test(target) && insideProject(target);
+  };
+  for (const [, target] of bare.matchAll(/(?<![-=<>])>>?(?!&)\s*([^\s;&|<>()]+)/g)) {
+    if (isTarget(target)) return true;
+  }
+  if (/(^|[;&|(]\s*)(tee|sed\s+(-\S+\s+)*(-i|--in-place)|perl\s+-\w*i|git\s+apply|patch|Set-Content|Add-Content|Out-File|New-Item)\b/im.test(bare)) return true;
+  if (/(^|[;&|(]\s*)(npm|pnpm|yarn|bun)\s+(create|init|install|add|i)\b/m.test(bare)) return true;
+  for (const [, verb, rest] of bare.matchAll(/(?:^|[;&|(]\s*)(cp|mv|touch)\s+([^;&|<>)\n]+)/gm)) {
+    const paths = rest.trim().split(/\s+/).filter((word) => !word.startsWith('-'));
+    if ((verb === 'touch' ? paths : paths.slice(-1)).some(isTarget)) return true;
+  }
+  return false;
+};
+
 if (mode === 'session-start') {
   respond('SessionStart', {
     additionalContext: [
       'dev-recipe-manager가 설치돼 있습니다. 개발·디자인 작업(새 기능, 모양이나 동작 바꾸기)은 파일을 만들거나 고치기 전에 반드시 dev-recipe-manager 스킬을 먼저 따릅니다.',
       '순서: 이해가 맞을 때까지 질문 → 레시피와 스킬 정하기 → 필요한 스킬이 있는지 확인 → 이해한 내용·쓸 스킬·설치할 것을 보여 주고 승인 → 설치하고 읽히는지 확인 → 만들기.',
       '질문 없이 바로 해도 되는 것은 오타와 위치가 분명한 버그뿐입니다.',
-      `이 세션에서 프로젝트 파일을 처음 고치기 전에 다음 명령을 실행합니다. 사용자에게 확인 창이 뜹니다: ${openCommand}`,
-    ].join('\n'),
+      codex
+        ? '파일 수정이나 쓰기 권한이 없어도 질문은 할 수 있습니다. 질문을 모두 하고 답을 기다립니다.'
+        : '',
+      `이 세션에서 프로젝트 파일을 처음 고치기 전에 열어야 합니다. ${howToOpen}`,
+    ].filter(Boolean).join('\n'),
   });
+} else if (mode === 'user-prompt') {
+  if (codex && approvalPattern.test(String(input.prompt ?? ''))) open();
 } else if (mode === 'pre-edit') {
-  const file = input.tool_input?.file_path ?? input.tool_input?.notebook_path;
-  if (file && insideProject(file) && !fs.existsSync(marker)) {
-    respond('PreToolUse', {
-      permissionDecision: 'deny',
-      permissionDecisionReason:
-        'dev-recipe-manager 게이트가 닫혀 있습니다. dev-recipe-manager 스킬을 따라 질문하고, 이해한 내용과 쓸 스킬을 사용자에게 승인받으세요. ' +
-        `승인받았거나 오타·위치가 분명한 버그라면 먼저 실행하세요: ${openCommand}`,
-    });
+  if (!fs.existsSync(marker) && editedFiles().some(insideProject)) {
+    respond('PreToolUse', { permissionDecision: 'deny', permissionDecisionReason: closedReason });
   }
-} else if (mode === 'pre-shell' && openPattern.test(command)) {
-  respond('PreToolUse', {
-    permissionDecision: 'ask',
-    permissionDecisionReason: `dev-recipe-manager: 이 세션에서 파일 수정을 시작할까요? ${command.split(openPattern)[1]?.trim() ?? ''}`,
-  });
-} else if (mode === 'post-shell' && openPattern.test(command)) {
-  fs.mkdirSync(stateDir, { recursive: true });
-  fs.writeFileSync(marker, `${new Date().toISOString()}\n`);
+} else if (mode === 'pre-shell') {
+  if (openPattern.test(command)) {
+    // Codex는 ask를 지원하지 않는다. 에이전트가 스스로 열지 못하게 거절한다.
+    respond('PreToolUse', codex
+      ? { permissionDecision: 'deny', permissionDecisionReason: closedReason }
+      : { permissionDecision: 'ask', permissionDecisionReason: `dev-recipe-manager: 이 세션에서 파일 수정을 시작할까요? ${command.split(openPattern)[1]?.trim() ?? ''}` });
+  } else if (!fs.existsSync(marker) && writesProject(command)) {
+    respond('PreToolUse', { permissionDecision: 'deny', permissionDecisionReason: closedReason });
+  }
+} else if (mode === 'post-shell' && !codex && openPattern.test(command)) {
+  open();
 }

@@ -9,7 +9,7 @@ Check in order. Stop at the first match.
 | If the request is… | Use |
 |---|---|
 | Clear, small, new, one file (a calculator, a script) | `direct.md` (no tools; questions and a yes still apply) |
-| A bug with a known location, or a small change to existing code | `bugfix-small.md` |
+| A bug or typo with a known location, or a small fix that adds no new behaviour or screen (a new feature is never this, however small: go to Step 1) | `bugfix-small.md` |
 | A failure or wrong behaviour whose cause is unknown | `debug-incident.md` |
 
 ## Step 1: what is made, and how it is used

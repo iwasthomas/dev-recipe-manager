@@ -15,9 +15,10 @@ function setup() {
   fs.mkdirSync(project);
   const env = { ...process.env, TMPDIR: root, TEMP: root, TMP: root, CLAUDE_PROJECT_DIR: project };
   delete env.DEV_RECIPE_MANAGER_GATE;
-  const run = (mode, toolInput, { session = 's1', extraEnv = {} } = {}) => {
+  delete env.PLUGIN_ROOT;
+  const run = (mode, toolInput, { session = 's1', extraEnv = {}, prompt } = {}) => {
     const result = spawnSync(process.execPath, [gate, mode], {
-      input: JSON.stringify({ session_id: session, cwd: project, tool_input: toolInput }),
+      input: JSON.stringify({ session_id: session, cwd: project, tool_input: toolInput, prompt }),
       env: { ...env, ...extraEnv },
       encoding: 'utf8',
     });
@@ -65,4 +66,44 @@ test('환경 변수나 gate-off 파일로 끈다', () => {
   fs.writeFileSync(path.join(project, '.dev-recipe-manager', 'gate-off'), '');
   assert.equal(run('pre-edit', file), null);
   assert.equal(run('session-start'), null);
+});
+
+test('셸로 프로젝트에 쓰는 흔한 명령은 열기 전에 막는다', () => {
+  const { run } = setup();
+  for (const command of [
+    'echo hi > app.js', "cat <<'EOF' >> src/a.ts\nx\nEOF", 'printf x | tee a.txt', "sed -i 's/a/b/' app.js",
+    'echo hi > "my file.txt"', 'cp /tmp/a.js app.js', 'touch new.js', 'git apply fix.patch', 'npm install react',
+    'Set-Content -Path a.txt -Value hi',
+  ]) {
+    assert.equal(run('pre-shell', { command })?.permissionDecision, 'deny', command);
+  }
+});
+
+test('읽기와 프로젝트 밖 쓰기는 막지 않는다', () => {
+  const { run } = setup();
+  for (const command of [
+    'npm test', 'git status 2>&1', 'ls > /dev/null', 'grep "a > b" app.js', "node -e 'const f = (x) => x'",
+    'cat app.js > /tmp/copy.js', 'cp app.js /tmp/backup.js', 'git log --oneline',
+  ]) {
+    assert.equal(run('pre-shell', { command }), null, command);
+  }
+});
+
+test('Codex: apply_patch를 막고, 사용자가 "승인"이라고 답해야 열린다', () => {
+  const { run } = setup();
+  const codex = { extraEnv: { PLUGIN_ROOT: '/plugin' } };
+  const patch = { command: '*** Begin Patch\n*** Add File: hello.txt\n+hi\n*** End Patch' };
+  assert.equal(run('pre-edit', patch, codex).permissionDecision, 'deny');
+  assert.equal(run('pre-shell', { command: openCommand }, codex).permissionDecision, 'deny');
+  run('post-shell', { command: openCommand }, codex);
+  run('user-prompt', undefined, { ...codex, prompt: '승인하지 마' });
+  assert.equal(run('pre-edit', patch, codex).permissionDecision, 'deny');
+  run('user-prompt', undefined, { ...codex, prompt: '승인' });
+  assert.equal(run('pre-edit', patch, codex), null);
+});
+
+test('Claude Code에서는 "승인" 답만으로 열지 않는다', () => {
+  const { project, run } = setup();
+  run('user-prompt', undefined, { prompt: '승인' });
+  assert.equal(run('pre-edit', { file_path: path.join(project, 'app.js') }).permissionDecision, 'deny');
 });
