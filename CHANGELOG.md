@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- `SKILL.md` step 8: after each phase the agent reports whether each acceptance criterion of that phase passes and what shows it, instead of a general "verify them".
+
 ## 0.12.0 — 2026-12-29
 
 ### Changed
