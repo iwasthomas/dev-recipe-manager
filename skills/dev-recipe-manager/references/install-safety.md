@@ -8,6 +8,8 @@ Run this before asking the user to approve any install or connection. Show the r
 
 ## 2. Pin
 - Prefer a released version, a plugin version, or a commit SHA over "latest".
+- A commit used to install is the full 40-character SHA (`git ls-remote <url>` or the commit page). Never pass a shortened one; if the full one cannot be found, say the install will not be pinned and get a yes for that.
+- What was approved is what gets installed. When that version, source or scope fails, or a check after installing fails, stop and ask; never switch to `@latest`, another source or a wider scope on your own.
 - Record what was installed and from where in the project (README or a setup note) so it can be removed.
 
 ## 3. Read before running

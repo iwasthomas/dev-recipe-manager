@@ -1,6 +1,6 @@
 # Recipe: Small bug fix or change
 Group: Existing code
-Use when: existing code, the location or cause is roughly known, the change is small.
+Use when: existing code, something is wrong, the location or cause is roughly known, the fix is small. Not for a new feature or a change of look.
 Done when: a failing test that now passes, the fix, and the regression run.
 
 ## Questions
