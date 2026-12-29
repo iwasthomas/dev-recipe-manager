@@ -3,9 +3,15 @@ Group: Website
 Use when: several pages with navigation and a shared layout (company, portfolio, docs-style site).
 Done when: deployed site, a locked design system file, checked key journeys.
 
+## Questions
+1. 사진이나 그림이 화면의 중심인가요? 예 → Taste Skill · 아니요, 모름 → Hallmark
+2. 방문자가 입력하는 것이 있나요 (문의, 신청)? 예 → a place to store it and `security-review` · 아니요, 모름 → none
+3. 앞으로 내용을 자주 바꾸나요? 예 → content in its own files, apart from the layout · 아니요, 모름 → in the pages
+4. 닮고 싶은 화면이 있나요? 캡처 → follow the capture · 사이트 이름 → `style-reference` · 없음, 모름 → the generator picks the direction
+
 ## 스킬 모음
 - 기본: Hallmark (with `design.md` lock) · Chrome DevTools MCP
-- 상황별: Emil `animate` + `review-animations` (menus, drawers, page transitions) · `break-ui` (long titles, empty lists) · Playwright (maintained by a team) · Astryx (wants ready React components; changes the stack) · shadcn MCP with `@magicui` / `@react-bits` (a missing animated component or effect; shadcn/ui projects) · Taste Skill instead of Hallmark (portfolio or image-led site)
+- 상황별: Emil `animate` + `review-animations` (menus, drawers, page transitions) · `break-ui` (long titles, empty lists) · Playwright (maintained by a team) · Astryx (wants ready React components; changes the stack) · shadcn MCP with `@magicui` / `@react-bits` (a missing animated component or effect; shadcn/ui projects) · awesome-design-md, one document (the user names a site whose look they want and gives no capture; `../catalog/tool-catalog.md` § Style reference selection) · Taste Skill instead of Hallmark (portfolio or image-led site)
 - 상황별 규칙: `references/consumer-ux-principles.md` §1 and §3
 - 안 씀: auth/backend unless a feature needs it, a second design generator, Serena
 

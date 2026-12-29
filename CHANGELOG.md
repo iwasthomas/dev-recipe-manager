@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.12.0 — 2026-12-29
+
+### Changed
+- **Recipes are picked by two things: what is made and how it is used.** What is made (document, website, app, widget, existing code, agent) picks the tools; how it is used (once, by me, by others too) sets the weight. Work used once gets at most two questions and no PRD or ROADMAP; other work at most four questions.
+- **Each recipe has its own fork questions** (`## Questions`), only ones whose answers lead to a different tool or step. What was not asked is shown as an assumption, and the final recommendation names one tool per job with the reason, never "A, or B if…".
+- **`mini-app` has a work-tool track** for apps with several features or that change the user's own files: features in phases, unknowns tried before design (`feasibility-check`), originals kept, each feature tried with real files.
+
+### Added
+- **Style reference documents.** When the user names a site whose look they want and gives no screen capture, one document from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT) can be recommended. The design generator still does the design; the document never replaces the project's `DESIGN.md`. New role `style-reference` and § Style reference selection in `tool-catalog.md`, one line in `website`, `landing-page`, `ui-redesign`, `document-artifact` and `mini-app`, and a ready prompt that sorts the document into borrow, change and leave.
+- Routing cases `invitation-named-site` (the document is recommended), `pdf-editor-artifact` (no site named, so it is not) and `work-tool-files` (the work-tool track).
+
 ## 0.11.0 — 2026-12-28
 
 ### Added

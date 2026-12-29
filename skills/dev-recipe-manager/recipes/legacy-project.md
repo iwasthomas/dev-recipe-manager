@@ -3,6 +3,9 @@ Group: Existing code
 Use when: planned change in an unfamiliar or established codebase. Failures with unknown cause use `debug-incident.md`.
 Done when: a short map of the affected area, a bounded change plan, the change, and passing targeted + regression tests.
 
+## Questions
+None: read the code instead of asking.
+
 ## 스킬 모음
 - 기본: Superpowers (`writing-plans`, `test-driven-development`)
 - 상황별: Serena (project-check recommends it, or many references to trace) · Understand Anything (large or unfamiliar repo; scope it)

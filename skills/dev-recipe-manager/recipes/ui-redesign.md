@@ -3,9 +3,15 @@ Group: Existing code
 Use when: the product exists and the goal is better visuals, usability, consistency or accessibility without changing what it does.
 Done when: before/after screenshots, a ranked findings list, changes limited to presentation, regression checks passing.
 
+## Questions
+1. 분위기까지 바꾸나요, 쓰기 불편한 점만 고치나요? 분위기 → step 1b (variants) first · 불편한 점, 모름 → review first, the look stays
+2. 닮고 싶은 화면이 있나요? (only when the look changes) 캡처 → follow the capture · 사이트 이름 → `style-reference` · 없음, 모름 → step 1b finds one
+
+Count the screens yourself: one to a few web screens → Unslop · more, or native → Impeccable. Ask only when there is no project to look at.
+
 ## 스킬 모음
 - 기본: Impeccable (웹 화면 몇 개면 대신 Unslop) · Chrome DevTools MCP · Playwright
-- 상황별: Emil `ui-research` + `prototype` (the look itself is open) · `npx impeccable detect` in CI (keep the result) · Hallmark only if the user names it (`/hallmark redesign`) · Emil `improve-animations` (many animations; plans only) · `break-ui` (data-driven screens) · `mobile-native` (phone use)
+- 상황별: Emil `ui-research` + `prototype` (the look itself is open) · `npx impeccable detect` in CI (keep the result) · Hallmark only if the user names it (`/hallmark redesign`) · Emil `improve-animations` (many animations; plans only) · `break-ui` (data-driven screens) · `mobile-native` (phone use) · awesome-design-md, one document (the user names a site whose look they want and gives no capture; `../catalog/tool-catalog.md` § Style reference selection)
 - 상황별 규칙: `references/consumer-ux-principles.md` §1 and §3 as the audit checklist (§2 if 앱인토스)
 - 안 씀: a new design system, Taste Skill, UI/UX Pro Max unless a systematic style reset is wanted
 

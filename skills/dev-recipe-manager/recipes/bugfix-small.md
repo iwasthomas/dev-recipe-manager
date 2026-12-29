@@ -3,6 +3,9 @@ Group: Existing code
 Use when: existing code, the location or cause is roughly known, the change is small.
 Done when: a failing test that now passes, the fix, and the regression run.
 
+## Questions
+None.
+
 ## 스킬 모음
 - 기본: none
 - 상황별: Superpowers `test-driven-development` (already installed)

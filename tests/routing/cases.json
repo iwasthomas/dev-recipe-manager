@@ -125,5 +125,27 @@
     "roles": ["design-generator", "docs-lookup"],
     "notRoles": ["browser-check", "consumer-ux-rules"],
     "appsInToss": false
+  },
+  {
+    "id": "invitation-named-site",
+    "request": "모바일 청첩장을 만들껀데 조금 세련된느낌의 spotify의 느낌으로 하고싶어",
+    "recipe": ["document-artifact", "landing-page"],
+    "roles": ["design-generator", "style-reference"],
+    "appsInToss": false
+  },
+  {
+    "id": "pdf-editor-artifact",
+    "request": "PDF를 편집하는 프로그램을 아티팩트로 만들껀데 UI는 깔끔했으면 좋겠어 실사용예시랑 레퍼런스 삼을만한 사이트 있을까?",
+    "recipe": ["mini-app"],
+    "roles": ["design-generator", "consumer-ux-rules", "product-research"],
+    "notRoles": ["style-reference"],
+    "appsInToss": false
+  },
+  {
+    "id": "work-tool-files",
+    "request": "내 PC 폴더의 PDF를 바로 열어 합치기, 순서 바꾸기, 서명, 글자 넣기, 압축까지 하고 그 자리에 저장하는 도구를 만들어줘.",
+    "recipe": ["mini-app"],
+    "roles": ["design-generator", "feasibility-check", "planning-execution", "consumer-ux-rules"],
+    "appsInToss": false
   }
 ]

@@ -3,19 +3,26 @@ Group: Artifact
 Use when: leaflet, invitation, brochure, report, slides, microsite or interactive document, especially when one content needs both a print PDF and a mobile web version.
 Done when: the print-ready PDF and/or web version, checked against the printer's or platform's spec.
 
+## Questions
+1. 사진이나 그림이 화면의 중심인가요? 예 → Taste Skill · 아니요, 모름 → Hallmark
+2. 닮고 싶은 화면이 있나요? 캡처 → follow the capture · 사이트 이름 → `style-reference` · 없음, 모름 → the generator picks the direction
+
+Assume without asking: print only if the request says so · older readers too (large type, high contrast) · nothing for readers to fill in. Something to fill in (attendance, a guestbook) needs a place to store it and `security-review`.
+
 ## 스킬 모음
 - 기본: Hallmark (or Taste Skill for image-led print) · Chrome DevTools MCP
-- 상황별: Playwright (PDF regenerated automatically) · Frontend Design (host cannot run Node)
-- 안 씀: app infrastructure, accounts, E2E suites, Serena, Understand Anything
+- 상황별: awesome-design-md, one document (the user names a site whose look they want and gives no capture; `../catalog/tool-catalog.md` § Style reference selection) · Playwright (PDF regenerated automatically) · Frontend Design (host cannot run Node)
+- 안 씀: PRD and ROADMAP, app infrastructure, accounts, E2E suites, Serena, Understand Anything
 
 ## Steps
 ### 1. Spec · no tool
 Prompt (ko):
-> 만들기 전에 정리해 줘: 받는 사람, 인쇄 여부와 판형(mm), 도련(보통 3mm), 인쇄소가 요구하는 PDF 규격, 웹 버전의 공개 범위, 들어갈 문구와 사진 목록. 모르는 것은 질문으로 남겨 줘.
+> 만들기 전에 대화에 짧게 정리해 줘: 받는 사람, 들어갈 문구와 사진 목록, 웹이면 공개 범위, 인쇄하면 판형(mm)·도련(보통 3mm)·인쇄소가 요구하는 PDF 규격. 모르는 것은 자리만 표시해 줘. 문서 파일은 만들지 마.
 
 Point: Print specs decide the layout grid; asking the printer first avoids a re-layout.
 
 ### 2. One source · no tool
+Skip when: only a print version or only a screen version → build it in step 3.
 Prompt (ko):
 > 하나의 HTML/CSS로 만들고, 인쇄용은 @page와 print 스타일로 판형·도련·여백을 잡고, 화면용은 모바일 우선으로 반응형으로 만들어 줘. 문구는 한 곳에만 두어 두 버전이 어긋나지 않게 해 줘.
 

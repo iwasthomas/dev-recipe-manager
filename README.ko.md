@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.11.0-e5533d?style=flat" alt="버전 0.11.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.12.0-e5533d?style=flat" alt="버전 0.12.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT 라이선스" /></a>
   &nbsp;
@@ -52,7 +52,9 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 
 ## 동작 방식
 
-**질문은 한 번에 끝냅니다.** [grill-me](https://github.com/mattpocock/skills)로 짧은 브리프를 채웁니다. 무엇을 만드는지, 신규인지 기존 코드인지, 민감 데이터, UI 비중, 쓰는 사람과 장소, 플랫폼을 묻습니다. 이후 단계는 같은 질문을 다시 하지 않습니다.
+**두 가지를 짐작해 한 번만 확인합니다.** 무엇을 만드는지(문서·초대장, 웹사이트, 앱·도구, 위젯, 기존 화면·코드, AI 에이전트)는 도구를 정하고, 어떻게 쓰는지(한 번 쓰고 끝, 내가 계속 씀, 남들도 계속 씀)는 단계의 무게를 정합니다. 한 번 쓰고 끝나는 것은 PRD 없이 바로 만듭니다.
+
+**답에 따라 결과가 달라지는 것만 묻습니다.** [grill-me](https://github.com/mattpocock/skills)로 레시피마다 정해 둔 갈림길 질문을 합니다. 한 번 쓰는 것은 최대 2개, 나머지는 최대 4개입니다. 묻지 않은 것은 가정으로 보여 주고, 최종 추천에는 도구를 하나로 정해 이유와 함께 적습니다.
 
 **목록 안에서만 고릅니다.** 목록에 없는 도구가 필요한 일이면 아무거나 추천하지 않고 목록에 없다고 말합니다. 도구 0개도 정답입니다. 부가세 계산기는 PRD도 플러그인도 없이 바로 만듭니다.
 
@@ -88,7 +90,7 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 
 | 묶음 | 레시피 | 용도 |
 |---|---|---|
-| 앱 | `mini-app` | 화면 몇 개나 저장 기능이 있는 작은 도구 |
+| 앱 | `mini-app` | 화면 몇 개나 저장 기능이 있는 작은 앱, 기능이 많거나 내 파일을 바꾸는 작업 도구 |
 | 앱 | `saas` | 계정, 사용자 데이터, 결제, 여러 사용자 |
 | 웹사이트 | `landing-page` | 버튼 하나로 이끄는 한 페이지 |
 | 웹사이트 | `website` | 공통 레이아웃을 쓰는 여러 페이지 |
@@ -113,6 +115,7 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 | 한국어 글쓰기 지침 (긴 글을 쓸 때만 읽음) | [fluent-korean](https://github.com/snflkd/fluent-korean) (MIT), `references/fluent-korean.md`에 원문 포함 |
 | 디자인 지침만 | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
 | 디자인 참고 데이터 (선택) | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
+| 스타일 참고 문서, 하나만 (특정 사이트를 말했는데 캡처가 없을 때) | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT) |
 | 디자인 시스템, 컴포넌트, 효과 | [Astryx](https://github.com/meta/astryx) · [21st MCP](https://github.com/21st-dev/magic-mcp) · [shadcn MCP](https://ui.shadcn.com/docs/mcp)와 [Magic UI](https://magicui.design)·[React Bits](https://github.com/DavidHDev/react-bits) 레지스트리 · [Magic UI MCP](https://github.com/magicuidesign/mcp) · [Hairline](https://github.com/lucasmarkes/hairline) |
 | 코드 탐색, 구조 지도 | [Serena](https://github.com/oraios/serena) · [Understand Anything](https://github.com/KnowifyLab/Understand-Anything) |
 | 문서 조회 | Context7 |
@@ -219,7 +222,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 ## 상태
 
-버전 0.11.0입니다. 추천 단계는 대표 요청을 실제 에이전트에 보내 시험합니다(`tests/routing/`). 그렇게 실행한 것은 12개이고, 0.8.0의 `landing-effects`와 남은 레시피를 모두 덮도록 0.8.1에서 추가한 4개는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. 비용이 들지 않는 정적 검사(`node tests/static/check.mjs`)는 `main`에 푸시할 때와 PR마다 실행됩니다. 버전 일치, 모든 레시피의 색인과 테스트 케이스, 레시피 절, 스킬 문서에 적힌 파일 경로, 규모 점검 스크립트를 확인하고, 확인한 지 90일이 넘은 출처는 경고합니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
+버전 0.12.0입니다. 추천 단계는 대표 요청을 실제 에이전트에 보내 시험합니다(`tests/routing/`). 그렇게 실행한 것은 12개이고, 0.8.0의 `landing-effects`와 남은 레시피를 모두 덮도록 0.8.1에서 추가한 4개, 0.12.0에서 추가한 3개는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. 비용이 들지 않는 정적 검사(`node tests/static/check.mjs`)는 `main`에 푸시할 때와 PR마다 실행됩니다. 버전 일치, 모든 레시피의 색인과 테스트 케이스, 레시피 절, 스킬 문서에 적힌 파일 경로, 규모 점검 스크립트를 확인하고, 확인한 지 90일이 넘은 출처는 경고합니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
 ## 고지
 

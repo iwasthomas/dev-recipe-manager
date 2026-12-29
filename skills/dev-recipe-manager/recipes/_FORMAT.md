@@ -8,6 +8,9 @@ Group: <App | Website | Artifact | Widget | Existing code | Agent | None>
 Use when: <one line>
 Done when: <the deliverable the user ends with>
 
+## Questions
+<fork questions in order of effect, each with "answer → tool or step" and a default; or "None">
+
 ## 스킬 모음
 - 기본: <tools used on every run of this recipe>
 - 상황별: <tool (condition)>
@@ -27,6 +30,7 @@ Use instead when: <condition> → <tool from the curated list>
 
 Rules
 - Every tool named here must be in `../catalog/tool-catalog.md`.
+- A question belongs in `## Questions` only if its answers lead to different tools or steps, and only in words that fit every deliverable of the recipe.
 - Step 1 takes over the recipe brief from grilling. It never asks again what the brief settled.
 - One default tool per step. Alternatives only with a condition.
 - Design steps follow `../catalog/tool-catalog.md` § Design skill selection and put the skill's name in the prompt.

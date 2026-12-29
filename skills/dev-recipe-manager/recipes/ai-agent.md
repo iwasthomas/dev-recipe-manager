@@ -3,6 +3,10 @@ Group: Agent
 Use when: chatbot, tool-using agent, several agents working together, scheduled automation.
 Done when: a design with roles, handoffs and approval points; one end-to-end slice working; failure tests; a cost and logging plan.
 
+## Questions
+1. 사람 확인 없이 해도 되는 일이 있나요 (보내기, 지우기, 결제)? 예 → each one in the failure tests and the approval list · 아니요, 모름 → it drafts, a person sends
+2. 정해진 시간에 혼자 돌아야 하나요? 예 → step 6 with a cost cap · 아니요, 모름 → runs when called, step 6 skipped
+
 ## 스킬 모음
 - 기본: grilling (risk questions) · Superpowers `test-driven-development` · security review
 - 상황별: Context7 (SDKs with version-sensitive APIs) · Superpowers `writing-plans` (several agents)

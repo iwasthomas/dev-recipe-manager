@@ -12,28 +12,36 @@ Check in order. Stop at the first match.
 | A bug with a known location, or a small change to existing code | `bugfix-small.md` |
 | A failure or wrong behaviour whose cause is unknown | `debug-incident.md` |
 
-## Step 1: pick by deliverable
+## Step 1: what is made, and how it is used
 
-| Group | Brief says… | Recipe |
+Two separate guesses. **What is made** picks the recipe and its tools; **how it is used** sets how heavy the steps are. The words are the ones to use with the user.
+
+| What is made | Brief says… | Recipe |
 |---|---|---|
-| App | Small personal or team tool, several screens or saved data | `mini-app.md` |
-| App | Accounts, user data, APIs, payments, several users | `saas.md` |
-| Website | One page for one product, event or shop | `landing-page.md` |
-| Website | Several pages with navigation and a shared layout | `website.md` |
-| Artifact | PDF, print, slides, invitation, microsite, interactive document | `document-artifact.md` |
-| Widget | A widget on the phone's home screen (iOS or Android) | `phone-widget.md` |
-| Existing code | Better look or usability, same behaviour | `ui-redesign.md` |
-| Existing code | Only the motion: transitions, bottom sheets, gestures, animations that feel wrong | `motion-polish.md` |
-| Existing code | Understand, extend or refactor an unfamiliar codebase | `legacy-project.md` |
-| Agent | Chatbot, tool-using agent, several agents, scheduled automation | `ai-agent.md` |
+| 문서·초대장 | PDF, print, slides, invitation, leaflet, report, one-off microsite | `document-artifact.md` |
+| 웹사이트 | One page for one product, event or shop | `landing-page.md` |
+| 웹사이트 | Several pages with navigation and a shared layout | `website.md` |
+| 앱·도구 | A tool with several screens, saved data or files to work on. Several must-have features, or it saves over the user's own files → its § Work tool | `mini-app.md` |
+| 앱·도구 | Accounts, server-side user data, payments, several users | `saas.md` |
+| 위젯 | A widget on the phone's home screen (iOS or Android) | `phone-widget.md` |
+| 기존 화면·코드 | Better look or usability, same behaviour | `ui-redesign.md` |
+| 기존 화면·코드 | Only the motion: transitions, bottom sheets, gestures, animations that feel wrong | `motion-polish.md` |
+| 기존 화면·코드 | Understand, extend or refactor an unfamiliar codebase | `legacy-project.md` |
+| AI 에이전트 | Chatbot, tool-using agent, several agents, scheduled automation | `ai-agent.md` |
 
-If two fit, pick the one closer to the deliverable and say why in one line.
+| How it is used | Usually | Weight |
+|---|---|---|
+| **한 번 쓰고 끝** (one occasion, then nobody opens or edits it) | 문서·초대장 | At most 2 questions. No PRD or ROADMAP, no variants, no project block: content list → design → check |
+| **내가 계속 씀** | 앱·도구, 위젯, AI 에이전트 | At most 4 questions. PRD and ROADMAP; features in phases; each one tried with the user's real data or files |
+| **남들도 계속 씀** | 웹사이트, anything with a login | As above, plus first-time and error screens, `security-review` when it takes in anyone's data, and who fixes and backs it up |
 
-**"Site or app"** (the user is open to either): unless a store release is required, start with a mobile-first web app in `mini-app` or `saas`. Say that store-published native apps are outside the curated list. A home-screen widget alone goes to `phone-widget`.
+기존 화면·코드 has no weight to guess: it follows its recipe with a short change plan.
 
-**Login decides App recipes:** no accounts or server-side user data → `mini-app`; accounts or data shared between users → `saas`.
-
-**Nothing fits** (for example a store-published mobile app, a desktop program or a game): offer the nearest recipe, list which of its steps still apply, and say plainly that the curated list has no tool for the rest. Do not recommend tools outside the list.
+- If two recipes fit, pick the one closer to the deliverable and say why in one line. "아티팩트" says where it runs, not what it is: a tool published as an artifact is 앱·도구.
+- **"Site or app"** (the user is open to either): unless a store release is required, start with a mobile-first web app in `mini-app` or `saas`. Store-published native apps are outside the curated list.
+- **Login decides App recipes:** no accounts or server-side user data → `mini-app`; accounts or data shared between users → `saas`.
+- **Last question for anything not used once**, when a place is left: "언제까지, 어느 정도로 만들까요?" In a hurry → no variants, MVP only. Default: no hurry.
+- **Nothing fits** (for example a store-published mobile app, a desktop program or a game): offer the nearest recipe, list which of its steps still apply, and say plainly that the curated list has no tool for the rest. Do not recommend tools outside the list.
 
 ## Step 2: add-ons (at most two, or three when an outside API is involved)
 
@@ -45,6 +53,7 @@ Not counted: anything the recipe already lists in its 스킬 모음 box or steps
 | Data from an outside API (weather, maps, places, payments) | `docs-lookup` (Context7 if available) + API keys, quotas and costs listed as approval items in the ROADMAP phase that needs them |
 | An AI or LLM feature inside the product (recommendations, generation, chat) | Borrow from `ai-agent.md` its failure tests (step 4) and cost cap (step 6), and send no personal data to the model unless approved |
 | A concrete component or effect is missing (a section, animated text, an animated background) | `component-source`, picked by `tool-catalog.md` § Component source selection (shadcn MCP → Magic UI MCP → 21st MCP with an account → build it). Only when the brief names the piece |
+| The user names a site or brand whose look they want and gives no screen capture | `style-reference` (awesome-design-md, one document): rules, step and prompt in `tool-catalog.md` § Style reference selection |
 | The design calls for pointer-reactive line figures | `motion-effect` |
 | Any UI screen or its copy, small edits included (not documents or phone widgets) | `consumer-ux-rules`: `consumer-ux-principles.md` §1 in every plan, design, build and fix prompt, §3 as the final check |
 | The brief says the product ships as an 앱인토스 (Apps in Toss) mini-app | `consumer-ux-rules` §2 as well; ask once if unclear |

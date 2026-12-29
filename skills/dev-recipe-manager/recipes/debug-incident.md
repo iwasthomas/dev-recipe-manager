@@ -3,6 +3,9 @@ Group: Existing code
 Use when: something fails or behaves wrongly and the cause is unknown, often in a large or unfamiliar codebase.
 Done when: a root cause backed by evidence, a reproduction, a fix or mitigation proposal, and what was ruled out.
 
+## Questions
+None: ask only for what the evidence lacks.
+
 ## 스킬 모음
 - 기본: Superpowers `systematic-debugging`
 - 상황별: Serena (stack trace does not localize the problem) · Understand Anything (one module, scoped) · Context7 (version-specific framework behaviour)

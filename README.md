@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.11.0-e5533d?style=flat" alt="Version 0.11.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.12.0-e5533d?style=flat" alt="Version 0.12.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT License" /></a>
   &nbsp;
@@ -54,7 +54,9 @@ The agent never starts this skill by itself, so begin with the command. Once a p
 
 ## How it works
 
-**Ask once.** One [grill-me](https://github.com/mattpocock/skills) session fills a short brief: what you are building, new or existing code, sensitive data, how much UI, who uses it and where, which platform. Later steps never ask the same thing again.
+**Two guesses, confirmed once.** What you are making (document, website, app or tool, widget, existing screens or code, AI agent) picks the tools; how it will be used (once, by you, by others too) sets the weight of the steps. Something used once is built without a PRD.
+
+**Only questions that change the result.** With [grill-me](https://github.com/mattpocock/skills), each recipe asks its own fork questions: at most two for something used once, at most four otherwise. What was not asked is shown as an assumption, and the final recommendation names one tool per job with the reason.
 
 **Pick from the list only.** If the job needs a tool that is not on the list, it says so instead of recommending a random one. Zero tools is a valid answer too: a VAT calculator gets built directly, with no PRD and no plugins.
 
@@ -90,7 +92,7 @@ The agent never starts this skill by itself, so begin with the command. Once a p
 
 | Group | Recipe | For |
 |---|---|---|
-| App | `mini-app` | A small tool with a few screens or saved data |
+| App | `mini-app` | A small app with a few screens or saved data, or a work tool with many features or that changes your own files |
 | App | `saas` | Accounts, user data, payments, several users |
 | Website | `landing-page` | One page, one action |
 | Website | `website` | Several pages with shared layout |
@@ -115,6 +117,7 @@ A request that fits none of these gets the nearest recipe and a plain note about
 | Korean writing guide for users who work in Korean; read only for long prose | [fluent-korean](https://github.com/snflkd/fluent-korean) (MIT), copied in `references/fluent-korean.md` |
 | Design guidance only | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
 | Design reference data (optional) | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
+| Style reference, one document (a site is named and no capture is given) | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT) |
 | Design system, components, effects | [Astryx](https://github.com/meta/astryx) · [21st MCP](https://github.com/21st-dev/magic-mcp) · [shadcn MCP](https://ui.shadcn.com/docs/mcp) with [Magic UI](https://magicui.design) and [React Bits](https://github.com/DavidHDev/react-bits) · [Magic UI MCP](https://github.com/magicuidesign/mcp) · [Hairline](https://github.com/lucasmarkes/hairline) |
 | Code navigation, architecture map | [Serena](https://github.com/oraios/serena) · [Understand Anything](https://github.com/KnowifyLab/Understand-Anything) |
 | Docs lookup | Context7 |
@@ -221,7 +224,7 @@ Copy `user-preferences.example.md` to `.dev-recipe-manager/preferences.md` at yo
 
 ## Status
 
-Version 0.11.0. The recommendation step is tested with sample requests sent to a real agent (`tests/routing/`): twelve were run that way; `landing-effects` (0.8.0) and the four added in 0.8.1, which cover every remaining recipe, have so far been checked only by an agent following the skill by hand. A free static check (`node tests/static/check.mjs`) runs on every push to `main` and every pull request: matching versions, every recipe indexed and covered by a case, recipe sections, file paths in the skill's Markdown, the size-check script, and source dates older than 90 days (a warning). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
+Version 0.12.0. The recommendation step is tested with sample requests sent to a real agent (`tests/routing/`): twelve were run that way; `landing-effects` (0.8.0) the four added in 0.8.1, which cover every remaining recipe, and the three added in 0.12.0 have so far been checked only by an agent following the skill by hand. A free static check (`node tests/static/check.mjs`) runs on every push to `main` and every pull request: matching versions, every recipe indexed and covered by a case, recipe sections, file paths in the skill's Markdown, the size-check script, and source dates older than 90 days (a warning). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
 
 ## Disclaimer
 

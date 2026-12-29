@@ -3,9 +3,15 @@ Group: Website
 Use when: one page that introduces one product, event or shop and gets the visitor to press one button.
 Done when: a deployed page and the plan document it was built from.
 
+## Questions
+1. 사진이나 그림이 화면의 중심인가요? 예 → Taste Skill · 아니요, 모름 → Hallmark
+2. 방문자가 입력하는 것이 있나요 (신청, 문의)? 예 → a place to store it and `security-review` · 아니요, 모름 → none
+3. 닮고 싶은 화면이 있나요? 캡처 → follow the capture · 사이트 이름 → `style-reference` · 없음, 모름 → the generator picks the direction
+4. 스크롤이나 등장 효과가 필요한가요? 예 → Emil `animate` · 아니요, 모름 → none
+
 ## 스킬 모음
 - 기본: Hallmark · Chrome DevTools MCP
-- 상황별: Emil `animate` + `review-animations` (scroll or entrance motion; keep it restrained) · shadcn MCP with `@magicui` / `@react-bits` (animated text, backgrounds or sections; shadcn/ui projects, no account) · 21st MCP (a specific component is missing; needs an account) · Hairline (pointer-reactive line figures) · Taste Skill instead of Hallmark (photos or artwork lead the page)
+- 상황별: Emil `animate` + `review-animations` (scroll or entrance motion; keep it restrained) · shadcn MCP with `@magicui` / `@react-bits` (animated text, backgrounds or sections; shadcn/ui projects, no account) · 21st MCP (a specific component is missing; needs an account) · Hairline (pointer-reactive line figures) · awesome-design-md, one document (the user names a site whose look they want and gives no capture; `../catalog/tool-catalog.md` § Style reference selection) · Taste Skill instead of Hallmark (photos or artwork lead the page)
 - 상황별 규칙: `references/consumer-ux-principles.md` §1 and §3 (CTA honesty, copy, graphics)
 - 안 씀: auth, database, Serena, Superpowers pipeline, a second design generator
 
