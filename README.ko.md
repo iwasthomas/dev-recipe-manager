@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.12.1-e5533d?style=flat" alt="버전 0.12.1" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.13.0-e5533d?style=flat" alt="버전 0.13.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT 라이선스" /></a>
   &nbsp;
@@ -26,7 +26,7 @@
 /plugin install dev-recipe-manager@dev-recipe-manager
 ```
 
-이렇게 설치하면 **모든 프로젝트**에서 쓸 수 있습니다(user 범위). 한 프로젝트에만 쓰려면 [설치](#설치)를 보세요. `/dev-recipe-manager`로 **직접 부를 때만** 동작하고, 부르지 않은 프로젝트에는 영향이 없습니다. **프로젝트마다 한 번만** 부르면 됩니다. 승인하시면 `CLAUDE.md`나 `AGENTS.md`에 짧은 규칙을 남겨서, 고른 스킬과 UX 원칙이 계속 적용됩니다.
+이렇게 설치하면 **모든 프로젝트**에서 쓸 수 있습니다(user 범위). 한 프로젝트에만 쓰려면 [설치](#설치)를 보세요. **개발·디자인 요청에는 스스로 시작**하고 `/dev-recipe-manager`로 직접 부를 수도 있습니다. 스킬 구성은 프로젝트마다 한 번 고르고, 질문은 새 기능이나 디자인 작업마다 합니다. 승인하시면 `CLAUDE.md`나 `AGENTS.md`에 짧은 규칙을 남겨서, 고른 스킬과 UX 원칙이 계속 적용됩니다.
 
 <p align="center">
   <img src="assets/flow-ko.svg" width="100%" alt="데이트 코스 앱 요청이 grill-me 질문, mini-app 레시피, 도구 네 개짜리 스킬 모음을 거쳐 PRD와 ROADMAP까지 만들고, MVP 시작 전에 승인을 묻는 흐름" />
@@ -35,6 +35,17 @@
 <p align="center">
   <a href="docs/examples/date-course-outfit.md">이 예시 전체 보기</a> · <a href="#동작-방식">동작 방식</a> · <a href="#레시피">레시피</a> · <a href="#설치">설치 방법</a>
 </p>
+
+> [!IMPORTANT]
+> **0.13.0부터 이 스킬은 개발·디자인 요청에 스스로 시작하고, Claude Code 플러그인에는 훅이 들어 있습니다.** 순서는 질문 → 레시피와 스킬 선택 → 승인 → 설치 → 만들기입니다.
+>
+> | 무엇 | 얼마나 보장되나 |
+> |---|---|
+> | 세션을 시작할 때 이 순서를 알려 주기 (훅) | 매번 들어갑니다 |
+> | 프로젝트 파일을 처음 고치기 전에 멈추기 (훅) | 파일 편집 도구(Edit, Write, NotebookEdit)는 막힙니다. 세션마다 처음 한 번, 확인 창에서 승인해야 열립니다. 권한 확인을 건너뛰는 모드에서도 뜹니다 |
+> | 질문을 제대로 했는지 | **보장되지 않습니다.** AI의 판단입니다. 확인 창이 떴을 때 질문을 못 받았다면 거절하세요 |
+>
+> 훅이 막지 못하는 것: 터미널 명령으로 쓰는 파일, 같은 세션의 두 번째 작업. 훅이 없는 곳: 플러그인 없이 스킬 폴더만 복사한 경우, Codex, Muse. 저장소 `.claude/settings.json`의 훅은 클라우드 프로젝트 스레드에서 실행되지 않습니다. Node가 필요합니다. 답할 사람이 없는 실행(`claude -p`, 예약 작업)에서는 파일 수정이 거절되므로 `DEV_RECIPE_MANAGER_GATE=off`로 끄세요. 한 프로젝트에서만 끄려면 `.dev-recipe-manager/gate-off` 파일을 만듭니다.
 
 ## 왜 만들었나
 
@@ -48,13 +59,13 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 
 > /dev-recipe-manager 그날 데이트 코스랑 날씨에 맞는 옷을 추천해 주는 사이트나 앱을 만들 스킬 모음을 골라 줘. 설치는 내 승인을 받은 뒤에 해 줘.
 
-에이전트가 이 스킬을 스스로 시작하지 않으므로 명령으로 시작하세요. 한 번 설정한 프로젝트에서는 다시 부르지 않고 "이 버튼 고쳐 줘"처럼 바로 일을 시키면 됩니다. 스킬 구성을 바꿀 때만 다시 부르세요.
+명령 없이 "예약 기능 추가해 줘"처럼 말해도 시작합니다. 오타와 위치가 분명한 버그는 바로 고칩니다. 설정한 프로젝트에서는 새 작업마다 질문과 승인만 하고, 스킬 구성은 바꿀 때만 다시 고릅니다.
 
 ## 동작 방식
 
 **두 가지를 짐작해 한 번만 확인합니다.** 무엇을 만드는지(문서·초대장, 웹사이트, 앱·도구, 위젯, 기존 화면·코드, AI 에이전트)는 도구를 정하고, 어떻게 쓰는지(한 번 쓰고 끝, 내가 계속 씀, 남들도 계속 씀)는 단계의 무게를 정합니다. 한 번 쓰고 끝나는 것은 PRD 없이 바로 만듭니다.
 
-**답에 따라 결과가 달라지는 것만 묻습니다.** [grill-me](https://github.com/mattpocock/skills)로 레시피마다 정해 둔 갈림길 질문을 합니다. 한 번 쓰는 것은 최대 2개, 나머지는 최대 4개입니다. 묻지 않은 것은 가정으로 보여 주고, 최종 추천에는 도구를 하나로 정해 이유와 함께 적습니다.
+**만들기 전에 묻습니다.** [grill-me](https://github.com/mattpocock/skills)로 이해가 맞을 때까지 묻습니다. 레시피의 갈림길 질문은 최소한이고 개수 제한은 없습니다. 모른다고 하신 것은 가정으로 보여 주고, 최종 추천에는 도구를 하나로 정해 이유와 함께 적습니다.
 
 **목록 안에서만 고릅니다.** 목록에 없는 도구가 필요한 일이면 아무거나 추천하지 않고 목록에 없다고 말합니다. 도구 0개도 정답입니다. 부가세 계산기는 PRD도 플러그인도 없이 바로 만듭니다.
 
@@ -67,6 +78,8 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 **한 저장소에 프로젝트가 여럿이면 폴더마다 레시피를 고릅니다.** 레시피의 스킬은 그 폴더에 설치하고, 폴더의 `CLAUDE.md`에 레시피 이름과 어떤 일에 어떤 스킬을 쓰는지 남깁니다. 최상위에는 이 스킬처럼 저장소 전체에 필요한 것만 둡니다.
 
 **프로젝트와 함께 커집니다.** 신규 프로젝트는 가볍게 시작합니다. 코드가 커지면 읽기 전용 규모 점검(`scripts/project-check.mjs`)이 Serena, Understand Anything, Playwright, 보안 검토를 제안합니다.
+
+**승인 뒤에 만들고, 설치는 그 전에 끝냅니다.** 이해한 내용과 쓸 스킬을 보여 주고 승인을 받은 뒤, 필요한 스킬을 모두 설치해 읽히는지 확인하고 시작합니다. 없는 스킬이 있으면 조용히 건너뛰지 않고 멈춥니다.
 
 **단계마다 승인받습니다.** 설치, 훅, 전역 설정, 계정, API 키, 배포, 운영 환경 접근은 각각 따로 "예"를 받아야 합니다. 설치 명령은 출처 목록에서만 가져오고, 그 목록에는 명령마다 어디서, 언제 확인했는지 적혀 있습니다.
 
@@ -148,7 +161,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 <br />
 
-`skills/dev-recipe-manager/`를 프로젝트의 `.claude/skills/`에 복사합니다. 모든 프로젝트에서 쓰려면 `~/.claude/skills/`에 복사합니다. `/dev-recipe-manager`로 부릅니다.
+`skills/dev-recipe-manager/`를 프로젝트의 `.claude/skills/`에 복사합니다. 모든 프로젝트에서 쓰려면 `~/.claude/skills/`에 복사합니다. `/dev-recipe-manager`로 부릅니다. 이 방법에는 훅이 없습니다.
 
 </details>
 
@@ -157,7 +170,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 <br />
 
-`skills/dev-recipe-manager/`를 프로젝트의 `.agents/skills/`나 `~/.agents/skills/`에 복사합니다. `$dev-recipe-manager`로 부르며, 스스로 시작하지 않습니다.
+`skills/dev-recipe-manager/`를 프로젝트의 `.agents/skills/`나 `~/.agents/skills/`에 복사합니다. `$dev-recipe-manager`로 부를 수 있고, 개발 요청에는 스스로 시작할 수 있습니다. 훅은 없습니다.
 
 </details>
 
@@ -175,7 +188,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 <br />
 
-`skills/dev-recipe-manager/`를 ZIP으로 만들어 claude.ai에 올립니다(`SKILL.md`의 `disable-model-invocation` 줄은 지웁니다). 계정에 올린 스킬은 Claude Duet에서도 보입니다. Duet에는 `/plugin` 명령이 없어서, 이 스킬은 스킬 모음 고르기와 PRD·ROADMAP 작성까지 하고, 설치가 필요한 도구는 claude.ai 설정에서 켜거나 올리라고 안내합니다. Anthropic 디렉터리에 있는 플러그인은 설치 카드를 띄우고, 누르는 건 사용자입니다. 훅은 쓸 수 없습니다. Duet에서 처음부터 끝까지 실행해 보지는 않았습니다. [호스트 표](skills/dev-recipe-manager/adapters/host-compatibility.md)를 보세요.
+`skills/dev-recipe-manager/`를 ZIP으로 만들어 claude.ai에 올립니다. 계정에 올린 스킬은 Claude Duet에서도 보입니다. Duet에는 `/plugin` 명령이 없어서, 이 스킬은 스킬 모음 고르기와 PRD·ROADMAP 작성까지 하고, 설치가 필요한 도구는 claude.ai 설정에서 켜거나 올리라고 안내합니다. Anthropic 디렉터리에 있는 플러그인은 설치 카드를 띄우고, 누르는 건 사용자입니다. 훅은 쓸 수 없습니다. Duet에서 처음부터 끝까지 실행해 보지는 않았습니다. [호스트 표](skills/dev-recipe-manager/adapters/host-compatibility.md)를 보세요.
 
 </details>
 
@@ -196,7 +209,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 | 저장소의 `.mcp.json`에 적은 MCP 서버 | 저장소 하나로 연 세션에서는 됨. 프로젝트 스레드에서는 안 됨 (claude.ai 커넥터 사용) |
 | 저장소 설정에 적은 훅 | 프로젝트 스레드에서는 실행 안 됨 |
 
-클라우드에서 쓰려면 `skills/dev-recipe-manager/`를 프로젝트 저장소의 `.claude/skills/dev-recipe-manager/`로 복사해 커밋하거나, 스킬 폴더를 ZIP으로 만들어 claude.ai에 올리세요. ZIP으로 올릴 때는 `SKILL.md`에서 `disable-model-invocation` 줄을 먼저 지우세요. claude.ai가 받지 않는 항목입니다. 추천받은 도구도 마찬가지입니다. 클라우드에서도 작업한다고 말하면 양쪽에서 모두 되는 설치 방법을 고릅니다([`sources.md`](skills/dev-recipe-manager/catalog/sources.md)의 "PC and cloud").
+클라우드에서 쓰려면 `skills/dev-recipe-manager/`를 프로젝트 저장소의 `.claude/skills/dev-recipe-manager/`로 복사해 커밋하거나, 스킬 폴더를 ZIP으로 만들어 claude.ai에 올리세요. claude.ai 계정에서 플러그인으로 켜면 클라우드 세션에도 따라옵니다. 그 환경에서 확인 창이 뜨는지는 시험하지 않았습니다. 추천받은 도구도 마찬가지입니다. 클라우드에서도 작업한다고 말하면 양쪽에서 모두 되는 설치 방법을 고릅니다([`sources.md`](skills/dev-recipe-manager/catalog/sources.md)의 "PC and cloud").
 
 클라우드 환경에는 Node 22가 깔려 있고 npm과 GitHub는 기본으로 허용됩니다. 다른 호스트가 필요한 도구는 환경 설정에 도메인을 추가하기 전까지 "Host not allowed"로 실패할 수 있습니다.
 
@@ -222,7 +235,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 ## 상태
 
-버전 0.12.1입니다. 추천 단계는 대표 요청을 실제 에이전트에 보내 시험합니다(`tests/routing/`). 그렇게 실행한 것은 12개이고, 0.8.0의 `landing-effects`와 남은 레시피를 모두 덮도록 0.8.1에서 추가한 4개, 0.12.0에서 추가한 3개는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. 비용이 들지 않는 정적 검사(`node tests/static/check.mjs`)는 `main`에 푸시할 때와 PR마다 실행됩니다. 버전 일치, 모든 레시피의 색인과 테스트 케이스, 레시피 절, 스킬 문서에 적힌 파일 경로, 규모 점검 스크립트를 확인하고, 확인한 지 90일이 넘은 출처는 경고합니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
+버전 0.13.0입니다. 게이트 훅은 단위 테스트(`tests/hooks/`)와, Claude Code 2.1.358에 플러그인으로 설치해 가짜 모델 서버로 편집 차단·확인 요청을 확인했습니다. 실제 화면에서 확인 창을 누르는 것과 클라우드에서의 동작은 시험하지 않았습니다. 추천 단계는 대표 요청을 실제 에이전트에 보내 시험합니다(`tests/routing/`). 그렇게 실행한 것은 12개이고, 0.8.0의 `landing-effects`와 남은 레시피를 모두 덮도록 0.8.1에서 추가한 4개, 0.12.0에서 추가한 3개는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. 비용이 들지 않는 정적 검사(`node tests/static/check.mjs`)는 `main`에 푸시할 때와 PR마다 실행됩니다. 버전 일치, 모든 레시피의 색인과 테스트 케이스, 레시피 절, 스킬 문서에 적힌 파일 경로, 규모 점검 스크립트를 확인하고, 확인한 지 90일이 넘은 출처는 경고합니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
 ## 고지
 

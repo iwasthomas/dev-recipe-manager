@@ -17,3 +17,4 @@ jobs:
         with:
           node-version: 22
       - run: node tests/static/check.mjs
+      - run: node --test tests/hooks/gate.test.mjs

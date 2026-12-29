@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.12.1-e5533d?style=flat" alt="Version 0.12.1" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.13.0-e5533d?style=flat" alt="Version 0.13.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT License" /></a>
   &nbsp;
@@ -36,6 +36,17 @@ This installs for **all your projects** (user scope). For one project only, see 
   <a href="docs/examples/date-course-outfit.md">Full walk-through of this example</a> · <a href="#how-it-works">How it works</a> · <a href="#recipes">Recipes</a> · <a href="#install">Install options</a>
 </p>
 
+> [!IMPORTANT]
+> **Since 0.13.0 the skill starts by itself for development and design requests, and the Claude Code plugin has hooks.** The order is: questions → recipe and skills → your yes → installs → build.
+>
+> | What | How far it is guaranteed |
+> |---|---|
+> | The order is put in context at session start (hook) | Every time |
+> | A stop before the first edit of a project file (hook) | The file tools (Edit, Write, NotebookEdit) are refused. Once per session you have to answer a confirmation prompt, also in modes that skip permission prompts |
+> | That the questions were actually asked | **Not guaranteed.** It is the model's judgment. If the prompt appears and you were not asked anything, say no |
+>
+> Not stopped: files written by shell commands, and a second task in the same session. No hooks: a copied skill folder without the plugin, Codex, Muse. Hooks in a repository's `.claude/settings.json` do not run in cloud project threads. Needs Node. Where nobody can answer (`claude -p`, scheduled runs) edits are refused, so set `DEV_RECIPE_MANAGER_GATE=off`; for one project, create `.dev-recipe-manager/gate-off`.
+
 ## Why
 
 Agent skills and MCP servers keep multiplying: design generators, planning workflows, code navigators, browser tools. Several claim the same job. Some load into every session, and a few install hooks. Picking among them every time is a chore, and it is easy to install two that fight.
@@ -50,13 +61,13 @@ Dev Recipe Manager is one skill on top of a curated list. It knows which tool co
 
 Korean works too: `/dev-recipe-manager [만들 것]을 만들 스킬 모음을 골라 줘.`
 
-The agent never starts this skill by itself, so begin with the command. Once a project is set up, you do not need to call it again; just ask for the work ("fix this button"). Call it when you want to change the skill set.
+It also starts without the command ("add booking"). Typos and bugs with a known location are just fixed. In a project that is set up, each new task gets questions and your yes; the skill set is chosen again only when you change it.
 
 ## How it works
 
 **Two guesses, confirmed once.** What you are making (document, website, app or tool, widget, existing screens or code, AI agent) picks the tools; how it will be used (once, by you, by others too) sets the weight of the steps. Something used once is built without a PRD.
 
-**Only questions that change the result.** With [grill-me](https://github.com/mattpocock/skills), each recipe asks its own fork questions: at most two for something used once, at most four otherwise. What was not asked is shown as an assumption, and the final recommendation names one tool per job with the reason.
+**Questions before building.** With [grill-me](https://github.com/mattpocock/skills), it asks until you share an understanding. A recipe's fork questions are the minimum and there is no cap. What you do not know is shown as an assumption, and the final recommendation names one tool per job with the reason.
 
 **Pick from the list only.** If the job needs a tool that is not on the list, it says so instead of recommending a random one. Zero tools is a valid answer too: a VAT calculator gets built directly, with no PRD and no plugins.
 
@@ -69,6 +80,8 @@ The agent never starts this skill by itself, so begin with the command. Once a p
 **Several projects in one repository.** Each folder gets its own recipe. The skills of that recipe are installed in that folder, and its `CLAUDE.md` records the recipe and when to use which skill. Only skills for the repository itself, such as this one, stay at the root.
 
 **Grow with the project.** New projects start lean. A read-only size check (`scripts/project-check.mjs`) suggests Serena, Understand Anything, Playwright or a security review once the code is big enough to need them.
+
+**Your yes first, installs before work.** It shows what it understood and which skills it will use, waits, installs all of them and checks they can be read, then starts. A missing skill stops the work instead of being skipped.
 
 **Approve each step.** Installs, hooks, global settings, accounts, API keys, deploys and production access each need their own yes. Install commands come only from a source registry that records where and when each one was checked.
 
@@ -150,7 +163,7 @@ Works best with grill-me from [mattpocock/skills](https://github.com/mattpocock/
 
 <br />
 
-Copy `skills/dev-recipe-manager/` into `.claude/skills/` in your project, or into `~/.claude/skills/` for every project. Call it with `/dev-recipe-manager`.
+Copy `skills/dev-recipe-manager/` into `.claude/skills/` in your project, or into `~/.claude/skills/` for every project. Call it with `/dev-recipe-manager`. This route has no hooks.
 
 </details>
 
@@ -159,7 +172,7 @@ Copy `skills/dev-recipe-manager/` into `.claude/skills/` in your project, or int
 
 <br />
 
-Copy `skills/dev-recipe-manager/` into `.agents/skills/` in your project, or into `~/.agents/skills/`. Call it with `$dev-recipe-manager`; it does not start by itself.
+Copy `skills/dev-recipe-manager/` into `.agents/skills/` in your project, or into `~/.agents/skills/`. Call it with `$dev-recipe-manager`; it can also start by itself on development requests. No hooks.
 
 </details>
 
@@ -177,7 +190,7 @@ See [`adapters/host-compatibility.md`](skills/dev-recipe-manager/adapters/host-c
 
 <br />
 
-Upload `skills/dev-recipe-manager/` as a ZIP in claude.ai, without the `disable-model-invocation` line in `SKILL.md`. Skills on your account show up in Claude Duet too. Duet has no `/plugin` command, so the skill picks the set and writes the PRD and ROADMAP, and for each install it tells you what to enable or upload in claude.ai settings, or shows an install card for plugins in Anthropic's directory. Hooks are not available there. Not run end to end in Duet yet; see the [host table](skills/dev-recipe-manager/adapters/host-compatibility.md).
+Upload `skills/dev-recipe-manager/` as a ZIP in claude.ai. Skills on your account show up in Claude Duet too. Duet has no `/plugin` command, so the skill picks the set and writes the PRD and ROADMAP, and for each install it tells you what to enable or upload in claude.ai settings, or shows an install card for plugins in Anthropic's directory. Hooks are not available there. Not run end to end in Duet yet; see the [host table](skills/dev-recipe-manager/adapters/host-compatibility.md).
 
 </details>
 
@@ -198,7 +211,7 @@ Cloud sessions (claude.ai/code, `claude --cloud`) start from your repository, no
 | MCP servers in the repo's `.mcp.json` | Yes in one-repo sessions, no in project threads (use a claude.ai connector) |
 | Hooks in the repo settings | Not in project threads |
 
-To use it in the cloud, copy `skills/dev-recipe-manager/` into the project repo as `.claude/skills/dev-recipe-manager/` and commit it, or upload the skill folder as a ZIP in claude.ai. For the ZIP, delete the `disable-model-invocation` line from `SKILL.md` first; claude.ai does not accept it. The tools it recommends need the same treatment; tell it you also work in the cloud and it picks an install route that works in both ("PC and cloud" in [`sources.md`](skills/dev-recipe-manager/catalog/sources.md)).
+To use it in the cloud, copy `skills/dev-recipe-manager/` into the project repo as `.claude/skills/dev-recipe-manager/` and commit it, or upload the skill folder as a ZIP in claude.ai. A plugin enabled on your claude.ai account also reaches cloud sessions; whether its confirmation prompt appears there is not tested. The tools it recommends need the same treatment; tell it you also work in the cloud and it picks an install route that works in both ("PC and cloud" in [`sources.md`](skills/dev-recipe-manager/catalog/sources.md)).
 
 Cloud environments ship with Node 22 and allow npm and GitHub by default. A tool that needs another host can fail with "Host not allowed" until you add the domain in the environment settings.
 
@@ -224,7 +237,7 @@ Copy `user-preferences.example.md` to `.dev-recipe-manager/preferences.md` at yo
 
 ## Status
 
-Version 0.12.1. The recommendation step is tested with sample requests sent to a real agent (`tests/routing/`): twelve were run that way; `landing-effects` (0.8.0) the four added in 0.8.1, which cover every remaining recipe, and the three added in 0.12.0 have so far been checked only by an agent following the skill by hand. A free static check (`node tests/static/check.mjs`) runs on every push to `main` and every pull request: matching versions, every recipe indexed and covered by a case, recipe sections, file paths in the skill's Markdown, the size-check script, and source dates older than 90 days (a warning). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
+Version 0.13.0. The gate hook has unit tests (`tests/hooks/`) and was checked in Claude Code 2.1.358, installed as a plugin, against a stand-in model server (edit refused, confirmation asked). Clicking the prompt on screen and cloud behaviour are not tested. The recommendation step is tested with sample requests sent to a real agent (`tests/routing/`): twelve were run that way; `landing-effects` (0.8.0) the four added in 0.8.1, which cover every remaining recipe, and the three added in 0.12.0 have so far been checked only by an agent following the skill by hand. A free static check (`node tests/static/check.mjs`) runs on every push to `main` and every pull request: matching versions, every recipe indexed and covered by a case, recipe sections, file paths in the skill's Markdown, the size-check script, and source dates older than 90 days (a warning). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
 
 ## Disclaimer
 

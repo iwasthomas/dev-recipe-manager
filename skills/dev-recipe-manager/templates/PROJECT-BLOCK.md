@@ -12,6 +12,7 @@ What stays in the project after setup, so the chosen skills and the UX principle
 - **Korean writing guide:** `<KO>` follows the same two cases: `references/fluent-korean.md` in the committed skill folder, or a copy at `docs/fluent-korean.md` together with `docs/fluent-korean.LICENSE`. Never an `@` import: it is read only when long Korean prose is written.
 
 ## Rules
+- The block is what reaches hosts that have no plugin or hook, such as a cloud session without the plugin.
 - Show the filled-in block, the target file and any copied file, then write only after a yes.
 - Read the instruction file from disk first; hosts can strip HTML comments from what is already in context.
 - Markers present: replace the whole block, both marker lines included (the start marker carries the version). A marker is missing or doubled: stop and ask. No markers, but the file already has rules for the same thing: propose the block in place of the rules it covers and keep the others outside the markers; if the user prefers their own wording, edit those rules instead and add no block. Otherwise append at the end.
@@ -27,11 +28,13 @@ What stays in the project after setup, so the chosen skills and the UX principle
 <!-- dev-recipe-manager:start <version> -->
 ## 작업할 때 늘 지킬 것
 `dev-recipe-manager`를 부르지 않아도 따른다. 사용자가 지금 한 말과 이 파일의 다른 규칙이 먼저다.
+
+- 새 기능이나 디자인 작업은 시작 전에 `dev-recipe-manager`를 따른다: 이해가 맞을 때까지 질문하고, 이해한 내용과 쓸 스킬을 보여 주고, 승인받고, 필요한 스킬을 모두 갖춘 뒤에 만든다. 오타와 위치가 분명한 버그는 바로 고친다.
 레시피: <쉬운 이름>(`<recipe>`)
 
 - 화면이나 화면 문구를 만들거나 고치거나 검토할 때는 한 줄이라도 먼저 `<UX>`의 §1을 읽고 지킨다. 끝내기 전에 이번에 바꾼 부분을 §3으로 확인한다.
 - 여러 문단짜리 한국어 글(문서, 보고서, 안내문)을 쓰거나 크게 고칠 때만 먼저 `<KO>`를 읽고 지킨다. 한 세션에 한 번이면 되고, 같은 지침이 출력 스타일로 이미 켜져 있으면 읽지 않는다. 대화 답변과 화면 문구에는 읽지 않는다. 대화 답변은 조사와 어미를 빼지 않고 완성된 문장으로 쓴다.
-- 아래 표에서 맞는 스킬을 쓴다. 스킬 목록에 없으면 `.claude/skills/<이름>/SKILL.md`를 직접 읽고, 그것도 없으면 없다고 알리고 스킬 없이 한다.
+- 아래 표에서 맞는 스킬을 쓴다. 스킬 목록에 없으면 `.claude/skills/<이름>/SKILL.md`를 직접 읽고, 그것도 없으면 시작하기 전에 없다고 알리고 묻는다.
 - 작은 수정에는 디자인 스킬을 쓰지 않고 위 원칙만 지킨다.
 
 | 하는 일 | 스킬 |
@@ -39,7 +42,7 @@ What stays in the project after setup, so the chosen skills and the UX principle
 | <새 화면 만들기> | `<skill>` |
 
 - 사용자만 실행할 수 있는 스킬: <언제> `/<skill>` 실행을 권한다.
-- 스킬 구성을 바꿀 때만 `dev-recipe-manager`를 부른다.
+- 스킬 구성은 바뀔 때만 다시 고른다.
 <!-- dev-recipe-manager:end -->
 ```
 
@@ -52,6 +55,8 @@ Repository-wide skills (a review skill, for example) keep the rules they already
 ## 작업할 때 늘 지킬 것
 `dev-recipe-manager`를 부르지 않아도 따른다. 사용자가 지금 한 말과 이 파일의 다른 규칙이 먼저다.
 
+- 새 기능이나 디자인 작업은 시작 전에 `dev-recipe-manager`를 따른다: 이해가 맞을 때까지 질문하고, 이해한 내용과 쓸 스킬을 보여 주고, 승인받고, 필요한 스킬을 모두 갖춘 뒤에 만든다. 오타와 위치가 분명한 버그는 바로 고친다.
+
 - 화면이나 화면 문구를 만들거나 고치거나 검토할 때는 한 줄이라도 먼저 `<UX>`의 §1을 읽고 지킨다. 끝내기 전에 이번에 바꾼 부분을 §3으로 확인한다.
 - 여러 문단짜리 한국어 글(문서, 보고서, 안내문)을 쓰거나 크게 고칠 때만 먼저 `<KO>`를 읽고 지킨다. 한 세션에 한 번이면 되고, 같은 지침이 출력 스타일로 이미 켜져 있으면 읽지 않는다. 대화 답변과 화면 문구에는 읽지 않는다. 대화 답변은 조사와 어미를 빼지 않고 완성된 문장으로 쓴다.
 - 폴더마다 레시피가 다르다. 작업하기 전에 그 폴더의 `<CLAUDE.md 또는 AGENTS.md>`를 읽고, 거기 적힌 스킬을 쓴다. 다른 폴더의 스킬은 가져다 쓰지 않는다. 루트의 `.claude/skills/`에 있는 저장소 공통 스킬은 어느 폴더에서나 쓴다.
@@ -60,7 +65,7 @@ Repository-wide skills (a review skill, for example) keep the rules they already
 |---|---|
 | `<folder>/` | <쉬운 이름>(`<recipe>`) |
 
-- 새 폴더를 시작하거나 폴더의 레시피를 바꿀 때만 `dev-recipe-manager`를 부른다.
+- 레시피는 새 폴더를 시작하거나 바꿀 때만 다시 고른다.
 <!-- dev-recipe-manager:end -->
 ```
 
@@ -71,7 +76,7 @@ Goes in `<folder>/CLAUDE.md` (`<folder>/AGENTS.md` on hosts that read that), wit
 ```
 <!-- dev-recipe-manager:start <version> -->
 ## 이 폴더의 레시피: <쉬운 이름>(`<recipe>`)
-- 아래 표에서 맞는 스킬을 쓴다. 스킬 목록에 없으면 `<folder>/.claude/skills/<이름>/SKILL.md`(루트에 둔 스킬은 `.claude/skills/<이름>/SKILL.md`)를 직접 읽고, 그것도 없으면 없다고 알리고 스킬 없이 한다. 같은 이름이 여럿이면 `<folder>:<이름>`을 쓴다.
+- 아래 표에서 맞는 스킬을 쓴다. 스킬 목록에 없으면 `<folder>/.claude/skills/<이름>/SKILL.md`(루트에 둔 스킬은 `.claude/skills/<이름>/SKILL.md`)를 직접 읽고, 그것도 없으면 시작하기 전에 없다고 알리고 묻는다. 같은 이름이 여럿이면 `<folder>:<이름>`을 쓴다.
 - 작은 수정에는 디자인 스킬을 쓰지 않는다.
 - 사용자가 지금 한 말, 이 파일에 정해 둔 것, 저장소 공통 원칙, 스킬 순서로 따른다. 부딪히는 스킬의 규칙은 쓰지 않는다.
 

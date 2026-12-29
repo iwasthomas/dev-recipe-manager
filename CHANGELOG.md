@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 0.13.0 — 2026-12-29
+
+### Changed
+- **The skill starts by itself** for development and design requests; `disable-model-invocation` is gone (`allow_implicit_invocation: true` for Codex).
+- **Questions first, with no cap.** Each new feature or design task is grilled until there is a shared understanding, then recipe and skills are chosen. Only typos and bugs with a known location skip it.
+- **One yes before anything is made**, then every missing skill is installed and read before the first PRD or line of code. A skill that is missing stops the work instead of being skipped quietly.
+
+### Added
+- **Hooks in the Claude Code plugin** (`skills/hooks/`). At session start the order above is put in context. Editing a file in the project is refused until the user answers a confirmation prompt for the session's first edit. Needs Node. Off with `DEV_RECIPE_MANAGER_GATE=off` or a `.dev-recipe-manager/gate-off` file.
+
 ## 0.12.1 — 2026-12-29
 
 ### Changed
