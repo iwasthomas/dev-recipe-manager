@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.13.2-e5533d?style=flat" alt="Version 0.13.2" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.14.0-e5533d?style=flat" alt="Version 0.14.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT License" /></a>
   &nbsp;
@@ -77,7 +77,7 @@ It also starts without the command ("add booking"). Typos and bugs with a known 
 
 **PRD → ROADMAP → MVP.** New work starts with a one-screen PRD and a three-phase roadmap (MVP, v1, later). After a single approval, the agent builds the MVP only. Unknowns go to open questions instead of being guessed.
 
-**One design generator per project.** Hallmark makes the first draft. If you don't like it, the agent offers to switch the project to Taste Skill and rebuild from the same brief. It never runs both on one page.
+**One design generator per project.** Hallmark makes drafts only. If you don't like them, the agent offers to remove it and have Taste Skill (the compact package by default) build anew from the same brief. A whole new look for existing screens goes the same way, and a redesign first asks whether you chose the current design. It never runs both on one page.
 
 **Set up once.** After the installs, the agent asks to leave a short block in the project's `CLAUDE.md` or `AGENTS.md`: which skill for which work, and where the UX principles and the Korean writing guide are. New sessions read it, so everyday requests follow it without calling this skill.
 
@@ -241,7 +241,7 @@ Copy `user-preferences.example.md` to `.dev-recipe-manager/preferences.md` at yo
 
 ## Status
 
-Version 0.13.2. The gate hook has unit tests (`tests/hooks/`) and was checked in Claude Code 2.1.358 and Codex 0.172.0, installed as a plugin, against a stand-in model server (edits and shell writes refused, and how it opens). Clicking the prompt on screen and cloud behaviour are not tested. The recommendation step is tested with sample requests sent to a real agent (`tests/routing/`): twelve were run that way; `landing-effects` (0.8.0) the four added in 0.8.1, which cover every remaining recipe, and the three added in 0.12.0 have so far been checked only by an agent following the skill by hand. A free static check (`node tests/static/check.mjs`) runs on every push to `main` and every pull request: matching versions, every recipe indexed and covered by a case, recipe sections, file paths in the skill's Markdown, the size-check script, and source dates older than 90 days (a warning). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
+Version 0.14.0. The gate hook has unit tests (`tests/hooks/`) and was checked in Claude Code 2.1.358 and Codex 0.172.0, installed as a plugin, against a stand-in model server (edits and shell writes refused, and how it opens). Clicking the prompt on screen and cloud behaviour are not tested. The recommendation step is tested with sample requests sent to a real agent (`tests/routing/`): twelve were run that way; `landing-effects` (0.8.0) the four added in 0.8.1, which cover every remaining recipe, and the three added in 0.12.0 have so far been checked only by an agent following the skill by hand. A free static check (`node tests/static/check.mjs`) runs on every push to `main` and every pull request: matching versions, every recipe indexed and covered by a case, recipe sections, file paths in the skill's Markdown, the size-check script, and source dates older than 90 days (a warning). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
 
 ## Disclaimer
 
