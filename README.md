@@ -48,6 +48,8 @@ This installs for **all your projects** (user scope). For one project only, see 
 > | That the questions were actually asked | **Not guaranteed.** It is the model's judgment. If the prompt appears and you were not asked anything, say no |
 >
 > Not stopped: files written inside a script or program (`python build.py`), files written by MCP tools, and a second task in the same session. No hooks: a copied skill folder without the plugin, Muse, Claude Duet. Hooks in a repository's `.claude/settings.json` do not run in cloud project threads. Needs Node. Where nobody can answer (`claude -p`, `codex exec`, scheduled runs) edits are refused, so set `DEV_RECIPE_MANAGER_GATE=off`; for one project, create `.dev-recipe-manager/gate-off`.
+>
+> **Limit on Codex:** that it keeps asking until no decision is left open has not been confirmed on Codex. It was only tried with `codex exec` (codex-cli 0.172.0, gpt-6-luna), not in interactive Codex. The Codex base instructions in those sessions strongly preferred making assumptions and carrying on over stopping to ask. We guess this is the main cause, but the possible causes were not tested one at a time. The hooks only block file writes; they cannot make the model ask more. An answer such as "go with your recommendation" may be read as handing over the remaining decisions too, so answer each question specifically (this advice also rests on a guess).
 
 ## Why
 
