@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.13.2 — 2026-12-30
+
+### Fixed
+- The approval request now has to show the recipe, why it was chosen (answer → decision), assumptions apart from the answers, each skill with its reason and what is left out. A 0.13.1 request showed only the changes and the skills.
+
 ## 0.13.1 — 2026-12-29
 
 ### Fixed
