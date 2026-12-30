@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.14.0 — 2026-12-30
+
+### Changed
+- `ui-redesign` first asks whether the user chose the current design, then whether to keep the look, change the mood or redo it. When the user did not choose it and a redesign tool is left out, the request says why.
+- A whole new look for existing screens uses the same order as new UI: Hallmark drafts only, and if rejected, Hallmark is removed and Taste Skill builds anew.
+- The compact Taste Skill package (about 2 MB, no hook) is the default; the full one only when asked.
+
 ## 0.13.2 — 2026-12-30
 
 ### Fixed

@@ -19,7 +19,7 @@ Cloud sessions (claude.ai/code, project threads) start from the repository. They
 | Tool | Route 1 |
 |---|---|
 | Hallmark, Unslop, Emil's skills, `grilling` + `grill-me`, Frontend Design | Works. Sources as below; `anthropics/skills` for Frontend Design |
-| Taste Skill | Works, but adds about 122 MB and a Stop hook; ask before committing that much. Smaller: the author's compact package, `design-taste-frontend-2.6.0.zip` on the repository's v2.6.0 release page (about 2 MB, no hook; check it against `SHA256SUMS.txt`, then copy its `design-taste-frontend/` folder into `.claude/skills/`). It leaves out the full kit's templates, asset library and finish gate (read 2026-12-28) |
+| Taste Skill | The full package works, but adds about 122 MB and a Stop hook; ask before committing that much. Default (`tool-catalog.md` § Design skill selection rule 5): the author's compact package, `design-taste-frontend-2.6.0.zip` on the repository's v2.6.0 release page (about 2 MB, no hook; check it against `SHA256SUMS.txt`, then copy its `design-taste-frontend/` folder into `.claude/skills/`). It leaves out the full kit's templates, asset library and finish gate (read 2026-12-28) |
 | Impeccable | Not with this CLI (its paths break). Use `npx impeccable install --providers=claude --scope=project` (from its README, not run) |
 | Superpowers | The skills copy, the SessionStart hook does not. Prefer route 2 |
 | MCP servers | `claude mcp add --scope project` writes `.mcp.json`, which works in one-repository cloud sessions. Project threads do not read it: use a claude.ai connector |

@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.13.2-e5533d?style=flat" alt="버전 0.13.2" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.14.0-e5533d?style=flat" alt="버전 0.14.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT 라이선스" /></a>
   &nbsp;
@@ -75,7 +75,7 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 
 **PRD → ROADMAP → MVP 순서로 만듭니다.** 새 작업은 한 화면 분량의 PRD와 세 단계 로드맵(MVP, v1, 나중)부터 씁니다. 한 번 승인을 받으면 MVP만 만듭니다. 모르는 것은 추측하지 않고 열린 질문으로 남깁니다.
 
-**디자인 생성기는 프로젝트당 하나입니다.** Hallmark로 첫 시안을 만들고, 마음에 들지 않으면 Taste Skill로 바꿔 같은 브리프로 다시 만들자고 제안합니다. 한 페이지에 둘을 같이 쓰지 않습니다.
+**디자인 생성기는 프로젝트당 하나입니다.** Hallmark로는 시안만 만들고, 마음에 들지 않으면 Hallmark를 빼고 Taste Skill(기본은 작은 판)로 같은 브리프에서 새로 만들자고 제안합니다. 있는 화면을 통째로 새로 뽑을 때도 같고, 화면을 다듬기 전에 지금 디자인을 직접 고르셨는지 먼저 묻습니다. 한 페이지에 둘을 같이 쓰지 않습니다.
 
 **설정은 한 번만 합니다.** 설치가 끝나면 프로젝트의 `CLAUDE.md`나 `AGENTS.md`에 어떤 일에 어떤 스킬을 쓰는지와 UX 원칙·한국어 글쓰기 지침 문서의 위치를 짧게 남길지 묻습니다. 새 세션도 이 규칙을 읽으므로, 이 스킬을 부르지 않은 평소 요청에도 적용됩니다.
 
@@ -239,7 +239,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 ## 상태
 
-버전 0.13.2입니다. 게이트 훅은 단위 테스트(`tests/hooks/`)와, Claude Code 2.1.358과 Codex 0.172.0에 플러그인으로 설치해 가짜 모델 서버로 편집·셸 쓰기 차단과 열리는 방식을 확인했습니다. 실제 화면에서 확인 창을 누르는 것과 클라우드에서의 동작은 시험하지 않았습니다. 추천 단계는 대표 요청을 실제 에이전트에 보내 시험합니다(`tests/routing/`). 그렇게 실행한 것은 12개이고, 0.8.0의 `landing-effects`와 남은 레시피를 모두 덮도록 0.8.1에서 추가한 4개, 0.12.0에서 추가한 3개는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. 비용이 들지 않는 정적 검사(`node tests/static/check.mjs`)는 `main`에 푸시할 때와 PR마다 실행됩니다. 버전 일치, 모든 레시피의 색인과 테스트 케이스, 레시피 절, 스킬 문서에 적힌 파일 경로, 규모 점검 스크립트를 확인하고, 확인한 지 90일이 넘은 출처는 경고합니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
+버전 0.14.0입니다. 게이트 훅은 단위 테스트(`tests/hooks/`)와, Claude Code 2.1.358과 Codex 0.172.0에 플러그인으로 설치해 가짜 모델 서버로 편집·셸 쓰기 차단과 열리는 방식을 확인했습니다. 실제 화면에서 확인 창을 누르는 것과 클라우드에서의 동작은 시험하지 않았습니다. 추천 단계는 대표 요청을 실제 에이전트에 보내 시험합니다(`tests/routing/`). 그렇게 실행한 것은 12개이고, 0.8.0의 `landing-effects`와 남은 레시피를 모두 덮도록 0.8.1에서 추가한 4개, 0.12.0에서 추가한 3개는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. 비용이 들지 않는 정적 검사(`node tests/static/check.mjs`)는 `main`에 푸시할 때와 PR마다 실행됩니다. 버전 일치, 모든 레시피의 색인과 테스트 케이스, 레시피 절, 스킬 문서에 적힌 파일 경로, 규모 점검 스크립트를 확인하고, 확인한 지 90일이 넘은 출처는 경고합니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
 ## 고지
 

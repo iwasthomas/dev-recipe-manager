@@ -4,16 +4,18 @@ Use when: the product exists and the goal is better visuals, usability, consiste
 Done when: before/after screenshots, a ranked findings list, changes limited to presentation, regression checks passing.
 
 ## Questions
-1. 분위기까지 바꾸나요, 쓰기 불편한 점만 고치나요? 분위기 → step 1b (variants) first · 불편한 점, 모름 → review first, the look stays
-2. 닮고 싶은 화면이 있나요? (only when the look changes) 캡처 → follow the capture · 사이트 이름 → `style-reference` · 없음, 모름 → step 1b finds one
+1. 지금 디자인은 직접 고르신 건가요? 예 → question 2 · 아니요 (AI or someone else decided it) → question 2, and say that keeping it is a choice to make, not the starting point · 모름 → question 2
+2. 지금 모습을 유지하고 불편한 점만 고칠까요, 분위기를 바꿀까요, 처음부터 새로 뽑을까요? 유지, 모름 → review first, the look stays · 분위기 → step 1b (variants) first · 새로 → step 1c
+3. 닮고 싶은 화면이 있나요? (only when the look changes) 캡처 → follow the capture · 사이트 이름 → `style-reference` · 없음, 모름 → step 1b finds one
 
 Count the screens yourself: one to a few web screens → Unslop · more, or native → Impeccable. Ask only when there is no project to look at.
 
 ## 스킬 모음
 - 기본: Impeccable (웹 화면 몇 개면 대신 Unslop) · Chrome DevTools MCP · Playwright
-- 상황별: Emil `ui-research` + `prototype` (the look itself is open) · `npx impeccable detect` in CI (keep the result) · Hallmark only if the user names it (`/hallmark redesign`) · Emil `improve-animations` (many animations; plans only) · `break-ui` (data-driven screens) · `mobile-native` (phone use) · awesome-design-md, one document (the user names a site whose look they want and gives no capture; `../catalog/tool-catalog.md` § Style reference selection)
+- 상황별: Emil `ui-research` + `prototype` (the look itself is open) · `npx impeccable detect` in CI (keep the result) · Hallmark (a whole new look, or the user names it: `/hallmark redesign`, drafts only) · Taste Skill (the Hallmark draft was rejected, or photos, artwork or video lead the screen) · Emil `improve-animations` (many animations; plans only) · `break-ui` (data-driven screens) · `mobile-native` (phone use) · awesome-design-md, one document (the user names a site whose look they want and gives no capture; `../catalog/tool-catalog.md` § Style reference selection)
 - 상황별 규칙: `references/consumer-ux-principles.md` §1 and §3 as the audit checklist (§2 if 앱인토스)
-- 안 씀: a new design system, Taste Skill, UI/UX Pro Max unless a systematic style reset is wanted
+- 안 씀: a new design system unless the answer to question 2 is 새로, UI/UX Pro Max unless a systematic style reset is wanted
+- When the user did not choose the current design (question 1: 아니요 or 모름) and Hallmark or Taste Skill is left out, list each under what is left out, with the answer that left it out
 
 ## Steps
 ### 1. Baseline · role `browser-check` · default **Chrome DevTools MCP**
@@ -29,6 +31,14 @@ Prompt (ko):
 > /emil:prototype <화면>을 방향이 서로 다른 시안 3개로 만들어 줘. 실제로 눌리게 하고 앱 코드는 아직 바꾸지 마. 내가 모를 수 있는 디자인 기법도 이름과 함께 알려 주고, 뺀 기법은 이유를 한 줄씩 적어 줘.
 
 Point: The user can only ask for a technique they know by name, so name the options, including the ones you advise against. The user types the second prompt (`prototype` is user-invoked). Not installed: use both prompts without the skill name. Unslop's own proposal in step 2 does not replace this step: it shows one direction for the current screen, without looking at other products. Give it the chosen variant.
+
+### 1c. A whole new look · role `design-generator` · default **Hallmark** for the draft, then **Taste Skill**
+Use when: the answer to question 2 is 새로. Replaces steps 1b to 4; Unslop and Impeccable propose no look here. Follow `../catalog/tool-catalog.md` § Design skill selection rule 5.
+Prompt (ko):
+> /hallmark redesign <path> 로 <화면>의 시안만 만들어 줘. 내용과 기능 연결은 그대로 두고, 내가 고르기 전에는 앱 코드를 바꾸지 마.
+
+Use instead when: the user rejects the draft → remove Hallmark from the project and have **Taste Skill** build the look anew from the same brief · photos, artwork or video lead the screen, or Hallmark cannot run → Taste Skill from the start.
+> Taste Skill로 <화면>을 처음부터 새로 디자인해 줘. 버린 시안은 따라 하지 말고, 내용과 기능 연결은 그대로 둬.
 
 ### 2. Project context · role `design-review` · default **Impeccable**
 Prompt (ko):
@@ -47,7 +57,7 @@ Point: Narrow targets give better results than a whole app at once.
 Prompt (ko):
 > 승인한 항목만 화면 단위로 고쳐 줘. 스타일과 마크업만 바꾸고 데이터 처리, API 호출, 이벤트 로직은 건드리지 마. 바꾼 파일 목록을 보여 줘.
 
-Use instead when: the user wants a whole new look and names Hallmark → `/hallmark redesign <path>` (keeps content and wiring).
+Use instead when: the user wants a whole new look → step 1c.
 
 ### 4b. Motion and edge cases · roles `motion-craft`, `ui-stress-test`, `mobile-feel` · Emil's skills
 Skip when: the app has almost no animation, no data-driven lists and no phone use.
@@ -68,10 +78,10 @@ Prompt (ko):
 > 1단계에서 기록한 핵심 동작을 Playwright 테스트로 만들어 돌리고, 전후 스크린샷을 나란히 보여 줘.
 
 ## Approval gates
-Installing Impeccable and, separately, its after-edit hook · installing Unslop · any paid image generation · installing Emil's skills (the full set unless limited) · the variant to build · running a plan from `plans/` · test account use · any change outside presentation files.
+Installing Impeccable and, separately, its after-edit hook · installing Unslop · installing Hallmark · removing Hallmark and installing Taste Skill (the full package also adds a Stop hook) · any paid image generation · installing Emil's skills (the full set unless limited) · the variant to build · running a plan from `plans/` · test account use · any change outside presentation files.
 
 ## Avoid
-A new design system, UI/UX Pro Max unless the user wants a systematic style reset, Taste Skill, Hallmark unless named.
+A new design system, UI/UX Pro Max unless the user wants a systematic style reset; Hallmark or Taste Skill when the look stays.
 
 ## Example
 "기존 관리자 페이지 UI만 개선, 기능은 그대로" → this recipe.

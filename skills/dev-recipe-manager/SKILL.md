@@ -2,7 +2,7 @@
 name: dev-recipe-manager
 description: Pick the skill set for a development goal from a fixed, curated tool list, then guide PRD, ROADMAP and MVP, and leave the choice in the project so it keeps applying. Use first, before writing or changing any file, for every development or design request (a new project or feature, a change in look or behaviour), and when the user calls it by name. Not for questions, typos or bugs with a known location. Never install, connect accounts or change global settings without explicit approval.
 metadata:
-  version: "0.13.2"
+  version: "0.14.0"
 ---
 
 # Dev Recipe Manager
