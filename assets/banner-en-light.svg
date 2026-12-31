@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="Dev Recipe Manager. Your agent picks the skills" font-family="Pretendard, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<rect width="1280" height="360" rx="20" fill="#EDF1F6"/>
+<g transform="translate(72 66)"><rect x="16" y="0" width="56" height="70" rx="9" fill="#C4231F" opacity="0.3"/><rect x="8" y="6" width="56" height="70" rx="9" fill="#C4231F" opacity="0.6"/><rect x="0" y="12" width="56" height="70" rx="9" fill="#C4231F"/><g fill="#EDF1F6"><rect x="11" y="29" width="34" height="5" rx="2.5"/><rect x="11" y="42" width="26" height="5" rx="2.5"/><rect x="11" y="55" width="30" height="5" rx="2.5"/></g></g>
+<text x="176" y="136" font-size="62" fill="#152238" font-weight="700" text-anchor="start" font-family="'Noto Serif KR', 'Nanum Myeongjo', AppleMyungjo, Batang, Georgia, serif">Dev Recipe Manager</text>
+<text x="72" y="236" font-size="40" fill="#152238" font-weight="700" text-anchor="start" font-family="'Noto Serif KR', 'Nanum Myeongjo', AppleMyungjo, Batang, Georgia, serif">Your agent picks the skills</text>
+<path d="M74 254C200 246 340 250 520 244" fill="none" stroke="#C4231F" stroke-width="5" stroke-linecap="round"/>
+<path d="M72 286H1208" stroke="#C3CEDB" stroke-width="2"/>
+<text x="72" y="328" font-size="22" font-weight="700"><tspan dx="0" fill="#152238">Ask</tspan><tspan dx="12" fill="#4A5A73">→</tspan><tspan dx="12" fill="#152238">Recipe</tspan><tspan dx="12" fill="#4A5A73">→</tspan><tspan dx="12" fill="#C4231F">Your yes</tspan><tspan dx="12" fill="#4A5A73">→</tspan><tspan dx="12" fill="#152238">Build</tspan></text>
+<text x="1208" y="328" font-size="19" fill="#4A5A73" font-weight="400" text-anchor="end">Nothing is installed or built before you approve</text>
+</svg>

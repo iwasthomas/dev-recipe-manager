@@ -1,173 +1,203 @@
-**English** · [한국어](README.ko.md)
+**한국어** · [English](README.en.md)
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.svg" />
-    <img src="assets/wordmark.svg" alt="Dev Recipe Manager" width="520" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-ko-dark.svg" />
+    <img src="assets/banner-ko-light.svg" alt="Dev Recipe Manager" width="100%" />
   </picture>
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.15.0-e5533d?style=flat" alt="Version 0.15.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.15.0-c4231f?style=flat" alt="버전 0.15.0" /></a>
   &nbsp;
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT License" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-152238?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT 라이선스" /></a>
   &nbsp;
-  <a href="#install"><img src="https://img.shields.io/badge/Claude%20Code-plugin-24292f?style=flat" alt="Claude Code plugin" /></a>
+  <a href="#설치"><img src="https://img.shields.io/badge/Claude%20Code-plugin-152238?style=flat" alt="Claude Code 플러그인" /></a>
   &nbsp;
-  <a href="#install"><img src="https://img.shields.io/badge/Codex-skill-24292f?style=flat" alt="Codex skill" /></a>
+  <a href="#설치"><img src="https://img.shields.io/badge/Codex-skill-152238?style=flat" alt="Codex 스킬" /></a>
   &nbsp;
-  <a href="#recipes"><img src="https://img.shields.io/badge/recipes-13-24292f?style=flat" alt="13 recipes" /></a>
+  <a href="#레시피"><img src="https://img.shields.io/badge/recipes-13-152238?style=flat" alt="레시피 13개" /></a>
 </p>
 
-**Dev Recipe Manager** lets your coding agent choose the skills for you. Say what you want to build. It asks a few questions, picks a recipe and hands back the smallest set of skills that fits, from a curated list. Every step comes with a prompt you can copy. Nothing is installed until you approve it.
+**Dev Recipe Manager**는 코딩 에이전트가 쓸 스킬을 대신 골라 줍니다. 만들고 싶은 것을 말하면 질문 몇 개로 범위를 좁히고, 레시피를 고른 뒤, 엄선한 목록에서 꼭 필요한 스킬만 묶어 줍니다. 단계마다 그대로 복사해 쓰는 요청 문장도 함께 줍니다. 설치는 승인하기 전에는 하지 않습니다.
+
+## 진행 순서
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/flow-ko-dark.svg" />
+    <img src="assets/flow-ko-light.svg" alt="설치, 질문, 레시피와 스킬 선택, 승인, 스킬 설치, PRD, 만들기 순서와 갈림길을 담은 순서도" width="100%" />
+  </picture>
+</p>
+
+1. **부르기.** 켠 프로젝트에서는 새 기능이나 디자인 요청만 해도 시작합니다. 오타와 위치가 분명한 버그는 바로 고칩니다.
+2. **질문.** 남은 결정이 없을 때까지 묻습니다.
+3. **승인.** 레시피, 고른 이유, 쓸 스킬, 설치할 것을 보여 주고 기다립니다. 처음 부른 프로젝트라면 계속 쓸지도 여기서 묻습니다.
+4. **설치와 만들기.** 승인한 스킬을 모두 설치해 확인한 뒤, PRD와 ROADMAP을 거쳐 MVP부터 만듭니다.
+
+## 시작하기
 
 ```
 /plugin marketplace add iwasthomas/dev-recipe-manager
 /plugin install dev-recipe-manager@dev-recipe-manager
 ```
 
-This installs for **all your projects** (user scope). For one project only, see [Install](#install). Installing alone changes nothing: it **starts by itself only in a project you turned it on in**, after you call it there with `/dev-recipe-manager`. Call it **once per project**: with your approval it leaves a short block in `CLAUDE.md` or `AGENTS.md`, so the chosen skills and UX principles keep applying.
+이렇게 설치하면 **모든 프로젝트**에서 쓸 수 있습니다(user 범위). 한 프로젝트에만 쓰려면 [설치](#설치)를 보세요. 설치만으로는 아무 일도 하지 않습니다. `/dev-recipe-manager`로 불러서 **켠 프로젝트에서만 개발·디자인 요청에 스스로 시작**합니다. 스킬 구성은 프로젝트마다 한 번 고르고, 질문은 새 기능이나 디자인 작업마다 합니다. 승인하시면 `CLAUDE.md`나 `AGENTS.md`에 짧은 규칙을 남겨서, 고른 스킬과 UX 원칙이 계속 적용됩니다.
 
-<p align="center">
-  <img src="assets/flow-en.svg" width="100%" alt="A request for a date-course app goes through grill-me questions, the mini-app recipe and a four-tool skill set, then PRD and ROADMAP, and stops for approval before the MVP" />
-</p>
+설치한 뒤 프로젝트에서 이렇게 부릅니다.
 
-<p align="center">
-  <a href="docs/examples/date-course-outfit.md">Full walk-through of this example</a> · <a href="#how-it-works">How it works</a> · <a href="#recipes">Recipes</a> · <a href="#install">Install options</a>
-</p>
+```
+/dev-recipe-manager
+```
+
+### 켜고 끄기
 
 > [!IMPORTANT]
-> **It works only in projects you turn on (since 0.15.0).** When you call the skill it asks whether to keep using it in this project, and a yes creates `.dev-recipe-manager/gate-on`. In folders without that file the hooks do nothing. You can also say "turn it on" or "turn it off"; commit the file to have it on for other PCs and cloud sessions (they need the plugin too). **Projects set up with 0.14.0 or earlier have to be turned on once.** In a project that is on, the order is: questions → recipe and skills → your yes → installs → build.
->
-> You do not have to edit `CLAUDE.md` or `AGENTS.md`; leaving the chosen skills there is optional. On **Codex**, install with `codex plugin marketplace add iwasthomas/dev-recipe-manager` and `codex plugin add dev-recipe-manager@dev-recipe-manager`, then **trust the hooks once in `/hooks`** (again after an update changes the script).
->
-> | What | How far it is guaranteed |
-> |---|---|
-> | The order is put in context at session start (hook) | Every time, in a project that is on |
-> | A stop before the first edit of a project file (hook) | File edit tools and common shell writes (`>`, `tee`, `sed -i`, `cp`, `npm install` and the like) are refused until you approve, once per session. Claude Code shows a confirmation prompt, also in modes that skip permission prompts. Codex hooks cannot show one, so you **answer with the single word "승인" or "approve"** |
-> | That the questions were actually asked | **Not guaranteed.** It is the model's judgment. If the prompt appears and you were not asked anything, say no |
->
-> Not stopped: files written inside a script or program (`python build.py`), files written by MCP tools, and a second task in the same session. No hooks: a copied skill folder without the plugin, Muse, Claude Duet. Hooks in a repository's `.claude/settings.json` do not run in cloud project threads. Needs Node. Where nobody can answer (`claude -p`, `codex exec`, scheduled runs) edits are refused, so set `DEV_RECIPE_MANAGER_GATE=off`; to turn off one subfolder of a project that is on, create `.dev-recipe-manager/gate-off` there.
->
-> **Limit on Codex:** that it keeps asking until no decision is left open has not been confirmed on Codex. It was only tried with `codex exec` (codex-cli 0.172.0, gpt-6-luna), not in interactive Codex. The Codex base instructions in those sessions strongly preferred making assumptions and carrying on over stopping to ask. We guess this is the main cause, but the possible causes were not tested one at a time. The hooks only block file writes; they cannot make the model ask more. An answer such as "go with your recommendation" may be read as handing over the remaining decisions too, so answer each question specifically (this advice also rests on a guess).
+> **프로젝트마다 켜야 동작합니다(0.15.0부터).** 스킬을 부르면 "이 프로젝트에서 계속 쓸까요?"를 묻고, 승인하면 `.dev-recipe-manager/gate-on` 파일을 만듭니다. 이 파일이 없는 폴더에서는 훅이 아무것도 하지 않습니다. 말로 "켜 줘", "꺼 줘"라고 해도 되고, 파일을 커밋하면 다른 PC와 클라우드에서도 켜집니다(플러그인은 그곳에도 있어야 합니다). **0.14.0 이하에서 쓰던 프로젝트는 한 번 다시 켜야 합니다.** 켠 프로젝트의 순서는 질문 → 레시피와 스킬 선택 → 승인 → 설치 → 만들기입니다.
 
-## Why
-
-Agent skills and MCP servers keep multiplying: design generators, planning workflows, code navigators, browser tools. Several claim the same job. Some load into every session, and a few install hooks. Picking among them every time is a chore, and it is easy to install two that fight.
-
-Dev Recipe Manager is one skill on top of a curated list. It knows which tool covers which job, and when a tool is not worth its cost.
-
-## Try it
-
-**Example prompt**
-
-> /dev-recipe-manager Pick the skill set for a site or app that suggests a date course and what to wear for the weather. Ask before installing anything.
-
-Korean works too: `/dev-recipe-manager [만들 것]을 만들 스킬 모음을 골라 줘.`
-
-In a project that is on it also starts without the command ("add booking"). Typos and bugs with a known location are just fixed. In a project that is set up, each new task gets questions and your yes; the skill set is chosen again only when you change it.
-
-## How it works
-
-**Two guesses, confirmed once.** What you are making (document, website, app or tool, widget, existing screens or code, AI agent) picks the tools; how it will be used (once, by you, by others too) sets the weight of the steps. Something used once is built without a PRD.
-
-**Questions before building.** With [grill-me](https://github.com/mattpocock/skills), it asks until you share an understanding. A recipe's fork questions are the minimum and there is no cap. What you do not know is shown as an assumption, and the final recommendation names one tool per job with the reason.
-
-**Pick from the list only.** If the job needs a tool that is not on the list, it says so instead of recommending a random one. Zero tools is a valid answer too: a VAT calculator gets built directly, with no PRD and no plugins.
-
-**PRD → ROADMAP → MVP.** New work starts with a one-screen PRD and a three-phase roadmap (MVP, v1, later). After a single approval, the agent builds the MVP only. Unknowns go to open questions instead of being guessed.
-
-**One design generator per project.** Hallmark makes drafts only. If you don't like them, the agent offers to remove it and have Taste Skill (the compact package by default) build anew from the same brief. A whole new look for existing screens goes the same way, and a redesign first asks whether you chose the current design. It never runs both on one page.
-
-**Set up once.** After the installs, the agent asks to leave a short block in the project's `CLAUDE.md` or `AGENTS.md`: which skill for which work, and where the UX principles and the Korean writing guide are. New sessions read it, so everyday requests follow it without calling this skill.
-
-**Several projects in one repository.** Each folder gets its own recipe. The skills of that recipe are installed in that folder, and its `CLAUDE.md` records the recipe and when to use which skill. Only skills for the repository itself, such as this one, stay at the root.
-
-**Grow with the project.** New projects start lean. A read-only size check (`scripts/project-check.mjs`) suggests Serena, Understand Anything, Playwright or a security review once the code is big enough to need them.
-
-**Your yes first, installs before work.** It shows what it understood and which skills it will use, waits, installs all of them and checks they can be read, then starts. A missing skill stops the work instead of being skipped.
-
-**Approve each step.** Installs, hooks, global settings, accounts, API keys, deploys and production access each need their own yes. Install commands come only from a source registry that records where and when each one was checked.
+`CLAUDE.md`나 `AGENTS.md`는 고치지 않아도 되고, 고른 스킬을 다음 세션에도 기억시키고 싶을 때만 선택해서 남깁니다. **Codex**는 `codex plugin marketplace add iwasthomas/dev-recipe-manager`와 `codex plugin add dev-recipe-manager@dev-recipe-manager`로 설치하고, **`/hooks`에서 훅을 한 번 신뢰해야** 훅이 돕니다(업데이트로 스크립트가 바뀌면 다시 신뢰합니다).
 
 <details>
-<summary>What you get back</summary>
-
+<summary>훅이 보장하는 것과 한계</summary>
 <br />
 
-| Part | What it holds |
+| 무엇 | 얼마나 보장되나 |
 |---|---|
-| Brief | Deliverable, new or existing, size, sensitive data, UI and material, users and setting, platform, deploy target |
-| Skill set | Each tool, its job, and whether it is installed, needs installing, needs an account, or is unverified |
-| Steps | One prompt per step, ready to copy, with "use this instead when…" |
-| Left out | Tools skipped on purpose, and why |
-| Approvals | Every install, key, account or deploy that needs your yes |
-| First step | What to do right now |
+| 세션을 시작할 때 이 순서를 알려 주기 (훅) | 켠 프로젝트에서 매번 들어갑니다 |
+| 프로젝트 파일을 처음 고치기 전에 멈추기 (훅) | 파일 편집 도구와 흔한 셸 쓰기(`>`, `tee`, `sed -i`, `cp`, `npm install` 등)는 막힙니다. 세션마다 처음 한 번 승인해야 열립니다. Claude Code는 확인 창(권한 확인을 건너뛰는 모드에서도 뜹니다), Codex는 확인 창을 띄우는 훅 기능이 없어 **"승인" 한 단어로 답**해야 합니다 |
+| 질문을 제대로 했는지 | **보장되지 않습니다.** AI의 판단입니다. 확인 창이 떴을 때 질문을 못 받았다면 거절하세요 |
+
+훅이 막지 못하는 것: 스크립트나 프로그램이 안에서 쓰는 파일(`python build.py` 등), MCP 도구로 쓰는 파일, 같은 세션의 두 번째 작업. 훅이 없는 곳: 플러그인 없이 스킬 폴더만 복사한 경우, Muse, Claude Duet. 저장소 `.claude/settings.json`의 훅은 클라우드 프로젝트 스레드에서 실행되지 않습니다. Node가 필요합니다. 답할 사람이 없는 실행(`claude -p`, `codex exec`, 예약 작업)에서는 파일 수정이 거절되므로 `DEV_RECIPE_MANAGER_GATE=off`로 끄세요. 켠 폴더 안의 하위 폴더 하나만 끄려면 그곳에 `.dev-recipe-manager/gate-off` 파일을 만듭니다.
+
+**Codex의 한계:** 열린 결정이 없어질 때까지 묻는 흐름은 Codex에서 확인되지 않았습니다. 시험은 `codex exec`(codex-cli 0.172.0, gpt-6-luna)로만 했고 대화형 Codex는 시험하지 않았습니다. 시험 세션의 Codex 기본 지침에는 멈춰서 묻기보다 가정하고 실행하는 쪽을 강하게 선호한다는 내용이 있었습니다. 이것이 가장 큰 원인이라고 추측하지만, 원인을 하나씩 떼어 시험하지는 않았습니다. 훅은 파일 쓰기를 막을 뿐 질문을 더 하게 만들지 못합니다. "추천대로 해 줘"는 남은 결정까지 맡기는 말로 읽힐 수 있으니 구체적으로 답하는 편이 낫습니다(이것도 추측에 따른 권장입니다).
 
 </details>
 
-## Recipes
+## 써 보기
 
-| Group | Recipe | For |
-|---|---|---|
-| App | `mini-app` | A small app with a few screens or saved data, or a work tool with many features or that changes your own files |
-| App | `saas` | Accounts, user data, payments, several users |
-| Website | `landing-page` | One page, one action |
-| Website | `website` | Several pages with shared layout |
-| Artifact | `document-artifact` | Print PDF and mobile web from one source |
-| Widget | `phone-widget` | iOS or Android home-screen widget |
-| Existing code | `ui-redesign` · `motion-polish` · `legacy-project` · `debug-incident` · `bugfix-small` | Change, understand or fix what exists |
-| Agent | `ai-agent` | Chatbots, tool-using agents, automations |
-| None | `direct` | Small, clear work: just build it |
+**요청 예시**
 
-A request that fits none of these gets the nearest recipe and a plain note about what the list cannot cover.
+> /dev-recipe-manager 그날 데이트 코스랑 날씨에 맞는 옷을 추천해 주는 사이트나 앱을 만들 스킬 모음을 골라 줘. 설치는 내 승인을 받은 뒤에 해 줘.
 
-## The curated list
+켠 프로젝트에서는 명령 없이 "예약 기능 추가해 줘"처럼 말해도 시작합니다. 오타와 위치가 분명한 버그는 바로 고칩니다. 설정한 프로젝트에서는 새 작업마다 질문과 승인만 하고, 스킬 구성은 바꿀 때만 다시 고릅니다.
 
-| Job | Tools |
+### 예시
+
+<p align="center">
+  <img src="assets/example-ko.svg" width="100%" alt="데이트 코스 앱 요청이 grill-me 질문, mini-app 레시피, 도구 네 개짜리 스킬 모음을 거쳐 승인을 받고, 설치한 뒤 PRD와 ROADMAP을 쓰는 예시" />
+</p>
+
+<p align="center">
+  <a href="docs/examples/date-course-outfit.md">이 예시 전체 보기</a> · <a href="#동작-방식">동작 방식</a> · <a href="#레시피">레시피</a> · <a href="#설치">설치 방법</a>
+</p>
+
+## 왜 만들었나
+
+에이전트용 스킬과 MCP 서버가 계속 늘고 있습니다. 디자인 생성기, 기획 절차, 코드 탐색기, 브라우저 도구까지 있습니다. 같은 일을 하겠다는 도구가 여럿이고, 어떤 것은 세션마다 자동으로 불러와지며, 훅을 설치하는 것도 있습니다. 매번 골라 쓰기 번거롭고, 서로 충돌하는 두 개를 같이 설치하기도 쉽습니다.
+
+Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어떤 도구가 어떤 일을 맡는지, 그리고 언제 쓸 가치가 없는지 알고 있습니다.
+
+## 동작 방식
+
+**두 가지를 짐작해 한 번만 확인합니다.** 무엇을 만드는지(문서·초대장, 웹사이트, 앱·도구, 위젯, 기존 화면·코드, AI 에이전트)는 도구를 정하고, 어떻게 쓰는지(한 번 쓰고 끝, 내가 계속 씀, 남들도 계속 씀)는 단계의 무게를 정합니다. 한 번 쓰고 끝나는 것은 PRD 없이 바로 만듭니다.
+
+**만들기 전에 묻습니다.** [grill-me](https://github.com/mattpocock/skills)로 이해가 맞을 때까지 묻습니다. 레시피의 갈림길 질문은 최소한이고 개수 제한은 없습니다. 모른다고 하신 것은 가정으로 보여 주고, 최종 추천에는 도구를 하나로 정해 이유와 함께 적습니다.
+
+**목록 안에서만 고릅니다.** 목록에 없는 도구가 필요한 일이면 아무거나 추천하지 않고 목록에 없다고 말합니다. 도구 0개도 정답입니다. 부가세 계산기는 PRD도 플러그인도 없이 바로 만듭니다.
+
+**PRD → ROADMAP → MVP 순서로 만듭니다.** 새 작업은 한 화면 분량의 PRD와 세 단계 로드맵(MVP, v1, 나중)부터 씁니다. 한 번 승인을 받으면 MVP만 만듭니다. 모르는 것은 추측하지 않고 열린 질문으로 남깁니다.
+
+**디자인 생성기는 프로젝트당 하나입니다.** Hallmark로는 시안만 만들고, 마음에 들지 않으면 Hallmark를 빼고 Taste Skill(기본은 작은 판)로 같은 브리프에서 새로 만들자고 제안합니다. 있는 화면을 통째로 새로 뽑을 때도 같고, 화면을 다듬기 전에 지금 디자인을 직접 고르셨는지 먼저 묻습니다. 한 페이지에 둘을 같이 쓰지 않습니다.
+
+**설정은 한 번만 합니다.** 설치가 끝나면 프로젝트의 `CLAUDE.md`나 `AGENTS.md`에 어떤 일에 어떤 스킬을 쓰는지와 UX 원칙·한국어 글쓰기 지침 문서의 위치를 짧게 남길지 묻습니다. 새 세션도 이 규칙을 읽으므로, 이 스킬을 부르지 않은 평소 요청에도 적용됩니다.
+
+**한 저장소에 프로젝트가 여럿이면 폴더마다 레시피를 고릅니다.** 레시피의 스킬은 그 폴더에 설치하고, 폴더의 `CLAUDE.md`에 레시피 이름과 어떤 일에 어떤 스킬을 쓰는지 남깁니다. 최상위에는 이 스킬처럼 저장소 전체에 필요한 것만 둡니다.
+
+**프로젝트와 함께 커집니다.** 신규 프로젝트는 가볍게 시작합니다. 코드가 커지면 읽기 전용 규모 점검(`scripts/project-check.mjs`)이 Serena, Understand Anything, Playwright, 보안 검토를 제안합니다.
+
+**승인 뒤에 만들고, 설치는 그 전에 끝냅니다.** 이해한 내용과 쓸 스킬을 보여 주고 승인을 받은 뒤, 필요한 스킬을 모두 설치해 읽히는지 확인하고 시작합니다. 없는 스킬이 있으면 조용히 건너뛰지 않고 멈춥니다.
+
+**단계마다 승인받습니다.** 설치, 훅, 전역 설정, 계정, API 키, 배포, 운영 환경 접근은 각각 따로 "예"를 받아야 합니다. 설치 명령은 출처 목록에서만 가져오고, 그 목록에는 명령마다 어디서, 언제 확인했는지 적혀 있습니다.
+
+<details>
+<summary>결과로 받는 것</summary>
+
+<br />
+
+| 항목 | 내용 |
 |---|---|
-| Requirements | [grill-me / grilling](https://github.com/mattpocock/skills) |
-| Planning, TDD, debugging | [Superpowers](https://github.com/obra/superpowers) |
-| New UI | [Hallmark](https://github.com/Nutlope/hallmark) first, then [Taste Skill](https://github.com/Leonxlnx/taste-skill) |
-| Existing UI | [Unslop](https://github.com/heydamir/unslop) for one to a few web screens, [Impeccable](https://github.com/pbakaus/impeccable) for more screens or native |
-| Product research, design variants, motion, polish, edge-case checks (not a generator) | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) |
-| Consumer UX principles, applied from plan to final check (flow, dark patterns, copy, graphics; Apps in Toss layer) | [Apps in Toss UI/UX guide](https://developers-apps-in-toss.toss.im/design/consumer-ux-guide) · [Toss product principles](https://toss.im/tossfeed/article/tossproductprinciples), paraphrased in `references/consumer-ux-principles.md` |
-| Korean writing guide for users who work in Korean; read only for long prose | [fluent-korean](https://github.com/snflkd/fluent-korean) (MIT), copied in `references/fluent-korean.md` |
-| Design guidance only | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
-| Design reference data (optional) | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
-| Style reference, one document (a site is named and no capture is given) | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT) |
-| Design system, components, effects | [Astryx](https://github.com/meta/astryx) · [21st MCP](https://github.com/21st-dev/magic-mcp) · [shadcn MCP](https://ui.shadcn.com/docs/mcp) with [Magic UI](https://magicui.design) and [React Bits](https://github.com/DavidHDev/react-bits) · [Magic UI MCP](https://github.com/magicuidesign/mcp) · [Hairline](https://github.com/lucasmarkes/hairline) |
-| Code navigation, architecture map | [Serena](https://github.com/oraios/serena) · [Understand Anything](https://github.com/KnowifyLab/Understand-Anything) |
-| Docs lookup | Context7 |
-| Browser checks, E2E | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) · Playwright |
+| 브리프 | 결과물, 신규 여부, 규모, 민감 데이터, UI와 자료, 쓰는 사람과 장소, 플랫폼, 배포 위치 |
+| 스킬 모음 | 도구별 역할과 상태(이미 있음, 설치 필요, 계정 필요, 확인 필요) |
+| 단계 | 단계마다 복사해 쓰는 요청 문장과 "이럴 땐 이 도구" |
+| 일부러 뺀 것 | 쓰지 않는 도구와 그 이유 |
+| 승인 항목 | 설치, 키, 계정, 배포처럼 "예"가 필요한 모든 것 |
+| 첫 단계 | 지금 바로 할 일 |
 
-None of these tools ship with this repository; only the two reference documents above (Consumer UX principles, Korean writing guide) do. Dev Recipe Manager names them and, after your approval, installs them from their own sources. Their licences, hooks and data collection are listed in [`catalog/sources.md`](skills/dev-recipe-manager/catalog/sources.md).
+</details>
 
-## Install
+## 레시피
 
-Run these inside Claude Code. The skill is namespaced as `dev-recipe-manager:`, so it does not collide with your other skills.
+| 묶음 | 레시피 | 용도 |
+|---|---|---|
+| 앱 | `mini-app` | 화면 몇 개나 저장 기능이 있는 작은 앱, 기능이 많거나 내 파일을 바꾸는 작업 도구 |
+| 앱 | `saas` | 계정, 사용자 데이터, 결제, 여러 사용자 |
+| 웹사이트 | `landing-page` | 버튼 하나로 이끄는 한 페이지 |
+| 웹사이트 | `website` | 공통 레이아웃을 쓰는 여러 페이지 |
+| 아티팩트 | `document-artifact` | 한 원본으로 인쇄용 PDF와 모바일 웹을 함께 |
+| 위젯 | `phone-widget` | iOS·Android 홈 화면 위젯 |
+| 기존 코드 | `ui-redesign` · `motion-polish` · `legacy-project` · `debug-incident` · `bugfix-small` | 있는 것을 바꾸고, 파악하고, 고치기 |
+| 에이전트 | `ai-agent` | 챗봇, 도구를 쓰는 에이전트, 자동화 |
+| 없음 | `direct` | 작고 분명한 일은 바로 만들기 |
+
+어느 레시피에도 맞지 않는 요청에는 가장 가까운 레시피를 제안하고, 목록으로 다룰 수 없는 부분을 그대로 알려 줍니다.
+
+## 엄선한 도구 목록
+
+| 역할 | 도구 |
+|---|---|
+| 요구사항 정리 | [grill-me / grilling](https://github.com/mattpocock/skills) |
+| 계획, TDD, 디버깅 | [Superpowers](https://github.com/obra/superpowers) |
+| 새 UI | [Hallmark](https://github.com/Nutlope/hallmark) 먼저, 다음은 [Taste Skill](https://github.com/Leonxlnx/taste-skill) |
+| 기존 UI | 웹 화면 몇 개면 [Unslop](https://github.com/heydamir/unslop), 화면이 많거나 네이티브면 [Impeccable](https://github.com/pbakaus/impeccable) |
+| 비슷한 서비스 조사, 시안 비교, 모션·인터랙션 완성도, 극단 데이터 검증 (생성기 아님) | [Emil Kowalski's skills](https://github.com/emilkowalski/skills) |
+| 소비자 UX 원칙, 기획부터 마지막 점검까지 적용 (흐름, 다크패턴, 문구, 그래픽, 앱인토스 전용 층) | [앱인토스 UI/UX 가이드](https://developers-apps-in-toss.toss.im/design/consumer-ux-guide) · [토스 제품 원칙](https://toss.im/tossfeed/article/tossproductprinciples), `references/consumer-ux-principles.md`에 요약 |
+| 한국어 글쓰기 지침 (긴 글을 쓸 때만 읽음) | [fluent-korean](https://github.com/snflkd/fluent-korean) (MIT), `references/fluent-korean.md`에 원문 포함 |
+| 디자인 지침만 | [Frontend Design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) |
+| 디자인 참고 데이터 (선택) | [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) |
+| 스타일 참고 문서, 하나만 (특정 사이트를 말했는데 캡처가 없을 때) | [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) (MIT) |
+| 디자인 시스템, 컴포넌트, 효과 | [Astryx](https://github.com/meta/astryx) · [21st MCP](https://github.com/21st-dev/magic-mcp) · [shadcn MCP](https://ui.shadcn.com/docs/mcp)와 [Magic UI](https://magicui.design)·[React Bits](https://github.com/DavidHDev/react-bits) 레지스트리 · [Magic UI MCP](https://github.com/magicuidesign/mcp) · [Hairline](https://github.com/lucasmarkes/hairline) |
+| 코드 탐색, 구조 지도 | [Serena](https://github.com/oraios/serena) · [Understand Anything](https://github.com/KnowifyLab/Understand-Anything) |
+| 문서 조회 | Context7 |
+| 브라우저 확인, E2E | [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) · Playwright |
+
+이 저장소에는 위 도구가 하나도 들어 있지 않습니다. 참고 문서 두 개(소비자 UX 원칙, 한국어 글쓰기 지침)만 들어 있습니다. Dev Recipe Manager는 이름만 알려 주고, 승인을 받은 뒤 각 도구의 원래 출처에서 설치합니다. 도구별 라이선스, 훅, 데이터 수집 여부는 [`catalog/sources.md`](skills/dev-recipe-manager/catalog/sources.md)에 있습니다.
+
+## 설치
+
+Claude Code 안에서 실행합니다. 스킬 이름 앞에 `dev-recipe-manager:`가 붙어서 다른 스킬과 겹치지 않습니다.
 
 ```
 /plugin marketplace add iwasthomas/dev-recipe-manager
 /plugin install dev-recipe-manager@dev-recipe-manager
 ```
 
-That installs for **all your projects** (user scope is the default). To install for **one project only**, run these in a terminal inside the project folder:
+위 방법은 **모든 프로젝트**에 설치합니다(기본값이 user 범위). **한 프로젝트에만** 설치하려면 프로젝트 폴더의 터미널에서 실행하세요.
 
 ```bash
 claude plugin marketplace add iwasthomas/dev-recipe-manager --scope project
 claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 ```
 
-This records the plugin in the project's `.claude/settings.json`. We suggest keeping this skill global, since it is the entry point, and installing the tools it recommends per project.
+이 설정은 프로젝트의 `.claude/settings.json`에 기록됩니다. 이 스킬은 입구 역할이라 전역에 두고, 추천받은 도구만 프로젝트별로 설치하는 것을 권합니다.
 
-Works best with grill-me from [mattpocock/skills](https://github.com/mattpocock/skills) installed. Without it, the skill asks the brief questions itself.
+[mattpocock/skills](https://github.com/mattpocock/skills)의 grill-me가 설치돼 있으면 가장 잘 동작합니다. 없으면 이 스킬이 브리프 질문을 직접 합니다.
 
 <details>
-<summary>Claude Code, without the plugin</summary>
+<summary>Claude Code, 플러그인 없이</summary>
 
 <br />
 
-Copy `skills/dev-recipe-manager/` into `.claude/skills/` in your project, or into `~/.claude/skills/` for every project. Call it with `/dev-recipe-manager`. This route has no hooks.
+`skills/dev-recipe-manager/`를 프로젝트의 `.claude/skills/`에 복사합니다. 모든 프로젝트에서 쓰려면 `~/.claude/skills/`에 복사합니다. `/dev-recipe-manager`로 부릅니다. 이 방법에는 훅이 없습니다.
 
 </details>
 
@@ -176,16 +206,16 @@ Copy `skills/dev-recipe-manager/` into `.claude/skills/` in your project, or int
 
 <br />
 
-Copy `skills/dev-recipe-manager/` into `.agents/skills/` in your project, or into `~/.agents/skills/`. Call it with `$dev-recipe-manager`; it can also start by itself in a project that is on. Copying the folder gives no hooks; for those, install with the `codex plugin` commands above.
+`skills/dev-recipe-manager/`를 프로젝트의 `.agents/skills/`나 `~/.agents/skills/`에 복사합니다. `$dev-recipe-manager`로 부를 수 있고, 켠 프로젝트에서는 스스로 시작할 수 있습니다. 폴더를 복사하는 이 방법에는 훅이 없습니다. 훅까지 쓰려면 위의 `codex plugin` 명령으로 설치하세요.
 
 </details>
 
 <details>
-<summary>Muse and other agents</summary>
+<summary>Muse와 다른 에이전트</summary>
 
 <br />
 
-See [`adapters/host-compatibility.md`](skills/dev-recipe-manager/adapters/host-compatibility.md). Muse reads the skill from `~/workspace/custom-skills`. Agents without skill support can paste `SKILL.md` and the chosen recipe by hand.
+[`adapters/host-compatibility.md`](skills/dev-recipe-manager/adapters/host-compatibility.md)를 보세요. Muse는 `~/workspace/custom-skills`에서 스킬을 읽습니다. 스킬을 지원하지 않는 에이전트는 `SKILL.md`와 고른 레시피를 직접 붙여 넣어 쓸 수 있습니다.
 
 </details>
 
@@ -194,59 +224,59 @@ See [`adapters/host-compatibility.md`](skills/dev-recipe-manager/adapters/host-c
 
 <br />
 
-Upload `skills/dev-recipe-manager/` as a ZIP in claude.ai. Skills on your account show up in Claude Duet too. Duet has no `/plugin` command, so the skill picks the set and writes the PRD and ROADMAP, and for each install it tells you what to enable or upload in claude.ai settings, or shows an install card for plugins in Anthropic's directory. Hooks are not available there. Not run end to end in Duet yet; see the [host table](skills/dev-recipe-manager/adapters/host-compatibility.md).
+`skills/dev-recipe-manager/`를 ZIP으로 만들어 claude.ai에 올립니다. 계정에 올린 스킬은 Claude Duet에서도 보입니다. Duet에는 `/plugin` 명령이 없어서, 이 스킬은 스킬 모음 고르기와 PRD·ROADMAP 작성까지 하고, 설치가 필요한 도구는 claude.ai 설정에서 켜거나 올리라고 안내합니다. Anthropic 디렉터리에 있는 플러그인은 설치 카드를 띄우고, 누르는 건 사용자입니다. 훅은 쓸 수 없습니다. Duet에서 처음부터 끝까지 실행해 보지는 않았습니다. [호스트 표](skills/dev-recipe-manager/adapters/host-compatibility.md)를 보세요.
 
 </details>
 
 <details>
-<summary>Cloud sessions and the Claude app</summary>
+<summary>클라우드 세션과 Claude 앱</summary>
 
 <br />
 
-Cloud sessions (claude.ai/code, `claude --cloud`) start from your repository, not from your PC. Per the official docs:
+클라우드 세션(claude.ai/code, `claude --cloud`)은 내 PC가 아니라 저장소에서 시작합니다. 공식 문서 기준은 다음과 같습니다.
 
-| Where the skill lives | Visible in a cloud session |
+| 스킬을 둔 곳 | 클라우드 세션에서 |
 |---|---|
-| Your PC (`~/.claude/skills`, plugins installed with `/plugin`) | No |
-| The project repo (`.claude/skills/`) | Yes |
-| A subfolder of the repo (`<folder>/.claude/skills/`) | Once a file in that folder is read; project threads did not list it in one check, so the folder's `CLAUDE.md` names the path |
-| A marketplace declared in the repo settings | No (Anthropic-hosted environments) |
-| Skills and plugins enabled on your claude.ai account | Yes, synced at session start |
-| MCP servers in the repo's `.mcp.json` | Yes in one-repo sessions, no in project threads (use a claude.ai connector) |
-| Hooks in the repo settings | Not in project threads |
+| 내 PC (`~/.claude/skills`, `/plugin`으로 설치한 플러그인) | 안 보임 |
+| 프로젝트 저장소 (`.claude/skills/`) | 보임 |
+| 저장소의 하위 폴더 (`<폴더>/.claude/skills/`) | 그 폴더의 파일을 읽은 뒤에 보임. 프로젝트 스레드에서는 한 번 시험했을 때 보이지 않아, 그 폴더의 `CLAUDE.md`에 경로를 적어 둠 |
+| 저장소 설정에 선언한 마켓플레이스 | 적용 안 됨 (Anthropic 호스팅 환경) |
+| claude.ai 계정에서 켠 스킬·플러그인 | 보임 (세션 시작 때 동기화) |
+| 저장소의 `.mcp.json`에 적은 MCP 서버 | 저장소 하나로 연 세션에서는 됨. 프로젝트 스레드에서는 안 됨 (claude.ai 커넥터 사용) |
+| 저장소 설정에 적은 훅 | 프로젝트 스레드에서는 실행 안 됨 |
 
-To use it in the cloud, copy `skills/dev-recipe-manager/` into the project repo as `.claude/skills/dev-recipe-manager/` and commit it, or upload the skill folder as a ZIP in claude.ai. A plugin enabled on your claude.ai account also reaches cloud sessions; whether its confirmation prompt appears there is not tested. The tools it recommends need the same treatment; tell it you also work in the cloud and it picks an install route that works in both ("PC and cloud" in [`sources.md`](skills/dev-recipe-manager/catalog/sources.md)).
+클라우드에서 쓰려면 `skills/dev-recipe-manager/`를 프로젝트 저장소의 `.claude/skills/dev-recipe-manager/`로 복사해 커밋하거나, 스킬 폴더를 ZIP으로 만들어 claude.ai에 올리세요. claude.ai 계정에서 플러그인으로 켜면 클라우드 세션에도 따라옵니다. 그 환경에서 확인 창이 뜨는지는 시험하지 않았습니다. 추천받은 도구도 마찬가지입니다. 클라우드에서도 작업한다고 말하면 양쪽에서 모두 되는 설치 방법을 고릅니다([`sources.md`](skills/dev-recipe-manager/catalog/sources.md)의 "PC and cloud").
 
-Cloud environments ship with Node 22 and allow npm and GitHub by default. A tool that needs another host can fail with "Host not allowed" until you add the domain in the environment settings.
+클라우드 환경에는 Node 22가 깔려 있고 npm과 GitHub는 기본으로 허용됩니다. 다른 호스트가 필요한 도구는 환경 설정에 도메인을 추가하기 전까지 "Host not allowed"로 실패할 수 있습니다.
 
-Not verified: how a repo that only lists `enabledPlugins` behaves in the cloud.
+확인하지 못한 것: 저장소에 `enabledPlugins`만 적어 둔 경우 클라우드에서의 동작.
 
 </details>
 
-## Before you install
+## 설치 전 주의사항
 
-Skills you already have can compete with this one. Check these first.
+이미 설치해 둔 스킬이 이 스킬과 경쟁할 수 있습니다. 먼저 확인하세요.
 
-- **Keep one design generator.** Anything that answers "build a new UI" can fire instead of Hallmark. The Anthropic `frontend-design` plugin is the usual culprit: its description matches almost every UI request. Turn it off, along with any other design skill, while you use Hallmark. Or name the tool in your prompt: "Use Hallmark to…".
-- **Don't stack TDD and debugging skills.** Superpowers and mattpocock/skills each ship a test-first skill and a debugging skill. Pick one set, or the agent may follow either one.
-- **Keep grill-me if you can.** It is not required, but it is recommended. Dev Recipe Manager asks its brief questions through the `grilling` skill from mattpocock/skills, which proposes a recommended answer for each question. Without it, this skill asks the same questions itself in one message, with simpler wording.
-- **Emil's skills add research, variants and motion, not a second generator.** Installing the whole set adds 23 skills to your context; `emil-design-eng` can answer polish requests on its own, so name the Emil skill in your prompt.
-- **Watch for hooks.** Some tools add hooks that run on every turn. Taste Skill has a Stop hook, and Hallmark can add an edit hook. Dev Recipe Manager shows each hook before installing and asks for a separate yes.
-- **Keep the enabled set small.** Every enabled skill puts its name and description into context at the start of each session. Turn off what you rarely use.
-- **Use a coding agent.** In a plain chat window, install commands and the size-check script may not run. Claude Code, the Code tab of the Claude app, and Codex are the supported places.
+- **디자인 생성기는 하나만 켜 두세요.** "새 UI를 만들어 줘"에 반응하는 스킬은 Hallmark 대신 실행될 수 있습니다. 특히 Anthropic의 `frontend-design` 플러그인은 설명이 거의 모든 UI 요청에 해당해서 자주 끼어듭니다. Hallmark를 쓰는 동안에는 이것과 다른 디자인 스킬을 꺼 두세요. 아니면 요청에 도구 이름을 적으면 됩니다. 예: "Hallmark로 …".
+- **TDD·디버깅 스킬을 겹쳐 쓰지 마세요.** Superpowers와 mattpocock/skills에는 각각 테스트 우선 스킬과 디버깅 스킬이 있습니다. 한쪽만 고르세요. 둘 다 켜 두면 에이전트가 어느 쪽을 따를지 알 수 없습니다.
+- **grill-me는 가능하면 켜 두세요.** 필수는 아니지만 권장합니다. Dev Recipe Manager는 mattpocock/skills의 `grilling` 스킬로 브리프 질문을 하고, 이 스킬은 질문마다 추천 답을 먼저 제시합니다. 없으면 이 스킬이 같은 질문을 한 번에 직접 묻습니다. 다만 질문 방식은 더 단순합니다.
+- **Emil 스킬은 두 번째 생성기가 아니라 조사·시안·모션 도구입니다.** 전체를 설치하면 스킬 23개가 컨텍스트에 추가되고, `emil-design-eng`가 알아서 끼어들 수 있으니 요청에 Emil 스킬 이름을 적으세요.
+- **훅을 확인하세요.** 일부 도구는 매 턴마다 실행되는 훅을 추가합니다. Taste Skill에는 Stop 훅이 있고, Hallmark는 편집 훅을 추가할 수 있습니다. Dev Recipe Manager는 설치 전에 훅을 보여 주고 따로 승인을 받습니다.
+- **켜 둔 스킬은 적게 유지하세요.** 켜진 스킬은 세션 시작 때마다 이름과 설명이 컨텍스트에 들어갑니다. 자주 쓰지 않는 것은 꺼 두세요.
+- **코딩 에이전트에서 쓰세요.** 일반 채팅 창에서는 설치 명령과 규모 점검 스크립트가 실행되지 않을 수 있습니다. Claude Code, Claude 앱의 Code 탭, Codex에서 쓰는 것을 지원합니다.
 
-## Make it yours
+## 내 방식으로 바꾸기
 
-Copy `user-preferences.example.md` to `.dev-recipe-manager/preferences.md` at your project root and commit it. There you can exclude tools, change the design order, turn off the PRD and ROADMAP step, and set the size thresholds for the project check. A file in the project survives plugin updates and reaches cloud sessions; a `user-preferences.md` next to `SKILL.md` still works for a copied skill folder, but only when the project has no file of its own.
+`user-preferences.example.md`를 프로젝트 루트의 `.dev-recipe-manager/preferences.md`로 복사해서 고치고 커밋합니다. 쓰지 않을 도구, 디자인 생성기 순서, PRD·ROADMAP 단계 끄기, 규모 점검 기준값을 바꿀 수 있습니다. 프로젝트에 있는 파일은 플러그인을 업데이트해도 남고 클라우드 세션에서도 읽힙니다. `SKILL.md` 옆의 `user-preferences.md`는 스킬 폴더를 복사해 쓸 때만 쓸모가 있고, 프로젝트에 설정 파일이 없을 때만 읽힙니다.
 
-## Status
+## 상태
 
-Version 0.15.0. The gate hook has unit tests (`tests/hooks/`) and was checked in Claude Code 2.1.358 and Codex 0.172.0, installed as a plugin, against a stand-in model server (edits and shell writes refused, and how it opens). Clicking the prompt on screen and cloud behaviour are not tested. The recommendation step is tested with sample requests sent to a real agent (`tests/routing/`): twelve were run that way; `landing-effects` (0.8.0) the four added in 0.8.1, which cover every remaining recipe, and the three added in 0.12.0 have so far been checked only by an agent following the skill by hand. A free static check (`node tests/static/check.mjs`) runs on every push to `main` and every pull request: matching versions, every recipe indexed and covered by a case, recipe sections, file paths in the skill's Markdown, the size-check script, and source dates older than 90 days (a warning). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
+버전 0.15.0입니다. 게이트 훅은 단위 테스트(`tests/hooks/`)와, Claude Code 2.1.358과 Codex 0.172.0에 플러그인으로 설치해 가짜 모델 서버로 편집·셸 쓰기 차단과 열리는 방식을 확인했습니다. 실제 화면에서 확인 창을 누르는 것과 클라우드에서의 동작은 시험하지 않았습니다. 추천 단계는 대표 요청을 실제 에이전트에 보내 시험합니다(`tests/routing/`). 그렇게 실행한 것은 12개이고, 0.8.0의 `landing-effects`와 남은 레시피를 모두 덮도록 0.8.1에서 추가한 4개, 0.12.0에서 추가한 3개는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. 비용이 들지 않는 정적 검사(`node tests/static/check.mjs`)는 `main`에 푸시할 때와 PR마다 실행됩니다. 버전 일치, 모든 레시피의 색인과 테스트 케이스, 레시피 절, 스킬 문서에 적힌 파일 경로, 규모 점검 스크립트를 확인하고, 확인한 지 90일이 넘은 출처는 경고합니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
-## Disclaimer
+## 고지
 
-This project is not affiliated with or endorsed by the authors of the tools it lists. Tool names belong to their owners. Install commands were copied from each project's own documentation on the date shown in `sources.md`. Check the source before installing.
+이 프로젝트는 목록에 있는 도구의 제작자와 관계가 없고, 그들의 보증을 받지 않았습니다. 도구 이름은 각 소유자에게 있습니다. 설치 명령은 각 프로젝트의 공식 문서에서 가져왔고, 가져온 날짜를 `sources.md`에 적어 두었습니다. 설치 전에 출처를 확인하세요.
 
-## License
+## 라이선스
 
-[MIT](LICENSE). It covers the files in this repository, not the tools it recommends. `references/fluent-korean.md` is © 2026 snflkd, also [MIT](skills/dev-recipe-manager/references/fluent-korean.LICENSE).
+[MIT](LICENSE). 이 저장소의 파일에만 적용되며, 추천하는 도구들에는 적용되지 않습니다. `references/fluent-korean.md`의 저작권은 snflkd(2026)에게 있고, 이 문서도 [MIT](skills/dev-recipe-manager/references/fluent-korean.LICENSE)입니다.
