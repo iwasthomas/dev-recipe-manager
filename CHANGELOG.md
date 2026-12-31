@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.15.0 — 2026-12-31
+
+### Changed
+- Off by default. The hooks act only in a folder (and below) that holds `.dev-recipe-manager/gate-on`; before, installing it for all projects also blocked edits in folders that never used it. Projects set up with 0.14.0 or earlier have to be turned on once.
+- The skill starts by itself only in a project that is on. Calling it elsewhere asks once, with the approval, whether to keep using it there.
+- In a project that is on, changing `gate-on` or `gate-off` asks the user first (Codex refuses).
+
 ## 0.14.0 — 2026-12-30
 
 ### Changed
