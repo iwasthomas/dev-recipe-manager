@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.16.0 — 2026-12-31
+
+### Changed
+- A clear change to something that exists (the user said what to change and what should come of it) is made without questions, summary or yes, like a typo or a located bug.
+- The hook's new `pass` command opens the gate for that work without a confirmation prompt. The hook cannot judge whether a change is clear, so this relies on the agent; other work still uses `open` and its prompt.
+- The recipe and skills are announced only when first chosen or changed; in a project that is on they are recorded in `.dev-recipe-manager/recipe`.
+
 ## 0.15.0 — 2026-12-31
 
 ### Changed

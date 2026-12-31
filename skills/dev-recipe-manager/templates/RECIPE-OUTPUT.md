@@ -1,3 +1,4 @@
+<!-- Use this when the recipe and skills are first chosen or change, not for later tasks with the same choice. -->
 <!-- Write everything in the user's language, status words included. Explain a tool in everyday words the first time it appears. Remove this comment. -->
 <!-- Several projects in one repository: start with this overview, then repeat everything from "# 추천" down once per folder, with the folder in the title. One project: drop the overview. Remove this comment.
 # 폴더별 레시피

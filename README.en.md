@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.15.0-c4231f?style=flat" alt="Version 0.15.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.16.0-c4231f?style=flat" alt="Version 0.16.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-152238?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT License" /></a>
   &nbsp;
@@ -30,9 +30,9 @@
   </picture>
 </p>
 
-1. **Call it.** In a project that is on, asking for a feature or a design change is enough. Typos and located bugs are just fixed.
+1. **Call it.** In a project that is on, asking for a feature or a design change is enough. Typos, located bugs and changes you spelled out are just made.
 2. **Questions.** It asks until no decision is left open.
-3. **Your yes.** It shows the recipe, the reasons, the skills and what would be installed, then waits. In a project you call it in for the first time, it also asks here whether to keep using it.
+3. **Your yes.** It shows what it understood and what would be installed, then waits. The recipe, the reasons and the skills appear only when first chosen or changed. In a project you call it in for the first time, it also asks here whether to keep using it.
 4. **Install and build.** It installs and checks everything approved, then goes through PRD and ROADMAP and builds the MVP first.
 
 ## Get started
@@ -64,7 +64,7 @@ You do not have to edit `CLAUDE.md` or `AGENTS.md`; leaving the chosen skills th
 | What | How far it is guaranteed |
 |---|---|
 | The order is put in context at session start (hook) | Every time, in a project that is on |
-| A stop before the first edit of a project file (hook) | File edit tools and common shell writes (`>`, `tee`, `sed -i`, `cp`, `npm install` and the like) are refused until you approve, once per session. Claude Code shows a confirmation prompt, also in modes that skip permission prompts. Codex hooks cannot show one, so you **answer with the single word "승인" or "approve"** |
+| A stop before the first edit of a project file (hook) | File edit tools and common shell writes (`>`, `tee`, `sed -i`, `cp`, `npm install` and the like) are refused until the session's first one is opened. For a change you spelled out, the agent opens it without a prompt (whether it is clear enough is the AI's judgement); other work needs your approval. Claude Code shows a confirmation prompt, also in modes that skip permission prompts. Codex hooks cannot show one, so you **answer with the single word "승인" or "approve"** |
 | That the questions were actually asked | **Not guaranteed.** It is the model's judgment. If the prompt appears and you were not asked anything, say no |
 
 Not stopped: files written inside a script or program (`python build.py`), files written by MCP tools, and a second task in the same session. No hooks: a copied skill folder without the plugin, Muse, Claude Duet. Hooks in a repository's `.claude/settings.json` do not run in cloud project threads. Needs Node. Where nobody can answer (`claude -p`, `codex exec`, scheduled runs) edits are refused, so set `DEV_RECIPE_MANAGER_GATE=off`; to turn off one subfolder of a project that is on, create `.dev-recipe-manager/gate-off` there.
@@ -81,7 +81,7 @@ Not stopped: files written inside a script or program (`python build.py`), files
 
 Korean works too: `/dev-recipe-manager [만들 것]을 만들 스킬 모음을 골라 줘.`
 
-In a project that is on it also starts without the command ("add booking"). Typos and bugs with a known location are just fixed. In a project that is set up, each new task gets questions and your yes; the skill set is chosen again only when you change it.
+In a project that is on it also starts without the command ("add booking"). A clear change such as "make the table of contents gap wider" is just made. In a project that is set up, a new feature gets only questions and your yes; the skill set is chosen again only when you change it.
 
 ### Example
 
@@ -273,7 +273,7 @@ Copy `user-preferences.example.md` to `.dev-recipe-manager/preferences.md` at yo
 
 ## Status
 
-Version 0.15.0. The gate hook has unit tests (`tests/hooks/`) and was checked in Claude Code 2.1.358 and Codex 0.172.0, installed as a plugin, against a stand-in model server (edits and shell writes refused, and how it opens). Clicking the prompt on screen and cloud behaviour are not tested. The recommendation step is tested with sample requests sent to a real agent (`tests/routing/`): twelve were run that way; `landing-effects` (0.8.0) the four added in 0.8.1, which cover every remaining recipe, and the three added in 0.12.0 have so far been checked only by an agent following the skill by hand. A free static check (`node tests/static/check.mjs`) runs on every push to `main` and every pull request: matching versions, every recipe indexed and covered by a case, recipe sections, file paths in the skill's Markdown, the size-check script, and source dates older than 90 days (a warning). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
+Version 0.16.0. The gate hook has unit tests (`tests/hooks/`) and was checked in Claude Code 2.1.358 and Codex 0.172.0, installed as a plugin, against a stand-in model server (edits and shell writes refused, and how it opens). Clicking the prompt on screen and cloud behaviour are not tested. The recommendation step is tested with sample requests sent to a real agent (`tests/routing/`): twelve were run that way; `landing-effects` (0.8.0) the four added in 0.8.1, which cover every remaining recipe, and the three added in 0.12.0 have so far been checked only by an agent following the skill by hand. A free static check (`node tests/static/check.mjs`) runs on every push to `main` and every pull request: matching versions, every recipe indexed and covered by a case, recipe sections, file paths in the skill's Markdown, the size-check script, and source dates older than 90 days (a warning). The last full end-to-end run in Claude Code was on 0.2.0: a new-app request went through grill-me, the recipe, the skill set, then PRD and ROADMAP, with nothing installed. The Codex, Muse and Claude Duet paths follow those tools' documentation or a partial check and have not been run end to end yet. See the [changelog](CHANGELOG.md).
 
 ## Disclaimer
 
