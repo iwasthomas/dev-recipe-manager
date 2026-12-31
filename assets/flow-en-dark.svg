@@ -15,7 +15,7 @@
 <path d="M274 204V222H542V204" fill="none" stroke="#A3B1C6" stroke-width="2"/>
 <path d="M400 222V254" fill="none" stroke="#A3B1C6" stroke-width="2" marker-end="url(#a)"/>
 <rect x="684" y="214" width="292" height="74" rx="12" fill="none" stroke="#2B384C" stroke-width="1.5" stroke-dasharray="6 6"/>
-<text x="700" y="245" font-size="16" fill="#EDF2F9" font-weight="700" text-anchor="start">Typo or a located bug</text>
+<text x="700" y="245" font-size="16" fill="#EDF2F9" font-weight="700" text-anchor="start">Typo, bug, clear change</text>
 <text x="700" y="271" font-size="15" fill="#A3B1C6" font-weight="400" text-anchor="start">Fixed without questions</text>
 <path d="M400 238H682" fill="none" stroke="#A3B1C6" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 6"/>
 <rect x="160" y="256" width="480" height="74" rx="12" fill="#1A2536" stroke="#2B384C" stroke-width="1.5"/>
@@ -68,7 +68,7 @@
 <text x="400.0" y="1111" font-size="19" fill="#EDF2F9" font-weight="700" text-anchor="middle">Keep the setup (optional)</text>
 <text x="400.0" y="1137" font-size="16" fill="#A3B1C6" font-weight="400" text-anchor="middle">A short block in CLAUDE.md · AGENTS.md</text>
 <path d="M160 1013H64V293H158" fill="none" stroke="#A3B1C6" stroke-width="2" marker-end="url(#a)"/>
-<text x="76" y="620" font-size="13" fill="#EDF2F9" font-weight="700" text-anchor="start">Next task, project on</text>
+<text x="76" y="620" font-size="13" fill="#EDF2F9" font-weight="700" text-anchor="start">Next new feature</text>
 <text x="76" y="642" font-size="13" fill="#A3B1C6" font-weight="400" text-anchor="start">Same skill set,</text>
 <text x="76" y="664" font-size="13" fill="#A3B1C6" font-weight="400" text-anchor="start">questions and a yes again</text>
 <rect x="24" y="1180" width="952" height="56" rx="12" fill="#223047"/>

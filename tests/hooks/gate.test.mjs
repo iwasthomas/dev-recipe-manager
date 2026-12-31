@@ -58,6 +58,20 @@ test('열기 명령은 사용자에게 묻고, 실행된 뒤에 그 세션만 �
   assert.equal(run('pre-edit', file, { session: 's2' }).permissionDecision, 'deny');
 });
 
+test('pass는 확인 창 없이 열고, 다른 명령이 붙으면 허용하지 않는다', () => {
+  const { project, run } = setup();
+  const file = { file_path: path.join(project, 'app.js') };
+  const pass = `node "${gate}" pass "목차 간격을 더 넓혀"`;
+  for (const command of [`${pass} && rm -rf .`, `${pass}; echo`, `${pass} > a.js`, `node "${gate}" pass "$(rm -rf .)"`, `node "${gate}" pass "a” ; rm x; “"`, `echo && ${pass}`]) {
+    assert.notEqual(run('pre-shell', { command })?.permissionDecision, 'allow', command);
+    assert.equal(run('pre-edit', file).permissionDecision, 'deny', command);
+  }
+  assert.equal(run('pre-shell', { command: pass }).permissionDecision, 'allow');
+  assert.equal(run('pre-edit', file), null);
+  assert.equal(run('pre-shell', { command: pass }, { session: 's2', extraEnv: { PLUGIN_ROOT: '/plugin' } }), null);
+  assert.equal(run('pre-edit', file, { session: 's2' }), null);
+});
+
 test('다른 명령에는 관여하지 않는다', () => {
   const { run } = setup();
   assert.equal(run('pre-shell', { command: 'npm test' }), null);
