@@ -33,7 +33,7 @@ function checkVersions() {
     '.claude-plugin/plugin.json': JSON.parse(read('.claude-plugin/plugin.json')).version,
     'SKILL.md metadata.version': read('skills/dev-recipe-manager/SKILL.md').match(/^\s*version:\s*"?([\d.]+)"?/m)?.[1],
     'README.md 배지': read('README.md').match(/badge\/version-([\d.]+)-/)?.[1],
-    'README.ko.md 배지': read('README.ko.md').match(/badge\/version-([\d.]+)-/)?.[1],
+    'README.en.md 배지': read('README.en.md').match(/badge\/version-([\d.]+)-/)?.[1],
   };
   const distinct = new Set(Object.values(versions));
   if (distinct.size !== 1) {
