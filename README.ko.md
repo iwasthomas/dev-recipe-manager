@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.14.0-e5533d?style=flat" alt="버전 0.14.0" /></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.15.0-e5533d?style=flat" alt="버전 0.15.0" /></a>
   &nbsp;
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-24292f?style=flat&amp;logo=github&amp;logoColor=white" alt="MIT 라이선스" /></a>
   &nbsp;
@@ -26,7 +26,7 @@
 /plugin install dev-recipe-manager@dev-recipe-manager
 ```
 
-이렇게 설치하면 **모든 프로젝트**에서 쓸 수 있습니다(user 범위). 한 프로젝트에만 쓰려면 [설치](#설치)를 보세요. **개발·디자인 요청에는 스스로 시작**하고 `/dev-recipe-manager`로 직접 부를 수도 있습니다. 스킬 구성은 프로젝트마다 한 번 고르고, 질문은 새 기능이나 디자인 작업마다 합니다. 승인하시면 `CLAUDE.md`나 `AGENTS.md`에 짧은 규칙을 남겨서, 고른 스킬과 UX 원칙이 계속 적용됩니다.
+이렇게 설치하면 **모든 프로젝트**에서 쓸 수 있습니다(user 범위). 한 프로젝트에만 쓰려면 [설치](#설치)를 보세요. 설치만으로는 아무 일도 하지 않습니다. `/dev-recipe-manager`로 불러서 **켠 프로젝트에서만 개발·디자인 요청에 스스로 시작**합니다. 스킬 구성은 프로젝트마다 한 번 고르고, 질문은 새 기능이나 디자인 작업마다 합니다. 승인하시면 `CLAUDE.md`나 `AGENTS.md`에 짧은 규칙을 남겨서, 고른 스킬과 UX 원칙이 계속 적용됩니다.
 
 <p align="center">
   <img src="assets/flow-ko.svg" width="100%" alt="데이트 코스 앱 요청이 grill-me 질문, mini-app 레시피, 도구 네 개짜리 스킬 모음을 거쳐 PRD와 ROADMAP까지 만들고, MVP 시작 전에 승인을 묻는 흐름" />
@@ -37,17 +37,17 @@
 </p>
 
 > [!IMPORTANT]
-> **0.13.0부터 이 스킬은 개발·디자인 요청에 스스로 시작하고, Claude Code 플러그인에는 훅이 들어 있습니다.** 순서는 질문 → 레시피와 스킬 선택 → 승인 → 설치 → 만들기입니다.
+> **프로젝트마다 켜야 동작합니다(0.15.0부터).** 스킬을 부르면 "이 프로젝트에서 계속 쓸까요?"를 묻고, 승인하면 `.dev-recipe-manager/gate-on` 파일을 만듭니다. 이 파일이 없는 폴더에서는 훅이 아무것도 하지 않습니다. 말로 "켜 줘", "꺼 줘"라고 해도 되고, 파일을 커밋하면 다른 PC와 클라우드에서도 켜집니다(플러그인은 그곳에도 있어야 합니다). **0.14.0 이하에서 쓰던 프로젝트는 한 번 다시 켜야 합니다.** 켠 프로젝트의 순서는 질문 → 레시피와 스킬 선택 → 승인 → 설치 → 만들기입니다.
 >
-> 설치만 하면 됩니다. `CLAUDE.md`나 `AGENTS.md`는 고치지 않아도 되고, 고른 스킬을 다음 세션에도 기억시키고 싶을 때만 선택해서 남깁니다. **Codex**는 `codex plugin marketplace add iwasthomas/dev-recipe-manager`와 `codex plugin add dev-recipe-manager@dev-recipe-manager`로 설치하고, **`/hooks`에서 훅을 한 번 신뢰해야** 훅이 돕니다(업데이트로 스크립트가 바뀌면 다시 신뢰합니다).
+> `CLAUDE.md`나 `AGENTS.md`는 고치지 않아도 되고, 고른 스킬을 다음 세션에도 기억시키고 싶을 때만 선택해서 남깁니다. **Codex**는 `codex plugin marketplace add iwasthomas/dev-recipe-manager`와 `codex plugin add dev-recipe-manager@dev-recipe-manager`로 설치하고, **`/hooks`에서 훅을 한 번 신뢰해야** 훅이 돕니다(업데이트로 스크립트가 바뀌면 다시 신뢰합니다).
 >
 > | 무엇 | 얼마나 보장되나 |
 > |---|---|
-> | 세션을 시작할 때 이 순서를 알려 주기 (훅) | 매번 들어갑니다 |
+> | 세션을 시작할 때 이 순서를 알려 주기 (훅) | 켠 프로젝트에서 매번 들어갑니다 |
 > | 프로젝트 파일을 처음 고치기 전에 멈추기 (훅) | 파일 편집 도구와 흔한 셸 쓰기(`>`, `tee`, `sed -i`, `cp`, `npm install` 등)는 막힙니다. 세션마다 처음 한 번 승인해야 열립니다. Claude Code는 확인 창(권한 확인을 건너뛰는 모드에서도 뜹니다), Codex는 확인 창을 띄우는 훅 기능이 없어 **"승인" 한 단어로 답**해야 합니다 |
 > | 질문을 제대로 했는지 | **보장되지 않습니다.** AI의 판단입니다. 확인 창이 떴을 때 질문을 못 받았다면 거절하세요 |
 >
-> 훅이 막지 못하는 것: 스크립트나 프로그램이 안에서 쓰는 파일(`python build.py` 등), MCP 도구로 쓰는 파일, 같은 세션의 두 번째 작업. 훅이 없는 곳: 플러그인 없이 스킬 폴더만 복사한 경우, Muse, Claude Duet. 저장소 `.claude/settings.json`의 훅은 클라우드 프로젝트 스레드에서 실행되지 않습니다. Node가 필요합니다. 답할 사람이 없는 실행(`claude -p`, `codex exec`, 예약 작업)에서는 파일 수정이 거절되므로 `DEV_RECIPE_MANAGER_GATE=off`로 끄세요. 한 프로젝트에서만 끄려면 `.dev-recipe-manager/gate-off` 파일을 만듭니다.
+> 훅이 막지 못하는 것: 스크립트나 프로그램이 안에서 쓰는 파일(`python build.py` 등), MCP 도구로 쓰는 파일, 같은 세션의 두 번째 작업. 훅이 없는 곳: 플러그인 없이 스킬 폴더만 복사한 경우, Muse, Claude Duet. 저장소 `.claude/settings.json`의 훅은 클라우드 프로젝트 스레드에서 실행되지 않습니다. Node가 필요합니다. 답할 사람이 없는 실행(`claude -p`, `codex exec`, 예약 작업)에서는 파일 수정이 거절되므로 `DEV_RECIPE_MANAGER_GATE=off`로 끄세요. 켠 폴더 안의 하위 폴더 하나만 끄려면 그곳에 `.dev-recipe-manager/gate-off` 파일을 만듭니다.
 >
 > **Codex의 한계:** 열린 결정이 없어질 때까지 묻는 흐름은 Codex에서 확인되지 않았습니다. 시험은 `codex exec`(codex-cli 0.172.0, gpt-6-luna)로만 했고 대화형 Codex는 시험하지 않았습니다. 시험 세션의 Codex 기본 지침에는 멈춰서 묻기보다 가정하고 실행하는 쪽을 강하게 선호한다는 내용이 있었습니다. 이것이 가장 큰 원인이라고 추측하지만, 원인을 하나씩 떼어 시험하지는 않았습니다. 훅은 파일 쓰기를 막을 뿐 질문을 더 하게 만들지 못합니다. "추천대로 해 줘"는 남은 결정까지 맡기는 말로 읽힐 수 있으니 구체적으로 답하는 편이 낫습니다(이것도 추측에 따른 권장입니다).
 
@@ -63,7 +63,7 @@ Dev Recipe Manager는 엄선한 목록 위에 얹는 스킬 하나입니다. 어
 
 > /dev-recipe-manager 그날 데이트 코스랑 날씨에 맞는 옷을 추천해 주는 사이트나 앱을 만들 스킬 모음을 골라 줘. 설치는 내 승인을 받은 뒤에 해 줘.
 
-명령 없이 "예약 기능 추가해 줘"처럼 말해도 시작합니다. 오타와 위치가 분명한 버그는 바로 고칩니다. 설정한 프로젝트에서는 새 작업마다 질문과 승인만 하고, 스킬 구성은 바꿀 때만 다시 고릅니다.
+켠 프로젝트에서는 명령 없이 "예약 기능 추가해 줘"처럼 말해도 시작합니다. 오타와 위치가 분명한 버그는 바로 고칩니다. 설정한 프로젝트에서는 새 작업마다 질문과 승인만 하고, 스킬 구성은 바꿀 때만 다시 고릅니다.
 
 ## 동작 방식
 
@@ -174,7 +174,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 <br />
 
-`skills/dev-recipe-manager/`를 프로젝트의 `.agents/skills/`나 `~/.agents/skills/`에 복사합니다. `$dev-recipe-manager`로 부를 수 있고, 개발 요청에는 스스로 시작할 수 있습니다. 폴더를 복사하는 이 방법에는 훅이 없습니다. 훅까지 쓰려면 위의 `codex plugin` 명령으로 설치하세요.
+`skills/dev-recipe-manager/`를 프로젝트의 `.agents/skills/`나 `~/.agents/skills/`에 복사합니다. `$dev-recipe-manager`로 부를 수 있고, 켠 프로젝트에서는 스스로 시작할 수 있습니다. 폴더를 복사하는 이 방법에는 훅이 없습니다. 훅까지 쓰려면 위의 `codex plugin` 명령으로 설치하세요.
 
 </details>
 
@@ -239,7 +239,7 @@ claude plugin install dev-recipe-manager@dev-recipe-manager --scope project
 
 ## 상태
 
-버전 0.14.0입니다. 게이트 훅은 단위 테스트(`tests/hooks/`)와, Claude Code 2.1.358과 Codex 0.172.0에 플러그인으로 설치해 가짜 모델 서버로 편집·셸 쓰기 차단과 열리는 방식을 확인했습니다. 실제 화면에서 확인 창을 누르는 것과 클라우드에서의 동작은 시험하지 않았습니다. 추천 단계는 대표 요청을 실제 에이전트에 보내 시험합니다(`tests/routing/`). 그렇게 실행한 것은 12개이고, 0.8.0의 `landing-effects`와 남은 레시피를 모두 덮도록 0.8.1에서 추가한 4개, 0.12.0에서 추가한 3개는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. 비용이 들지 않는 정적 검사(`node tests/static/check.mjs`)는 `main`에 푸시할 때와 PR마다 실행됩니다. 버전 일치, 모든 레시피의 색인과 테스트 케이스, 레시피 절, 스킬 문서에 적힌 파일 경로, 규모 점검 스크립트를 확인하고, 확인한 지 90일이 넘은 출처는 경고합니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
+버전 0.15.0입니다. 게이트 훅은 단위 테스트(`tests/hooks/`)와, Claude Code 2.1.358과 Codex 0.172.0에 플러그인으로 설치해 가짜 모델 서버로 편집·셸 쓰기 차단과 열리는 방식을 확인했습니다. 실제 화면에서 확인 창을 누르는 것과 클라우드에서의 동작은 시험하지 않았습니다. 추천 단계는 대표 요청을 실제 에이전트에 보내 시험합니다(`tests/routing/`). 그렇게 실행한 것은 12개이고, 0.8.0의 `landing-effects`와 남은 레시피를 모두 덮도록 0.8.1에서 추가한 4개, 0.12.0에서 추가한 3개는 아직 에이전트가 스킬을 직접 따라 해 본 확인만 거쳤습니다. 비용이 들지 않는 정적 검사(`node tests/static/check.mjs`)는 `main`에 푸시할 때와 PR마다 실행됩니다. 버전 일치, 모든 레시피의 색인과 테스트 케이스, 레시피 절, 스킬 문서에 적힌 파일 경로, 규모 점검 스크립트를 확인하고, 확인한 지 90일이 넘은 출처는 경고합니다. Claude Code에서 처음부터 끝까지 시험한 것은 0.2.0이 마지막입니다. 그때 새 앱 요청이 grill-me, 레시피, 스킬 모음, PRD·ROADMAP까지 이어졌고, 아무것도 설치하지 않았습니다. Codex, Muse, Claude Duet 경로는 각 도구의 문서나 일부 확인을 바탕으로 했고, 아직 처음부터 끝까지 실행해 보지 않았습니다. 바뀐 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
 ## 고지
 
